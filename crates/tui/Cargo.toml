@@ -1,0 +1,12 @@
+[package]
+name = "wnn-tui"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+ratatui = "0.30.2"
+wnn-entries = { path = "../entries" }
+wnn-opener = { path = "../opener" }
+wnn-session = { path = "../session" }

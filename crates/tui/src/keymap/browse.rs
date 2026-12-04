@@ -1,0 +1,103 @@
+use ratatui::crossterm::event::{KeyCode, KeyEvent};
+use wnn_session::Action;
+
+use super::chord::is_control;
+
+pub fn translate(key: KeyEvent) -> Option<Action> {
+    match key.code {
+        KeyCode::Char(symbol) if is_control(key) => control(symbol),
+        KeyCode::Char(symbol) => plain(symbol),
+        other => special(other),
+    }
+}
+
+fn special(code: KeyCode) -> Option<Action> {
+    match code {
+        KeyCode::Up => Some(Action::Up),
+        KeyCode::Down => Some(Action::Down),
+        KeyCode::Left | KeyCode::Backspace => Some(Action::Parent),
+        KeyCode::Right | KeyCode::Enter => Some(Action::Open),
+        KeyCode::PageUp => Some(Action::PageUp),
+        KeyCode::PageDown => Some(Action::PageDown),
+        KeyCode::Home => Some(Action::First),
+        KeyCode::End => Some(Action::Last),
+        KeyCode::Esc => Some(Action::Escape),
+        KeyCode::Tab => Some(Action::NextContext),
+        KeyCode::F(1) => Some(Action::Help),
+        _ => None,
+    }
+}
+
+fn control(symbol: char) -> Option<Action> {
+    match symbol {
+        'u' => Some(Action::PageUp),
+        'd' => Some(Action::PageDown),
+        'r' => Some(Action::Reload),
+        'g' => Some(Action::QuitToCwd),
+        _ => None,
+    }
+}
+
+fn plain(symbol: char) -> Option<Action> {
+    navigation(symbol)
+        .or_else(|| view_setting(symbol))
+        .or_else(|| file_command(symbol))
+        .or_else(|| session_command(symbol))
+}
+
+fn navigation(symbol: char) -> Option<Action> {
+    match symbol {
+        'k' => Some(Action::Up),
+        'j' => Some(Action::Down),
+        'h' => Some(Action::Parent),
+        'l' => Some(Action::Open),
+        'g' => Some(Action::First),
+        'G' => Some(Action::Last),
+        '~' => Some(Action::Home),
+        '-' => Some(Action::Back),
+        '\\' | '`' => Some(Action::Root),
+        'b' => Some(Action::JumpBookmark),
+        'B' => Some(Action::SetBookmark),
+        '/' => Some(Action::StartFilter),
+        _ => None,
+    }
+}
+
+fn view_setting(symbol: char) -> Option<Action> {
+    match symbol {
+        '.' => Some(Action::ToggleHidden),
+        'd' => Some(Action::ToggleDetail),
+        't' => Some(Action::CycleSort),
+        'T' => Some(Action::ToggleReverse),
+        'S' => Some(Action::ToggleUsage),
+        _ => None,
+    }
+}
+
+fn file_command(symbol: char) -> Option<Action> {
+    match symbol {
+        ' ' => Some(Action::ToggleSelect),
+        'a' => Some(Action::SelectAll),
+        'A' => Some(Action::InvertSelection),
+        'p' => Some(Action::PasteCopy),
+        'v' => Some(Action::PasteMove),
+        'x' => Some(Action::StartDelete),
+        'r' => Some(Action::StartRename),
+        'n' => Some(Action::StartNew),
+        'o' => Some(Action::StartOpenWith),
+        'e' => Some(Action::Edit),
+        _ => None,
+    }
+}
+
+fn session_command(symbol: char) -> Option<Action> {
+    match symbol {
+        '!' => Some(Action::Shell),
+        '?' => Some(Action::Help),
+        'R' => Some(Action::Reload),
+        'q' => Some(Action::Quit),
+        'Q' => Some(Action::QuitToCwd),
+        digit @ '1'..='4' => Some(Action::SwitchContext(digit as usize - '1' as usize)),
+        _ => None,
+    }
+}
