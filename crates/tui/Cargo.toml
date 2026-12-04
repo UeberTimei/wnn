@@ -5,8 +5,8 @@ edition = "2021"
 publish = false
 
 [dependencies]
-chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
-ratatui = "0.30.2"
 wnn-entries = { path = "../entries" }
 wnn-opener = { path = "../opener" }
 wnn-session = { path = "../session" }
+wnn-text = { path = "../text" }
+wnn-win32 = { path = "../win32" }

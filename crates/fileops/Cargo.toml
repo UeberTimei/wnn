@@ -5,7 +5,9 @@ edition = "2021"
 publish = false
 
 [dependencies]
-thiserror = "2"
+wnn-entries = { path = "../entries" }
+wnn-text = { path = "../text" }
+wnn-win32 = { path = "../win32" }
 
 [dev-dependencies]
 tempfile = "3"

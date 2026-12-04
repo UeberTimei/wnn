@@ -56,7 +56,7 @@ impl Session {
                 self.refresh();
                 self.focus_on(&renamed);
             }
-            Err(error) => self.notify(error.to_string()),
+            Err(error) => self.notify(error.message()),
         }
     }
 
@@ -66,7 +66,7 @@ impl Session {
                 self.refresh();
                 self.focus_on(&created);
             }
-            Err(error) => self.notify(error.to_string()),
+            Err(error) => self.notify(error.message()),
         }
     }
 }

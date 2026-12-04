@@ -1,8 +1,8 @@
-use std::fs::{self, File};
 use std::path::{Path, PathBuf};
 
 use crate::error::{IoContext, OpError, Result};
 use crate::paths::validate_relative;
+use wnn_win32 as win32;
 
 const SEPARATORS: [char; 2] = ['/', '\\'];
 
@@ -12,11 +12,11 @@ pub fn create(dir: &Path, name: &str) -> Result<PathBuf> {
     let wants_dir = name.trim_end().ends_with(SEPARATORS);
     let relative = validate_relative(name.trim_end().trim_end_matches(SEPARATORS))?;
     let target = dir.join(relative);
-    if target.exists() {
+    if win32::exists(&target) {
         return Err(OpError::Exists(target));
     }
     if wants_dir {
-        fs::create_dir_all(&target).at("create", &target)?;
+        win32::create_dir_all(&target).at("create", &target)?;
     } else {
         create_file(&target)?;
     }
@@ -25,9 +25,9 @@ pub fn create(dir: &Path, name: &str) -> Result<PathBuf> {
 
 fn create_file(target: &Path) -> Result<()> {
     if let Some(parent) = target.parent() {
-        fs::create_dir_all(parent).at("create", parent)?;
+        win32::create_dir_all(parent).at("create", parent)?;
     }
-    File::create_new(target).map(|_| ()).at("create", target)
+    win32::create_new_file(target).at("create", target)
 }
 
 fn top_level(dir: &Path, relative: &Path) -> PathBuf {

@@ -3,28 +3,22 @@ mod header;
 mod help;
 mod list;
 
-use ratatui::layout::{Constraint, Layout};
-use ratatui::Frame;
 use wnn_session::{Mode, Session};
 
-const CHROME_ROWS: u16 = 2;
+use crate::term::Frame;
 
-pub fn list_height(total_rows: u16) -> usize {
-    usize::from(total_rows.saturating_sub(CHROME_ROWS))
+const CHROME_ROWS: usize = 2;
+
+pub fn list_height(total_rows: usize) -> usize {
+    total_rows.saturating_sub(CHROME_ROWS)
 }
 
 pub fn render(frame: &mut Frame, session: &Session) {
-    let area = frame.area();
-    let [head, body, foot] = Layout::vertical([
-        Constraint::Length(1),
-        Constraint::Min(0),
-        Constraint::Length(1),
-    ])
-    .areas(area);
-    header::render(frame, head, session);
-    list::render(frame, body, session);
-    footer::render(frame, foot, session);
+    let last_row = frame.height().saturating_sub(1);
+    header::render(frame, session);
+    list::render(frame, list_height(frame.height()), session);
+    footer::render(frame, last_row, session);
     if session.mode() == Mode::Help {
-        help::render(frame, area);
+        help::render(frame);
     }
 }

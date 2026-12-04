@@ -87,12 +87,12 @@ impl Session {
         match intent {
             BookmarkIntent::Jump => match self.bookmarks.resolve(key) {
                 Some(target) => self.enter(target),
-                None => self.notify(format!("no bookmark '{key}'")),
+                None => self.notify(["no bookmark '", &String::from(key), "'"].concat()),
             },
             BookmarkIntent::Set => {
                 let here = self.context().cwd().to_path_buf();
                 if self.bookmarks.set(key, here) {
-                    self.notify(format!("bookmark {key} saved"));
+                    self.notify(["bookmark ", &String::from(key), " saved"].concat());
                 } else {
                     self.notify("bookmark keys are the digits 0-9");
                 }

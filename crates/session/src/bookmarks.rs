@@ -1,24 +1,24 @@
-use std::collections::BTreeMap;
 use std::path::PathBuf;
+
+use wnn_win32::exists;
 
 #[derive(Debug, Clone, Default)]
 pub struct Bookmarks {
-    slots: BTreeMap<char, PathBuf>,
+    slots: [Option<PathBuf>; 10],
 }
 
 impl Bookmarks {
     pub fn set(&mut self, key: char, path: PathBuf) -> bool {
-        let is_slot = key.is_ascii_digit();
-        if is_slot {
-            self.slots.insert(key, path);
-        }
-        is_slot
+        let slot = key
+            .to_digit(10)
+            .and_then(|digit| self.slots.get_mut(digit as usize));
+        slot.map(|slot| *slot = Some(path)).is_some()
     }
 
     /// Digits name saved slots; ASCII letters name drive roots such as `C:\`.
     pub fn resolve(&self, key: char) -> Option<PathBuf> {
-        if key.is_ascii_digit() {
-            self.slots.get(&key).cloned()
+        if let Some(digit) = key.to_digit(10) {
+            self.slots.get(digit as usize).cloned().flatten()
         } else if key.is_ascii_alphabetic() {
             drive_root(key)
         } else {
@@ -28,6 +28,8 @@ impl Bookmarks {
 }
 
 fn drive_root(letter: char) -> Option<PathBuf> {
-    let root = PathBuf::from(format!("{}:\\", letter.to_ascii_uppercase()));
-    root.exists().then_some(root)
+    let mut root = String::from(letter.to_ascii_uppercase());
+    root.push_str(":\\");
+    let root = PathBuf::from(root);
+    exists(&root).then_some(root)
 }

@@ -1,0 +1,33 @@
+//! The only crate that touches `kernel32`: every `extern` lives in `kernel32.rs`
+//! and the rest of the workspace sees safe functions only.
+
+mod attributes;
+mod case;
+mod check;
+mod clock;
+mod console;
+mod console_write;
+mod file_ops;
+mod find;
+mod full_path;
+mod handle;
+mod kernel32;
+mod layouts;
+mod process;
+mod wide;
+
+pub use attributes::{
+    attributes, exists, is_file, set_attributes, DIRECTORY, READONLY, REPARSE_POINT,
+};
+pub use case::lower_utf16;
+pub use clock::{local_time, LocalTime};
+pub use console::{mode, pending_inputs, read_key_press, set_mode, window_size, Stream};
+pub use console_write::write;
+pub use file_ops::{
+    copy_file, create_dir, create_dir_all, create_new_file, move_path, remove_dir, remove_file,
+    write_file,
+};
+pub use find::{find_all, Found};
+pub use full_path::full_path;
+pub use layouts::KeyRecord;
+pub use process::{spawn, Process, CREATE_NO_WINDOW};

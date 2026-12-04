@@ -1,7 +1,4 @@
-use ratatui::layout::Rect;
-use ratatui::text::Line;
-use ratatui::widgets::{Block, Clear, Paragraph};
-use ratatui::Frame;
+use crate::term::{Frame, Style};
 
 const LINES: [&str; 15] = [
     " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
@@ -20,24 +17,37 @@ const LINES: [&str; 15] = [
     " Reload     R or Ctrl+R",
     " Quit       q   quit and cd: Q or Ctrl+G",
 ];
+const TITLE: &str = " wnn keys ";
+const WIDTH: usize = 62;
 
-pub fn render(frame: &mut Frame, area: Rect) {
-    let popup = centered(area, 62, LINES.len() as u16 + 2);
-    let lines: Vec<Line> = LINES.iter().map(|line| Line::raw(*line)).collect();
-    frame.render_widget(Clear, popup);
-    frame.render_widget(
-        Paragraph::new(lines).block(Block::bordered().title(" wnn keys ")),
-        popup,
-    );
+pub fn render(frame: &mut Frame) {
+    let width = WIDTH.min(frame.width());
+    let height = (LINES.len() + 2).min(frame.height());
+    if width < 3 || height < 3 {
+        return;
+    }
+    let left = (frame.width() - width) / 2;
+    let top = (frame.height() - height) / 2;
+    frame.clear(left, top, width, height);
+    border(frame, (left, top), (width, height));
+    LINES
+        .iter()
+        .take(height.saturating_sub(2))
+        .enumerate()
+        .for_each(|(index, line)| {
+            let visible: String = line.chars().take(width.saturating_sub(2)).collect();
+            frame.put(left + 1, top + 1 + index, &visible, Style::PLAIN);
+        });
 }
 
-fn centered(area: Rect, width: u16, height: u16) -> Rect {
-    let width = width.min(area.width);
-    let height = height.min(area.height);
-    Rect::new(
-        area.x + (area.width - width) / 2,
-        area.y + (area.height - height) / 2,
-        width,
-        height,
-    )
+fn border(frame: &mut Frame, (left, top): (usize, usize), (width, height): (usize, usize)) {
+    let inner = "─".repeat(width.saturating_sub(2));
+    frame.put(left, top, &["┌", &inner, "┐"].concat(), Style::PLAIN);
+    frame.put(left + 1, top, TITLE, Style::PLAIN);
+    for row in top + 1..top + height.saturating_sub(1) {
+        frame.put(left, row, "│", Style::PLAIN);
+        frame.put(left + width - 1, row, "│", Style::PLAIN);
+    }
+    let bottom = ["└", &inner, "┘"].concat();
+    frame.put(left, top + height - 1, &bottom, Style::PLAIN);
 }

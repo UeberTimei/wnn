@@ -1,34 +1,39 @@
-use ratatui::layout::Rect;
-use ratatui::style::Stylize;
-use ratatui::text::{Line, Span};
-use ratatui::Frame;
 use wnn_session::{BookmarkIntent, Mode, PromptKind, Session};
+use wnn_text::decimal;
 
-pub fn render(frame: &mut Frame, area: Rect, session: &Session) {
-    frame.render_widget(Line::from(content(session)), area);
+use crate::term::{Frame, Style};
+
+type Span = (String, Style);
+
+pub fn render(frame: &mut Frame, row: usize, session: &Session) {
+    content(session).iter().fold(0, |column, (text, style)| {
+        frame.put(column, row, text, *style)
+    });
 }
 
-fn content(session: &Session) -> Vec<Span<'static>> {
+fn content(session: &Session) -> Vec<Span> {
     match session.mode() {
         Mode::Filter => prompt("/", session),
         Mode::Prompt(kind) => prompt(prompt_label(kind), session),
-        Mode::ConfirmDelete => {
-            vec![
-                format!(" delete {} item(s)? [y/N]", session.pending_delete_count())
-                    .yellow()
-                    .bold(),
+        Mode::ConfirmDelete => vec![(
+            [
+                " delete ",
+                &count(session.pending_delete_count()),
+                " item(s)? [y/N]",
             ]
-        }
-        Mode::Bookmark(intent) => vec![bookmark_hint(intent).yellow()],
+            .concat(),
+            Style::PLAIN.yellow().bold(),
+        )],
+        Mode::Bookmark(intent) => vec![(bookmark_hint(intent).to_string(), Style::PLAIN.yellow())],
         Mode::Browse | Mode::Help => vec![summary(session)],
     }
 }
 
-fn prompt(label: &str, session: &Session) -> Vec<Span<'static>> {
+fn prompt(label: &str, session: &Session) -> Vec<Span> {
     vec![
-        format!(" {label}").bold(),
-        session.input().text().to_string().into(),
-        "█".into(),
+        ([" ", label].concat(), Style::PLAIN.bold()),
+        (session.input().text().to_string(), Style::PLAIN),
+        ("█".to_string(), Style::PLAIN),
     ]
 }
 
@@ -47,25 +52,29 @@ fn bookmark_hint(intent: BookmarkIntent) -> &'static str {
     }
 }
 
-fn summary(session: &Session) -> Span<'static> {
+fn summary(session: &Session) -> Span {
     if let Some(message) = session.status() {
-        return format!(" {message}").yellow();
+        return ([" ", message].concat(), Style::PLAIN.yellow());
     }
     let context = session.context();
     let position = context.cursor() + usize::from(!context.entries().is_empty());
-    let mut text = format!(" {position}/{}", context.entries().len());
+    let mut text = [" ", &count(position), "/", &count(context.entries().len())].concat();
     if !session.selection().is_empty() {
-        text.push_str(&format!("  sel:{}", session.selection().len()));
+        text.push_str(&["  sel:", &count(session.selection().len())].concat());
     }
     let sort = context.sort();
     let direction = if sort.reverse { "^" } else { "v" };
-    text.push_str(&format!("  sort:{}{direction}", sort.mode.label()));
+    text.push_str(&["  sort:", sort.mode.label(), direction].concat());
     if context.show_hidden() {
         text.push_str("  hidden");
     }
     if !context.filter().is_empty() {
-        text.push_str(&format!("  /{}", context.filter()));
+        text.push_str(&["  /", context.filter()].concat());
     }
     text.push_str("  ?:help");
-    Span::raw(text).dim()
+    (text, Style::PLAIN.dim())
+}
+
+fn count(value: usize) -> String {
+    decimal(value as u64)
 }

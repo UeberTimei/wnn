@@ -1,7 +1,7 @@
-use ratatui::crossterm::event::{KeyCode, KeyEvent};
 use wnn_session::Action;
 
 use super::chord::is_control;
+use crate::term::{KeyCode, KeyEvent};
 
 pub fn translate(key: KeyEvent) -> Option<Action> {
     match key.code {

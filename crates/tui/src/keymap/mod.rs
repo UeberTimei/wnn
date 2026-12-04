@@ -2,8 +2,9 @@ mod browse;
 mod chord;
 mod text;
 
-use ratatui::crossterm::event::KeyEvent;
 use wnn_session::{Action, Mode};
+
+use crate::term::KeyEvent;
 
 pub fn translate(mode: Mode, key: KeyEvent) -> Option<Action> {
     if chord::is_interrupt(key) {

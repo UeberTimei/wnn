@@ -1,6 +1,9 @@
 use std::ffi::{OsStr, OsString};
-use std::fs;
 use std::path::{Path, PathBuf};
+
+use wnn_text::decimal;
+
+use wnn_win32 as win32;
 
 pub fn unique_destination(dir: &Path, name: &OsStr) -> PathBuf {
     let direct = dir.join(name);
@@ -14,13 +17,13 @@ pub fn unique_destination(dir: &Path, name: &OsStr) -> PathBuf {
 }
 
 fn is_taken(path: &Path) -> bool {
-    fs::symlink_metadata(path).is_ok()
+    win32::exists(path)
 }
 
 fn numbered(name: &OsStr, attempt: u32) -> OsString {
     let path = Path::new(name);
     let mut numbered = path.file_stem().unwrap_or(name).to_os_string();
-    numbered.push(format!(" ({attempt})"));
+    numbered.push([" (", &decimal(u64::from(attempt)), ")"].concat());
     if let Some(extension) = path.extension() {
         numbered.push(".");
         numbered.push(extension);

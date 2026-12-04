@@ -1,0 +1,8 @@
+[package]
+name = "wnn-text"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+wnn-win32 = { path = "../win32" }

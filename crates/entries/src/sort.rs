@@ -1,5 +1,7 @@
 use std::cmp::Ordering;
 
+use wnn_text::lowercase;
+
 use crate::entry::Entry;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -66,10 +68,10 @@ fn by_mode(a: &Entry, b: &Entry, mode: SortMode) -> Ordering {
 }
 
 fn by_name(a: &Entry, b: &Entry) -> Ordering {
-    a.name.to_lowercase().cmp(&b.name.to_lowercase())
+    lowercase(&a.name).cmp(&lowercase(&b.name))
 }
 
 fn by_extension(a: &Entry, b: &Entry) -> Ordering {
-    let lowered = |entry: &Entry| entry.extension().unwrap_or_default().to_lowercase();
+    let lowered = |entry: &Entry| lowercase(entry.extension().unwrap_or_default());
     lowered(a).cmp(&lowered(b))
 }

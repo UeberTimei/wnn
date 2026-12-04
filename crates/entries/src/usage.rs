@@ -1,5 +1,6 @@
-use std::fs;
 use std::path::Path;
+
+use wnn_win32::{find_all, DIRECTORY, REPARSE_POINT};
 
 use crate::entry::Entry;
 
@@ -7,14 +8,11 @@ pub fn dir_size(root: &Path) -> u64 {
     let mut total = 0;
     let mut pending = vec![root.to_path_buf()];
     while let Some(dir) = pending.pop() {
-        let Ok(children) = fs::read_dir(&dir) else {
-            continue;
-        };
-        for child in children.flatten() {
-            match child.metadata() {
-                Ok(metadata) if metadata.is_dir() => pending.push(child.path()),
-                Ok(metadata) => total += metadata.len(),
-                Err(_) => {}
+        for found in find_all(&dir).unwrap_or_default() {
+            if found.attributes & (DIRECTORY | REPARSE_POINT) == DIRECTORY {
+                pending.push(dir.join(&found.name));
+            } else {
+                total += found.size;
             }
         }
     }

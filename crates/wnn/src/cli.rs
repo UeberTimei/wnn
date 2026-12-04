@@ -39,7 +39,7 @@ pub fn parse(
                 let file = args.next().ok_or("--cd-file needs a path")?;
                 options.cd_file = Some(PathBuf::from(file));
             }
-            flag if flag.starts_with('-') => return Err(format!("unknown option: {flag}")),
+            flag if flag.starts_with('-') => return Err(["unknown option: ", flag].concat()),
             _ if options.start.is_some() => return Err("only one directory may be given".into()),
             _ => options.start = Some(PathBuf::from(&arg)),
         }

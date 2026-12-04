@@ -1,14 +1,14 @@
-use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
+/// Kept sorted so membership checks stay logarithmic on very large selections.
 #[derive(Debug, Clone, Default)]
 pub struct Selection {
-    paths: BTreeSet<PathBuf>,
+    paths: Vec<PathBuf>,
 }
 
 impl Selection {
     pub fn contains(&self, path: &Path) -> bool {
-        self.paths.contains(path)
+        self.position(path).is_ok()
     }
 
     pub fn len(&self) -> usize {
@@ -20,24 +20,36 @@ impl Selection {
     }
 
     pub fn to_vec(&self) -> Vec<PathBuf> {
-        self.paths.iter().cloned().collect()
+        self.paths.clone()
     }
 
     pub(crate) fn toggle(&mut self, path: PathBuf) {
-        if !self.paths.remove(&path) {
-            self.paths.insert(path);
+        match self.position(&path) {
+            Ok(index) => {
+                self.paths.remove(index);
+            }
+            Err(index) => self.paths.insert(index, path),
         }
     }
 
     pub(crate) fn remove(&mut self, path: &Path) {
-        self.paths.remove(path);
+        if let Ok(index) = self.position(path) {
+            self.paths.remove(index);
+        }
     }
 
     pub(crate) fn extend(&mut self, paths: impl IntoIterator<Item = PathBuf>) {
         self.paths.extend(paths);
+        self.paths.sort_unstable();
+        self.paths.dedup();
     }
 
     pub(crate) fn clear(&mut self) {
         self.paths.clear();
+    }
+
+    fn position(&self, path: &Path) -> Result<usize, usize> {
+        self.paths
+            .binary_search_by(|candidate| candidate.as_path().cmp(path))
     }
 }

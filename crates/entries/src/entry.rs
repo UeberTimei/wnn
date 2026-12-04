@@ -1,7 +1,6 @@
-use std::fs::{DirEntry, Metadata};
-use std::io;
 use std::path::{Path, PathBuf};
-use std::time::SystemTime;
+
+use wnn_win32::{Found, DIRECTORY, READONLY, REPARSE_POINT};
 
 use crate::hidden::is_hidden;
 
@@ -9,7 +8,6 @@ use crate::hidden::is_hidden;
 pub enum Kind {
     Dir,
     File,
-    Other,
 }
 
 #[derive(Debug, Clone)]
@@ -19,29 +17,29 @@ pub struct Entry {
     pub kind: Kind,
     pub is_symlink: bool,
     pub size: u64,
-    pub modified: Option<SystemTime>,
+    /// Windows FILETIME ticks (100 ns since 1601); zero when unknown.
+    pub modified: u64,
     pub hidden: bool,
     pub readonly: bool,
 }
 
 impl Entry {
-    pub fn from_dir_entry(child: &DirEntry) -> io::Result<Self> {
-        let path = child.path();
-        let link = child.metadata()?;
-        let is_symlink = link.file_type().is_symlink();
-        let followed = is_symlink.then(|| std::fs::metadata(&path).ok()).flatten();
-        let target = followed.as_ref().unwrap_or(&link);
-        let name = child.file_name().to_string_lossy().into_owned();
-        Ok(Self {
-            hidden: is_hidden(&name, &link),
-            name,
-            path,
-            kind: kind_of(target),
-            is_symlink,
-            size: target.len(),
-            modified: target.modified().ok(),
-            readonly: target.permissions().readonly(),
-        })
+    pub(crate) fn from_found(dir: &Path, found: Found) -> Self {
+        let kind = if found.attributes & DIRECTORY != 0 {
+            Kind::Dir
+        } else {
+            Kind::File
+        };
+        Self {
+            hidden: is_hidden(&found.name, found.attributes),
+            path: dir.join(&found.name),
+            name: found.name,
+            kind,
+            is_symlink: found.attributes & REPARSE_POINT != 0,
+            size: found.size,
+            modified: found.written,
+            readonly: found.attributes & READONLY != 0,
+        }
     }
 
     pub fn is_dir(&self) -> bool {
@@ -52,15 +50,5 @@ impl Entry {
         Path::new(&self.name)
             .extension()
             .and_then(|extension| extension.to_str())
-    }
-}
-
-fn kind_of(metadata: &Metadata) -> Kind {
-    if metadata.is_dir() {
-        Kind::Dir
-    } else if metadata.is_file() {
-        Kind::File
-    } else {
-        Kind::Other
     }
 }

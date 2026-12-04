@@ -1,9 +1,11 @@
-use std::fs;
 use std::path::{Path, PathBuf};
+
+use wnn_entries::read_dir;
 
 use crate::error::{IoContext, OpError, Result};
 use crate::paths::{file_name, is_inside};
 use crate::unique::unique_destination;
+use wnn_win32::{self as win32, DIRECTORY};
 
 pub fn copy_into(source: &Path, dest_dir: &Path) -> Result<PathBuf> {
     let name = file_name(source)?;
@@ -16,20 +18,18 @@ pub fn copy_into(source: &Path, dest_dir: &Path) -> Result<PathBuf> {
 }
 
 pub(crate) fn copy_tree(source: &Path, target: &Path) -> Result<()> {
-    let metadata = fs::symlink_metadata(source).at("read", source)?;
-    if metadata.is_dir() {
+    let attributes = win32::attributes(source).at("read", source)?;
+    if attributes & DIRECTORY != 0 {
         copy_dir(source, target)
     } else {
-        fs::copy(source, target).map(|_| ()).at("copy", source)
+        win32::copy_file(source, target).at("copy", source)
     }
 }
 
 fn copy_dir(source: &Path, target: &Path) -> Result<()> {
-    fs::create_dir(target).at("create", target)?;
-    fs::read_dir(source)
+    win32::create_dir(target).at("create", target)?;
+    read_dir(source)
         .at("read", source)?
-        .try_for_each(|child| {
-            let child = child.at("read", source)?.path();
-            copy_tree(&child, &target.join(child.file_name().unwrap_or_default()))
-        })
+        .iter()
+        .try_for_each(|child| copy_tree(&child.path, &target.join(&child.name)))
 }

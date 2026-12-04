@@ -1,4 +1,4 @@
-use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
+use crate::term::{KeyCode, KeyEvent, KeyModifiers};
 
 /// Ctrl without Alt; Windows reports AltGr characters as Ctrl+Alt, which are plain typing.
 pub fn is_control(key: KeyEvent) -> bool {

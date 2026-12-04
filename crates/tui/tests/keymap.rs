@@ -1,6 +1,5 @@
-use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
 use wnn_session::{Action, BookmarkIntent, Mode, PromptKind};
-use wnn_tui::translate;
+use wnn_tui::{translate, KeyCode, KeyEvent, KeyModifiers};
 
 fn press(code: KeyCode) -> KeyEvent {
     KeyEvent::new(code, KeyModifiers::NONE)
