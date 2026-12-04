@@ -1,0 +1,72 @@
+use wnn_fileops::{copy_into, create, move_into, remove, rename};
+
+use crate::report::summarize;
+use crate::session::Session;
+
+#[derive(Debug, Clone, Copy)]
+pub(crate) enum Transfer {
+    Copy,
+    Move,
+}
+
+impl Session {
+    pub(crate) fn paste(&mut self, transfer: Transfer) {
+        let sources = self.selection.to_vec();
+        if sources.is_empty() {
+            return self.notify("nothing selected");
+        }
+        let destination = self.context().cwd().to_path_buf();
+        let results: Vec<_> = sources
+            .iter()
+            .map(|source| match transfer {
+                Transfer::Copy => copy_into(source, &destination),
+                Transfer::Move => move_into(source, &destination),
+            })
+            .collect();
+        if results.iter().all(Result::is_ok) {
+            self.selection.clear();
+        }
+        let verb = match transfer {
+            Transfer::Copy => "copied",
+            Transfer::Move => "moved",
+        };
+        self.refresh();
+        self.notify(summarize(verb, &results));
+    }
+
+    pub(crate) fn delete_pending(&mut self) {
+        let targets = std::mem::take(&mut self.pending_delete);
+        let results: Vec<_> = targets.iter().map(|path| remove(path)).collect();
+        targets
+            .iter()
+            .zip(&results)
+            .filter(|(_, result)| result.is_ok())
+            .for_each(|(path, _)| self.selection.remove(path));
+        self.refresh();
+        self.notify(summarize("deleted", &results));
+    }
+
+    pub(crate) fn rename_current(&mut self, new_name: &str) {
+        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
+            return;
+        };
+        match rename(&path, new_name) {
+            Ok(renamed) => {
+                self.selection.remove(&path);
+                self.refresh();
+                self.focus_on(&renamed);
+            }
+            Err(error) => self.notify(error.to_string()),
+        }
+    }
+
+    pub(crate) fn create_entry(&mut self, name: &str) {
+        match create(self.context().cwd(), name) {
+            Ok(created) => {
+                self.refresh();
+                self.focus_on(&created);
+            }
+            Err(error) => self.notify(error.to_string()),
+        }
+    }
+}

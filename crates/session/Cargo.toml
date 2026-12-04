@@ -1,0 +1,12 @@
+[package]
+name = "wnn-session"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+wnn-entries = { path = "../entries" }
+wnn-fileops = { path = "../fileops" }
+
+[dev-dependencies]
+tempfile = "3"

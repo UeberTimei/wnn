@@ -1,0 +1,105 @@
+use std::io;
+use std::path::PathBuf;
+
+use crate::bookmarks::Bookmarks;
+use crate::context::Context;
+use crate::effects::{Effect, Exit};
+use crate::input::Input;
+use crate::mode::Mode;
+use crate::selection::Selection;
+
+pub const CONTEXT_COUNT: usize = 4;
+const DEFAULT_VIEWPORT: usize = 20;
+
+#[derive(Debug)]
+pub struct Session {
+    pub(crate) contexts: Vec<Context>,
+    pub(crate) active: usize,
+    pub(crate) selection: Selection,
+    pub(crate) bookmarks: Bookmarks,
+    pub(crate) mode: Mode,
+    pub(crate) input: Input,
+    pub(crate) pending_delete: Vec<PathBuf>,
+    pub(crate) status: Option<String>,
+    pub(crate) effect: Option<Effect>,
+    pub(crate) exit: Option<Exit>,
+    pub(crate) viewport: usize,
+}
+
+impl Session {
+    pub fn new(start: PathBuf) -> io::Result<Self> {
+        let first = Context::open(start)?;
+        Ok(Self {
+            contexts: vec![first; CONTEXT_COUNT],
+            active: 0,
+            selection: Selection::default(),
+            bookmarks: Bookmarks::default(),
+            mode: Mode::Browse,
+            input: Input::default(),
+            pending_delete: Vec::new(),
+            status: None,
+            effect: None,
+            exit: None,
+            viewport: DEFAULT_VIEWPORT,
+        })
+    }
+
+    pub fn context(&self) -> &Context {
+        &self.contexts[self.active]
+    }
+
+    pub fn contexts(&self) -> &[Context] {
+        &self.contexts
+    }
+
+    pub fn active_index(&self) -> usize {
+        self.active
+    }
+
+    pub fn selection(&self) -> &Selection {
+        &self.selection
+    }
+
+    pub fn mode(&self) -> Mode {
+        self.mode
+    }
+
+    pub fn input(&self) -> &Input {
+        &self.input
+    }
+
+    pub fn status(&self) -> Option<&str> {
+        self.status.as_deref()
+    }
+
+    pub fn pending_delete_count(&self) -> usize {
+        self.pending_delete.len()
+    }
+
+    pub fn exit(&self) -> Option<&Exit> {
+        self.exit.as_ref()
+    }
+
+    pub fn take_effect(&mut self) -> Option<Effect> {
+        self.effect.take()
+    }
+
+    pub fn notify(&mut self, message: impl Into<String>) {
+        self.status = Some(message.into());
+    }
+
+    pub fn set_viewport(&mut self, height: usize) {
+        self.viewport = height;
+        self.context_mut().fit_viewport(height);
+    }
+
+    pub(crate) fn context_mut(&mut self) -> &mut Context {
+        &mut self.contexts[self.active]
+    }
+
+    pub(crate) fn report(&mut self, result: io::Result<()>) {
+        if let Err(error) = result {
+            self.notify(error.to_string());
+        }
+    }
+}
