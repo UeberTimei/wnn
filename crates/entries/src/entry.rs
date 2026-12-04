@@ -1,4 +1,4 @@
-use std::fs::Metadata;
+use std::fs::{DirEntry, Metadata};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
@@ -25,16 +25,19 @@ pub struct Entry {
 }
 
 impl Entry {
-    pub fn from_path(path: &Path) -> io::Result<Self> {
-        let link = std::fs::symlink_metadata(path)?;
-        let target = std::fs::metadata(path).unwrap_or_else(|_| link.clone());
-        let name = display_name(path);
+    pub fn from_dir_entry(child: &DirEntry) -> io::Result<Self> {
+        let path = child.path();
+        let link = child.metadata()?;
+        let is_symlink = link.file_type().is_symlink();
+        let followed = is_symlink.then(|| std::fs::metadata(&path).ok()).flatten();
+        let target = followed.as_ref().unwrap_or(&link);
+        let name = child.file_name().to_string_lossy().into_owned();
         Ok(Self {
             hidden: is_hidden(&name, &link),
             name,
-            path: path.to_path_buf(),
-            kind: kind_of(&target),
-            is_symlink: link.file_type().is_symlink(),
+            path,
+            kind: kind_of(target),
+            is_symlink,
             size: target.len(),
             modified: target.modified().ok(),
             readonly: target.permissions().readonly(),
@@ -50,12 +53,6 @@ impl Entry {
             .extension()
             .and_then(|extension| extension.to_str())
     }
-}
-
-fn display_name(path: &Path) -> String {
-    path.file_name()
-        .map(|name| name.to_string_lossy().into_owned())
-        .unwrap_or_else(|| path.display().to_string())
 }
 
 fn kind_of(metadata: &Metadata) -> Kind {
