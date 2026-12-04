@@ -1,9 +1,8 @@
 # wnn
 
-A terminal file manager for Windows, written in Rust and modelled on
-[nnn](https://github.com/jarun/nnn). nnn only targets Unix; wnn keeps its
-keyboard-driven workflow and runs natively in PowerShell and
-`cmd`.
+A port of [nnn](https://github.com/jarun/nnn) to Windows, written in Rust.
+nnn only targets Unix. wnn brings its features to PowerShell
+and `cmd`.
 
 ## Build and run
 
@@ -11,6 +10,87 @@ keyboard-driven workflow and runs natively in PowerShell and
 cargo run --release -p wnn -- [DIR]
 cargo xtask ci          # fmt, clippy (warnings denied), tests
 ```
+
+## Port status
+
+`[x]` ported, `[ ]` still to port. Partly ported items stay unchecked, with the
+missing part noted.
+
+### Quality
+- [x] Privacy-aware (no user data is collected)
+- [x] Static analysis integrated (clippy with warnings denied in CI)
+
+### Frugal
+- [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
+- [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
+- [ ] Minimizes screen refresh with fast line redraws
+- [ ] 1-column mode for smaller terminals
+- [ ] Hackable: compile in/out features and dependencies
+
+### Portable
+- [ ] Language-agnostic plugins
+- [x] Single binary available (no need to install)
+- [x] Minimal library deps, easy to compile
+- [x] No config file, sensible defaults
+- [ ] Plugin to backup configuration
+- [ ] Unicode support; wide characters are not yet handled
+
+### Modes
+- [x] Light (default) and detail mode
+- [ ] Disk usage analyzer (block/apparent); recursive sizes exist, apparent/block choice and background computation are missing
+- [ ] File picker mode and (neo)vim plugin
+
+### Navigation
+- [ ] Filter with automatic dir entry on unique match
+- [ ] Type-to-nav (turbo navigation/always filter) mode
+- [ ] Jump to an entry with visible relative offset
+- [ ] Contexts with custom colors; four contexts work, colors are missing
+- [ ] Sessions, bookmarks, mark and visit a dir; bookmarks work but are not saved
+- [ ] Remote mounts
+- [ ] Familiar shortcuts (arrows, `~`, `-`, `@`); `@` is missing
+- [x] `cd` on quit (shell integration)
+- [ ] Proceed to next file on file open and selection
+
+### Search
+- [x] Instant filtering with search-as-you-type (substring)
+- [ ] Fuzzy and regex filters
+- [ ] Subtree search plugin to open or edit files
+
+### Sort
+- [ ] Ordered pure numeric names by default
+- [x] Case-insensitive (natural) sort
+- [ ] By name, access/change/mod time, size, extension; access and change time are missing
+- [x] Reverse sort
+- [ ] Directory-specific ordering
+
+### Mimes
+- [ ] Built-in previewer for directory and text files
+- [ ] FIFO-based previewer plugins
+- [x] Open with the default app or a custom opener
+- [ ] File-specific colors
+- [ ] Icons and emojis
+- [ ] Plugin for image, video and audio thumbnails
+- [ ] Create, list, extract (to), mount archives
+- [ ] Option to open all text files in `$EDITOR`
+
+### Convenience
+- [ ] Detailed file stats and mime information
+- [ ] Run plugins and custom commands with hotkeys
+- [ ] Trash utility integration (Recycle Bin on Windows)
+- [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
+- [ ] Create (with parents), rename, duplicate files and dirs; duplicate is missing
+- [ ] Create new file or directory (tree) on startup
+- [ ] Batch renamer for selection or dir
+- [ ] List input stream of file paths from stdin or plugin
+- [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
+- [ ] Copy, move paths in system clipboard to current dir
+- [ ] Dir updates, notification on `cp`, `mv`, `rm` completion
+- [ ] Copy file paths to system clipboard on select
+- [ ] Launch apps, run commands, spawn a shell, toggle exe; toggle exe is missing
+- [ ] Access context paths/files at prompt or spawned shell
+- [ ] Lock terminal after configurable idle timeout
+- [ ] Capture and show output of a program in help screen
+- [ ] Basic support for screen readers and braille displays
 
 ## Keys
 
@@ -20,7 +100,7 @@ cargo xtask ci          # fmt, clippy (warnings denied), tests
 | `Enter` `l` `Right` / `h` `Left` `Backspace` | open / parent |
 | `~` `-` `\` | home / previous directory / drive root |
 | `B`+digit, `b`+digit, `b`+letter | save bookmark / jump to bookmark / jump to drive |
-| `1`-`4`, `Tab` | switch context (independent panes) |
+| `1`-`4`, `Tab` | switch context |
 | `/` | filter as you type (`Enter` keeps, `Esc` clears) |
 | `Space` `a` `A` `Esc` | select / select all / invert / clear |
 | `p` `v` | copy / move the selection into the current directory |
