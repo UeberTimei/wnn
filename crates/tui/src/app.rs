@@ -1,4 +1,5 @@
 use std::io;
+use std::time::Duration;
 
 use ratatui::crossterm::event::{self, Event, KeyEvent, KeyEventKind};
 use ratatui::DefaultTerminal;
@@ -19,11 +20,20 @@ fn event_loop(terminal: &mut DefaultTerminal, session: &mut Session) -> io::Resu
     loop {
         session.set_viewport(view::list_height(terminal.size()?.height));
         terminal.draw(|frame| view::render(frame, session))?;
+        drain_events(terminal, session)?;
+        if let Some(exit) = session.exit() {
+            return Ok(exit.clone());
+        }
+    }
+}
+
+fn drain_events(terminal: &mut DefaultTerminal, session: &mut Session) -> io::Result<()> {
+    loop {
         if let Event::Key(key) = event::read()? {
             handle_key(terminal, session, key);
         }
-        if let Some(exit) = session.exit() {
-            return Ok(exit.clone());
+        if session.exit().is_some() || !event::poll(Duration::ZERO)? {
+            return Ok(());
         }
     }
 }
