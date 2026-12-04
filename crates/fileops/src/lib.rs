@@ -1,0 +1,15 @@
+mod copy;
+mod create;
+mod error;
+mod paths;
+mod remove;
+mod rename;
+mod transfer;
+mod unique;
+
+pub use copy::copy_into;
+pub use create::create;
+pub use error::{OpError, Result};
+pub use remove::remove;
+pub use rename::rename;
+pub use transfer::move_into;
