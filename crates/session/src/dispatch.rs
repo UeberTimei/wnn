@@ -1,0 +1,81 @@
+use crate::action::Action;
+use crate::effects::{Effect, Exit};
+use crate::file_ops::Transfer;
+use crate::mode::{BookmarkIntent, Mode};
+use crate::session::{Session, CONTEXT_COUNT};
+
+impl Session {
+    pub fn apply(&mut self, action: Action) {
+        self.status = None;
+        if action == Action::Quit {
+            self.exit = Some(Exit::Plain);
+            return;
+        }
+        match self.mode {
+            Mode::Browse => self.browse(action),
+            Mode::Filter => self.filtering(action),
+            Mode::Prompt(kind) => self.prompting(kind, action),
+            Mode::ConfirmDelete => self.confirming_delete(action),
+            Mode::Bookmark(intent) => self.bookmarking(intent, action),
+            Mode::Help => self.mode = Mode::Browse,
+        }
+    }
+
+    fn browse(&mut self, action: Action) {
+        match action {
+            Action::Up => self.context_mut().move_by(-1),
+            Action::Down => self.context_mut().move_by(1),
+            Action::PageUp => self.move_page(-1),
+            Action::PageDown => self.move_page(1),
+            Action::First => self.context_mut().first(),
+            Action::Last => self.context_mut().last(),
+            Action::Open => self.open_selected(),
+            Action::Parent => self.go_up(),
+            Action::Home => self.go_home(),
+            Action::Back => self.go_back(),
+            Action::Root => self.go_root(),
+            Action::ToggleHidden => self.context_mut().toggle_hidden(),
+            Action::ToggleDetail => self.context_mut().toggle_detail(),
+            Action::CycleSort => self.context_mut().cycle_sort(),
+            Action::ToggleReverse => self.context_mut().toggle_reverse(),
+            Action::ToggleUsage => self.toggle_usage(),
+            Action::ToggleSelect => self.toggle_select(),
+            Action::SelectAll => self.select_all(),
+            Action::InvertSelection => self.invert_selection(),
+            Action::Escape => self.escape(),
+            Action::PasteCopy => self.paste(Transfer::Copy),
+            Action::PasteMove => self.paste(Transfer::Move),
+            Action::StartFilter => self.start_filter(),
+            Action::StartRename => self.start_rename(),
+            Action::StartNew => self.start_new(),
+            Action::StartDelete => self.start_delete(),
+            Action::StartOpenWith => self.start_open_with(),
+            Action::JumpBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Jump),
+            Action::SetBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Set),
+            Action::Edit => self.edit_current(),
+            Action::Shell => self.effect = Some(Effect::Shell(self.context().cwd().to_path_buf())),
+            Action::Help => self.mode = Mode::Help,
+            Action::Reload => self.refresh(),
+            Action::SwitchContext(index) => self.switch_context(index),
+            Action::NextContext => self.switch_context((self.active + 1) % CONTEXT_COUNT),
+            Action::QuitToCwd => {
+                self.exit = Some(Exit::ChangeDir(self.context().cwd().to_path_buf()))
+            }
+            Action::Quit
+            | Action::Char(_)
+            | Action::Backspace
+            | Action::Submit
+            | Action::Cancel => {}
+        }
+    }
+
+    fn move_page(&mut self, direction: isize) {
+        let page = self.viewport.saturating_sub(1).max(1) as isize;
+        self.context_mut().move_by(direction * page);
+    }
+
+    fn toggle_usage(&mut self) {
+        let result = self.context_mut().toggle_usage();
+        self.report(result);
+    }
+}

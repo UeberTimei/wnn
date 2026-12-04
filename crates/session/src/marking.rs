@@ -1,0 +1,54 @@
+use std::path::PathBuf;
+
+use crate::session::Session;
+
+impl Session {
+    pub(crate) fn toggle_select(&mut self) {
+        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
+            return;
+        };
+        self.selection.toggle(path);
+        self.context_mut().move_by(1);
+    }
+
+    pub(crate) fn select_all(&mut self) {
+        let paths = self.visible_paths();
+        self.selection.extend(paths);
+    }
+
+    pub(crate) fn invert_selection(&mut self) {
+        for path in self.visible_paths() {
+            self.selection.toggle(path);
+        }
+    }
+
+    /// Escape drops the selection first, then the filter.
+    pub(crate) fn escape(&mut self) {
+        if self.selection.is_empty() {
+            self.context_mut().set_filter("");
+        } else {
+            self.selection.clear();
+        }
+    }
+
+    /// The selection when there is one, otherwise the entry under the cursor.
+    pub(crate) fn targets(&self) -> Vec<PathBuf> {
+        if self.selection.is_empty() {
+            self.context()
+                .current()
+                .map(|entry| entry.path.clone())
+                .into_iter()
+                .collect()
+        } else {
+            self.selection.to_vec()
+        }
+    }
+
+    fn visible_paths(&self) -> Vec<PathBuf> {
+        self.context()
+            .entries()
+            .iter()
+            .map(|entry| entry.path.clone())
+            .collect()
+    }
+}
