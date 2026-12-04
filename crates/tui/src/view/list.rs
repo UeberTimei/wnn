@@ -1,42 +1,43 @@
 use std::path::MAIN_SEPARATOR;
 
-use ratatui::layout::Rect;
-use ratatui::style::{Style, Stylize};
-use ratatui::text::Line;
-use ratatui::widgets::Paragraph;
-use ratatui::Frame;
 use wnn_entries::Entry;
 use wnn_session::{Context, Session};
+use wnn_text::{pad_left, pad_right};
 
 use crate::format::{fit, format_time, human_size};
+use crate::term::{Frame, Style};
 
-pub fn render(frame: &mut Frame, area: Rect, session: &Session) {
+const FIRST_ROW: usize = 1;
+
+pub fn render(frame: &mut Frame, rows: usize, session: &Session) {
     let context = session.context();
     if context.entries().is_empty() {
-        frame.render_widget(empty_notice(context), area);
+        frame.put(0, FIRST_ROW, empty_notice(context), Style::PLAIN.dim());
         return;
     }
-    let rows: Vec<Line> = context
+    context
         .entries()
         .iter()
         .enumerate()
         .skip(context.offset())
-        .take(usize::from(area.height))
-        .map(|(index, entry)| row(session, entry, index == context.cursor(), area.width))
-        .collect();
-    frame.render_widget(Paragraph::new(rows), area);
+        .take(rows)
+        .for_each(|(index, entry)| {
+            let is_cursor = index == context.cursor();
+            let text = row_text(session, entry, frame.width());
+            let line = index - context.offset() + FIRST_ROW;
+            frame.put(0, line, &text, row_style(entry, is_cursor));
+        });
 }
 
-fn empty_notice(context: &Context) -> Line<'static> {
-    let message = if context.filter().is_empty() {
+fn empty_notice(context: &Context) -> &'static str {
+    if context.filter().is_empty() {
         "  (empty)"
     } else {
         "  (no matches)"
-    };
-    Line::raw(message).dim()
+    }
 }
 
-fn row(session: &Session, entry: &Entry, is_cursor: bool, width: u16) -> Line<'static> {
+fn row_text(session: &Session, entry: &Entry, width: usize) -> String {
     let context = session.context();
     let marker = if session.selection().contains(&entry.path) {
         '+'
@@ -48,20 +49,23 @@ fn row(session: &Session, entry: &Entry, is_cursor: bool, width: u16) -> Line<'s
     } else {
         String::new()
     };
-    let name_width = usize::from(width).saturating_sub(2 + detail.chars().count());
+    let name_width = width.saturating_sub(2 + detail.chars().count());
     let name = fit(&display_name(entry), name_width);
-    Line::styled(
-        format!("{marker} {name:<name_width$}{detail}"),
-        row_style(entry, is_cursor),
-    )
+    [
+        &*String::from(marker),
+        " ",
+        &*pad_right(&name, name_width),
+        &*detail,
+    ]
+    .concat()
 }
 
 fn display_name(entry: &Entry) -> String {
+    let mut name = entry.name.clone();
     if entry.is_dir() {
-        format!("{}{MAIN_SEPARATOR}", entry.name)
-    } else {
-        entry.name.clone()
+        name.push(MAIN_SEPARATOR);
     }
+    name
 }
 
 fn detail_text(entry: &Entry, usage: bool) -> String {
@@ -71,16 +75,24 @@ fn detail_text(entry: &Entry, usage: bool) -> String {
         human_size(entry.size)
     };
     let flag = if entry.readonly { 'r' } else { ' ' };
-    format!(" {flag} {size:>8}  {}", format_time(entry.modified))
+    [
+        " ",
+        &*String::from(flag),
+        " ",
+        &*pad_left(&size, 8),
+        "  ",
+        &*format_time(entry.modified),
+    ]
+    .concat()
 }
 
 fn row_style(entry: &Entry, is_cursor: bool) -> Style {
     let base = if entry.is_dir() {
-        Style::new().blue().bold()
+        Style::PLAIN.blue().bold()
     } else if entry.hidden {
-        Style::new().dark_gray()
+        Style::PLAIN.gray()
     } else {
-        Style::new()
+        Style::PLAIN
     };
     if is_cursor {
         base.reversed()

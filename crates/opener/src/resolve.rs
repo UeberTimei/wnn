@@ -1,10 +1,9 @@
-use std::path::PathBuf;
+use std::env;
+use std::path::{Path, PathBuf};
 
-#[cfg(windows)]
+use wnn_win32::is_file;
+
 pub fn resolve_program(program: &str) -> PathBuf {
-    use std::env;
-    use std::path::Path;
-
     let path = Path::new(program);
     if path.components().count() > 1 || path.extension().is_some() {
         return path.to_path_buf();
@@ -18,13 +17,8 @@ pub fn resolve_program(program: &str) -> PathBuf {
         .flat_map(|dir| {
             extensions
                 .split(';')
-                .map(move |extension| dir.join(format!("{program}{extension}")))
+                .map(move |extension| dir.join([program, extension].concat()))
         })
-        .find(|candidate| candidate.is_file())
+        .find(|candidate| is_file(candidate))
         .unwrap_or_else(|| path.to_path_buf())
-}
-
-#[cfg(not(windows))]
-pub fn resolve_program(program: &str) -> PathBuf {
-    PathBuf::from(program)
 }

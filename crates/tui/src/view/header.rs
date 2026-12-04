@@ -1,20 +1,18 @@
-use ratatui::layout::Rect;
-use ratatui::style::Stylize;
-use ratatui::text::{Line, Span};
-use ratatui::Frame;
 use wnn_session::{Session, CONTEXT_COUNT};
+use wnn_text::decimal;
 
-pub fn render(frame: &mut Frame, area: Rect, session: &Session) {
-    let tabs = (0..CONTEXT_COUNT).map(|index| tab(index, index == session.active_index()));
-    let path = Span::raw(format!(" {}", session.context().cwd().display())).bold();
-    frame.render_widget(Line::from_iter(tabs.chain([path])), area);
-}
+use crate::term::{Frame, Style};
 
-fn tab(index: usize, active: bool) -> Span<'static> {
-    let label = Span::raw(format!(" {} ", index + 1));
-    if active {
-        label.reversed()
-    } else {
-        label.dim()
-    }
+pub fn render(frame: &mut Frame, session: &Session) {
+    let after_tabs = (0..CONTEXT_COUNT).fold(0, |column, index| {
+        let style = if index == session.active_index() {
+            Style::PLAIN.reversed()
+        } else {
+            Style::PLAIN.dim()
+        };
+        let label = [" ", &decimal(index as u64 + 1), " "].concat();
+        frame.put(column, 0, &label, style)
+    });
+    let path = [" ", &*session.context().cwd().to_string_lossy()].concat();
+    frame.put(after_tabs, 0, &path, Style::PLAIN.bold());
 }

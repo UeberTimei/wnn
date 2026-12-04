@@ -1,31 +1,35 @@
-use std::fs::{self, Metadata};
+use std::io;
 use std::path::Path;
 
+use wnn_entries::read_dir;
+
 use crate::error::{IoContext, Result};
+use wnn_win32::{self as win32, DIRECTORY, READONLY, REPARSE_POINT};
 
 pub fn remove(path: &Path) -> Result<()> {
-    let metadata = fs::symlink_metadata(path).at("read", path)?;
-    let outcome = if metadata.is_dir() {
-        fs::remove_dir_all(path)
-    } else if metadata.is_symlink() && path.is_dir() {
-        fs::remove_dir(path)
-    } else {
-        clear_readonly(path, &metadata);
-        fs::remove_file(path)
-    };
-    outcome.at("delete", path)
+    let attributes = win32::attributes(path).at("read", path)?;
+    remove_with(path, attributes).at("delete", path)
 }
 
-// The readonly attribute blocks deletion on Windows but not on Unix.
-#[cfg(windows)]
-#[allow(clippy::permissions_set_readonly_false)]
-fn clear_readonly(path: &Path, metadata: &Metadata) {
-    let mut permissions = metadata.permissions();
-    if permissions.readonly() {
-        permissions.set_readonly(false);
-        let _ = fs::set_permissions(path, permissions);
+fn remove_with(path: &Path, attributes: u32) -> io::Result<()> {
+    if attributes & READONLY != 0 {
+        let _ = win32::set_attributes(path, attributes & !READONLY);
+    }
+    match attributes & (DIRECTORY | REPARSE_POINT) {
+        0 | REPARSE_POINT => win32::remove_file(path),
+        DIRECTORY => {
+            read_dir(path)?
+                .iter()
+                .try_for_each(|child| remove_with(&child.path, child_attributes(child)))?;
+            win32::remove_dir(path)
+        }
+        _ => win32::remove_dir(path),
     }
 }
 
-#[cfg(not(windows))]
-fn clear_readonly(_path: &Path, _metadata: &Metadata) {}
+fn child_attributes(child: &wnn_entries::Entry) -> u32 {
+    let directory = if child.is_dir() { DIRECTORY } else { 0 };
+    let link = if child.is_symlink { REPARSE_POINT } else { 0 };
+    let readonly = if child.readonly { READONLY } else { 0 };
+    directory | link | readonly
+}

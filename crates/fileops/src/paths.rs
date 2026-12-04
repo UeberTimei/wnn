@@ -1,18 +1,27 @@
 use std::ffi::OsStr;
-use std::path::{Component, Path};
+use std::io;
+use std::path::{Component, Path, PathBuf};
+
+use wnn_text::lowercase;
+use wnn_win32::full_path;
 
 use crate::error::{OpError, Result};
 
 pub fn file_name(path: &Path) -> Result<&OsStr> {
     path.file_name()
-        .ok_or_else(|| OpError::InvalidName(path.display().to_string()))
+        .ok_or_else(|| OpError::InvalidName(path.to_string_lossy().into_owned()))
 }
 
 pub fn is_inside(dir: &Path, ancestor: &Path) -> bool {
-    match (dir.canonicalize(), ancestor.canonicalize()) {
+    match (folded(dir), folded(ancestor)) {
         (Ok(dir), Ok(ancestor)) => dir.starts_with(ancestor),
         _ => false,
     }
+}
+
+fn folded(path: &Path) -> io::Result<PathBuf> {
+    let full = full_path(path)?;
+    Ok(PathBuf::from(lowercase(&full.to_string_lossy())))
 }
 
 pub fn validate_file_name(name: &str) -> Result<&str> {

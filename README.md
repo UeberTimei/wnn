@@ -21,6 +21,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
+- [x] Tiny binary: 91 KiB (about 93 KB) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -135,5 +136,7 @@ function n {
 | `fileops` | copy, move, delete, rename, create |
 | `opener` | default-app launch and foreground programs |
 | `session` | terminal-independent state: contexts, selection, modes, actions |
-| `tui` | keymap, rendering and the event loop (ratatui) |
+| `tui` | keymap, own console layer, rendering and the event loop |
+| `text` | number, padding and case helpers without `core::fmt` |
+| `win32` | the only crate with `unsafe`: every kernel32 call behind safe functions |
 | `wnn` | binary: argument parsing and shell integration |

@@ -1,6 +1,8 @@
 use std::io;
 use std::path::PathBuf;
 
+use wnn_text::describe_io;
+
 use crate::bookmarks::Bookmarks;
 use crate::context::Context;
 use crate::effects::{Effect, Exit};
@@ -99,7 +101,7 @@ impl Session {
 
     pub(crate) fn report(&mut self, result: io::Result<()>) {
         if let Err(error) = result {
-            self.notify(error.to_string());
+            self.notify(describe_io(&error));
         }
     }
 }

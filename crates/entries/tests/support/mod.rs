@@ -9,7 +9,7 @@ pub fn entry(name: &str, kind: Kind, size: u64) -> Entry {
         kind,
         is_symlink: false,
         size,
-        modified: None,
+        modified: 0,
         hidden: name.starts_with('.'),
         readonly: false,
     }

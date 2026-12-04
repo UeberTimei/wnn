@@ -2,6 +2,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use wnn_session::Session;
+use wnn_win32::full_path;
 
 use crate::cli::Options;
 use crate::exit::record;
@@ -13,8 +14,5 @@ pub fn run(options: &Options) -> io::Result<()> {
 }
 
 fn start_directory(requested: Option<&Path>) -> io::Result<PathBuf> {
-    match requested {
-        Some(path) => std::path::absolute(path),
-        None => std::env::current_dir(),
-    }
+    full_path(requested.unwrap_or_else(|| Path::new(".")))
 }

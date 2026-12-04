@@ -1,21 +1,42 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-#[derive(Debug, thiserror::Error)]
+use wnn_text::describe_io;
+
+#[derive(Debug)]
 pub enum OpError {
-    #[error("{action} {path}: {source}")]
     Io {
         action: &'static str,
         path: PathBuf,
-        #[source]
         source: io::Error,
     },
-    #[error("{0} already exists")]
     Exists(PathBuf),
-    #[error("invalid name: {0:?}")]
     InvalidName(String),
-    #[error("cannot place {0} inside itself")]
     IntoItself(PathBuf),
+}
+
+impl OpError {
+    pub fn message(&self) -> String {
+        match self {
+            Self::Io {
+                action,
+                path,
+                source,
+            } => [
+                action,
+                " ",
+                &*path.to_string_lossy(),
+                ": ",
+                &*describe_io(source),
+            ]
+            .concat(),
+            Self::Exists(path) => [&*path.to_string_lossy(), " already exists"].concat(),
+            Self::InvalidName(name) => ["invalid name: \"", name, "\""].concat(),
+            Self::IntoItself(path) => {
+                ["cannot place ", &*path.to_string_lossy(), " inside itself"].concat()
+            }
+        }
+    }
 }
 
 pub type Result<T> = std::result::Result<T, OpError>;

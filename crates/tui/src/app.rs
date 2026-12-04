@@ -1,51 +1,52 @@
 use std::io;
-use std::time::Duration;
 
-use ratatui::crossterm::event::{self, Event, KeyEvent, KeyEventKind};
-use ratatui::DefaultTerminal;
 use wnn_session::{Exit, Session};
 
 use crate::effects::perform;
 use crate::keymap::translate;
+use crate::term::{self, Frame, Input, KeyEvent};
 use crate::view;
 
 pub fn run(mut session: Session) -> io::Result<Exit> {
-    let mut terminal = ratatui::init();
-    let outcome = event_loop(&mut terminal, &mut session);
-    ratatui::restore();
+    term::resume()?;
+    let outcome = event_loop(&mut session);
+    term::suspend();
     outcome
 }
 
-fn event_loop(terminal: &mut DefaultTerminal, session: &mut Session) -> io::Result<Exit> {
+fn event_loop(session: &mut Session) -> io::Result<Exit> {
+    let mut input = Input::default();
     loop {
-        session.set_viewport(view::list_height(terminal.size()?.height));
-        terminal.draw(|frame| view::render(frame, session))?;
-        drain_events(terminal, session)?;
+        let (width, height) = term::size()?;
+        session.set_viewport(view::list_height(height));
+        let mut frame = Frame::new(width, height);
+        view::render(&mut frame, session);
+        term::present(&frame)?;
+        drain_events(&mut input, session)?;
         if let Some(exit) = session.exit() {
             return Ok(exit.clone());
         }
     }
 }
 
-fn drain_events(terminal: &mut DefaultTerminal, session: &mut Session) -> io::Result<()> {
-    loop {
-        if let Event::Key(key) = event::read()? {
-            handle_key(terminal, session, key);
+/// Handles the key that woke the loop and every key already queued, so a burst costs one redraw.
+fn drain_events(input: &mut Input, session: &mut Session) -> io::Result<()> {
+    let mut block = true;
+    while let Some(key) = input.next_key(block)? {
+        handle_key(session, key);
+        if session.exit().is_some() {
+            break;
         }
-        if session.exit().is_some() || !event::poll(Duration::ZERO)? {
-            return Ok(());
-        }
+        block = false;
     }
+    Ok(())
 }
 
-fn handle_key(terminal: &mut DefaultTerminal, session: &mut Session, key: KeyEvent) {
-    if key.kind != KeyEventKind::Press {
-        return;
-    }
+fn handle_key(session: &mut Session, key: KeyEvent) {
     if let Some(action) = translate(session.mode(), key) {
         session.apply(action);
     }
     if let Some(effect) = session.take_effect() {
-        perform(terminal, session, effect);
+        perform(session, effect);
     }
 }
