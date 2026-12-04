@@ -1,0 +1,12 @@
+[package]
+name = "wnn"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+wnn-session = { path = "../session" }
+wnn-tui = { path = "../tui" }
+
+[dev-dependencies]
+tempfile = "3"
