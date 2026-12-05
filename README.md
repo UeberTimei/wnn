@@ -36,7 +36,7 @@ missing part noted.
 - [x] Minimal library deps, easy to compile
 - [x] No config file, sensible defaults
 - [x] Plugin to backup configuration (`nbak.ps1`, zips plugins and `NNN_*` into `%APPDATA%wnnbackups`)
-- [ ] Unicode support; wide characters are not yet handled
+- [x] Unicode support (wide and combining characters)
 
 ### Modes
 - [x] Light (default) and detail mode

@@ -1,6 +1,6 @@
 use wnn_text::push_decimal;
 
-use super::frame::Frame;
+use super::frame::{Frame, CONTINUATION};
 use super::style::Style;
 
 const RESET: &str = "\x1b[0m";
@@ -10,7 +10,7 @@ pub fn encode(frame: &Frame) -> String {
     for (row, cells) in frame.rows().enumerate() {
         move_to_row(&mut out, row);
         let mut current = Style::PLAIN;
-        for cell in cells {
+        for cell in cells.iter().filter(|cell| cell.symbol != CONTINUATION) {
             if cell.style != current {
                 out.push_str(&cell.style.escape());
                 current = cell.style;
