@@ -5,10 +5,20 @@ use crate::term::{Frame, Style};
 
 type Span = (String, Style);
 
+const CURSOR_SPAN: usize = 2;
+
 pub fn render(frame: &mut Frame, row: usize, session: &Session) {
-    content(session).iter().fold(0, |column, (text, style)| {
-        frame.put(column, row, text, *style)
-    });
+    let mut column = 0;
+    for (index, (text, style)) in content(session).iter().enumerate() {
+        if index == CURSOR_SPAN && is_text_entry(session) {
+            frame.show_cursor_at(column, row);
+        }
+        column = frame.put(column, row, text, *style);
+    }
+}
+
+fn is_text_entry(session: &Session) -> bool {
+    matches!(session.mode(), Mode::Filter | Mode::Prompt(_))
 }
 
 fn content(session: &Session) -> Vec<Span> {
@@ -37,10 +47,14 @@ fn content(session: &Session) -> Vec<Span> {
 }
 
 fn prompt(label: &str, session: &Session) -> Vec<Span> {
+    let input = session.input();
+    let mut after = input.after_cursor().chars();
+    let under_cursor = after.next().unwrap_or(' ');
     vec![
         ([" ", label].concat(), Style::PLAIN.bold()),
-        (session.input().text().to_string(), Style::PLAIN),
-        ("█".to_string(), Style::PLAIN),
+        (input.before_cursor().to_string(), Style::PLAIN),
+        (under_cursor.to_string(), Style::PLAIN),
+        (after.collect(), Style::PLAIN),
     ]
 }
 

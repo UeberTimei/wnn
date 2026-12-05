@@ -20,6 +20,7 @@ pub struct Frame {
     width: usize,
     height: usize,
     cells: Vec<Cell>,
+    cursor: Option<(usize, usize)>,
 }
 
 impl Frame {
@@ -28,7 +29,16 @@ impl Frame {
             width,
             height,
             cells: vec![BLANK; width * height],
+            cursor: None,
         }
+    }
+
+    pub fn cursor(&self) -> Option<(usize, usize)> {
+        self.cursor
+    }
+
+    pub fn show_cursor_at(&mut self, x: usize, y: usize) {
+        self.cursor = Some((x, y));
     }
 
     pub fn width(&self) -> usize {

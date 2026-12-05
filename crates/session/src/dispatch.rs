@@ -66,6 +66,8 @@ impl Session {
             Action::Quit
             | Action::Char(_)
             | Action::Backspace
+            | Action::CursorLeft
+            | Action::CursorRight
             | Action::Submit
             | Action::Cancel => {}
         }

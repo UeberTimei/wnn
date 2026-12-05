@@ -19,6 +19,16 @@ pub fn encode(frame: &Frame) -> String {
         }
     }
     out.push_str(RESET);
+    match frame.cursor() {
+        Some((column, row)) => {
+            out.push_str("\x1b[");
+            push_decimal(&mut out, row as u64 + 1);
+            out.push(';');
+            push_decimal(&mut out, column as u64 + 1);
+            out.push_str("H\x1b[?25h");
+        }
+        None => out.push_str("\x1b[?25l"),
+    }
     out
 }
 

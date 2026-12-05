@@ -7,7 +7,13 @@ use crate::regex::regex_matches;
 
 fn matches(mode: FilterMode, needle: &str, name: &str) -> bool {
     match mode {
-        FilterMode::Substring => name.contains(needle),
+        FilterMode::Substring => {
+            needle.is_empty()
+                || name
+                    .as_bytes()
+                    .windows(needle.len())
+                    .any(|window| window == needle.as_bytes())
+        }
         FilterMode::Fuzzy => fuzzy_matches(needle, name),
         FilterMode::Regex => regex_matches(needle, name),
     }
