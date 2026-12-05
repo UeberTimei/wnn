@@ -27,6 +27,7 @@ pub enum Action {
     StartNew,
     StartDelete,
     StartOpenWith,
+    StartPlugin,
     JumpBookmark,
     SetBookmark,
     Edit,

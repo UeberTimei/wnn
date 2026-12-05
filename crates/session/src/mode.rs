@@ -18,5 +18,6 @@ pub enum Mode {
     Prompt(PromptKind),
     ConfirmDelete,
     Bookmark(BookmarkIntent),
+    Plugin,
     Help,
 }

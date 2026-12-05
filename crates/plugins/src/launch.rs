@@ -1,0 +1,87 @@
+use std::env;
+use std::ffi::OsStr;
+use std::io;
+use std::path::{Path, PathBuf};
+
+use wnn_win32::{remove_file, write_file};
+
+use crate::interpreter::command_line;
+use crate::locate::locate;
+use crate::reply::Reply;
+
+/// What nnn hands a plugin: the hovered name, the directory and the selection.
+#[derive(Debug, Clone, Copy)]
+pub struct Invocation<'a> {
+    pub hovered: Option<&'a str>,
+    pub cwd: &'a Path,
+    pub selection: &'a [PathBuf],
+}
+
+/// A plugin ready to run in the foreground; `finish` collects what it wrote to `$NNN_PIPE`.
+#[derive(Debug)]
+pub struct Launch {
+    line: String,
+    cwd: PathBuf,
+    pipe: PathBuf,
+    selection_file: PathBuf,
+}
+
+impl Launch {
+    pub fn prepare(directory: &Path, plugin: &str, invocation: Invocation) -> io::Result<Self> {
+        let script = locate(directory, plugin)?;
+        let cwd = invocation.cwd.to_string_lossy();
+        let arguments = [invocation.hovered.unwrap_or(""), cwd.as_ref()];
+        let line = command_line(&script, &arguments)?;
+        let launch = Self {
+            line,
+            cwd: invocation.cwd.to_path_buf(),
+            pipe: scratch_file("pipe"),
+            selection_file: scratch_file("sel"),
+        };
+        launch.publish(invocation.selection)?;
+        Ok(launch)
+    }
+
+    pub fn command_line(&self) -> &str {
+        &self.line
+    }
+
+    pub fn cwd(&self) -> &Path {
+        &self.cwd
+    }
+
+    pub fn finish(self) -> Reply {
+        let reply = std::fs::read(&self.pipe)
+            .map(|bytes| Reply::parse(&String::from_utf8_lossy(&bytes)))
+            .unwrap_or_default();
+        let _ = remove_file(&self.pipe);
+        let _ = remove_file(&self.selection_file);
+        reply
+    }
+
+    fn publish(&self, selection: &[PathBuf]) -> io::Result<()> {
+        write_file(&self.pipe, b"")?;
+        write_file(&self.selection_file, &selection_bytes(selection))?;
+        env::set_var("NNN_PIPE", &self.pipe);
+        env::set_var("NNN_SEL", &self.selection_file);
+        Ok(())
+    }
+}
+
+fn selection_bytes(selection: &[PathBuf]) -> Vec<u8> {
+    selection
+        .iter()
+        .flat_map(|path| {
+            path.to_string_lossy()
+                .into_owned()
+                .into_bytes()
+                .into_iter()
+                .chain(std::iter::once(0))
+        })
+        .collect()
+}
+
+fn scratch_file(kind: &str) -> PathBuf {
+    let name = ["nnn-", kind, ".", &std::process::id().to_string()].concat();
+    env::temp_dir().join(OsStr::new(&name))
+}

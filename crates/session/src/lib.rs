@@ -12,6 +12,7 @@ mod mode;
 mod movement;
 mod navigate;
 mod navigation;
+mod plugins;
 mod prompts;
 mod report;
 mod selection;

@@ -21,7 +21,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: 91 KiB (about 93 KB) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: 111.5 KiB (about 114 KB) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -29,7 +29,7 @@ missing part noted.
 - [ ] Hackable: compile in/out features and dependencies
 
 ### Portable
-- [ ] Language-agnostic plugins
+- [x] Language-agnostic plugins (`NNN_PLUG`, `;` then a key; see Plugins)
 - [x] Single binary available (no need to install)
 - [x] Minimal library deps, easy to compile
 - [x] No config file, sensible defaults
@@ -134,9 +134,21 @@ function n {
 | --- | --- |
 | `entries` | directory listing, sorting, filtering, disk usage |
 | `fileops` | copy, move, delete, rename, create |
+| `plugins` | nnn-compatible plugin lookup, launch and `NNN_PIPE` replies |
 | `opener` | default-app launch and foreground programs |
 | `session` | terminal-independent state: contexts, selection, modes, actions |
 | `tui` | keymap, own console layer, rendering and the event loop |
 | `text` | number, padding and case helpers without `core::fmt` |
 | `win32` | the only crate with `unsafe`: every kernel32 call behind safe functions |
 | `wnn` | binary: argument parsing and shell integration |
+
+## Plugins
+
+wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do not need Unix tools.
+
+- Plugins live in `%APPDATA%\wnn\plugins`.
+- Bind keys with `NNN_PLUG`, for example `set NNN_PLUG=f:finder;o:fzopen`, then press `;` and the key.
+- A plugin receives the hovered name as `%1` and the directory as `%2`. The selection is in the NUL-separated file `%NNN_SEL%`.
+- A plugin replies by writing `[-]<context><op><path>` to `%NNN_PIPE%`. Operations `c` (change directory) and `o` (open file) are supported.
+- `.exe`, `.cmd`, `.bat` and `.ps1` run natively; any other extension runs through `sh.exe` (Git for Windows).
+- `!command` entries and the `l` and `p` operations are not supported.

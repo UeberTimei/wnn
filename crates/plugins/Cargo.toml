@@ -1,0 +1,12 @@
+[package]
+name = "wnn-plugins"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+wnn-opener = { path = "../opener" }
+wnn-win32 = { path = "../win32" }
+
+[dev-dependencies]
+tempfile = "3"

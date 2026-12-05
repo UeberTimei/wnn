@@ -4,6 +4,7 @@ use wnn_opener::{editor_line, open_default, run_foreground, shell_line};
 use wnn_session::{Action, Effect, Session};
 use wnn_text::describe_io;
 
+use crate::plugins::run_plugin;
 use crate::term;
 
 pub fn perform(session: &mut Session, effect: Effect) {
@@ -13,6 +14,7 @@ pub fn perform(session: &mut Session, effect: Effect) {
         Effect::Edit(path) => foreground(&editor_line(), Some(&path), &cwd),
         Effect::OpenWith { command, path } => foreground(&command, Some(&path), &cwd),
         Effect::Shell(dir) => foreground(&shell_line(), None, &dir),
+        Effect::Plugin(key) => run_plugin(session, key),
     };
     session.apply(Action::Reload);
     if let Err(message) = outcome {

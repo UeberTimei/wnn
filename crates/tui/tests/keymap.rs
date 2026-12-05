@@ -118,3 +118,16 @@ fn help_closes_on_any_key() {
         Some(Action::Cancel)
     );
 }
+
+#[test]
+fn semicolon_starts_a_plugin_and_the_next_key_picks_it() {
+    assert_eq!(browse(';'), Some(Action::StartPlugin));
+    assert_eq!(
+        translate(Mode::Plugin, press(KeyCode::Char('f'))),
+        Some(Action::Char('f'))
+    );
+    assert_eq!(
+        translate(Mode::Plugin, press(KeyCode::Enter)),
+        Some(Action::Cancel)
+    );
+}

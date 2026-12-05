@@ -10,3 +10,4 @@ pub use default_app::open_default;
 pub use environment::{editor_line, shell_line};
 pub use foreground::run_foreground;
 pub use quoting::quote_argument;
+pub use resolve::resolve_program;

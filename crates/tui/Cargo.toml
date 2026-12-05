@@ -7,6 +7,7 @@ publish = false
 [dependencies]
 wnn-entries = { path = "../entries" }
 wnn-opener = { path = "../opener" }
+wnn-plugins = { path = "../plugins" }
 wnn-session = { path = "../session" }
 wnn-text = { path = "../text" }
 wnn-win32 = { path = "../win32" }

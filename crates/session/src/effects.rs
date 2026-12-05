@@ -6,6 +6,7 @@ pub enum Effect {
     OpenDefault(PathBuf),
     Edit(PathBuf),
     OpenWith { command: String, path: PathBuf },
+    Plugin(char),
     Shell(PathBuf),
 }
 
