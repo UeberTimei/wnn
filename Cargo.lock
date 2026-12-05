@@ -149,6 +149,7 @@ version = "0.1.0"
 dependencies = [
  "tempfile",
  "wnn-opener",
+ "wnn-text",
  "wnn-win32",
 ]
 

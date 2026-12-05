@@ -3,24 +3,34 @@ use std::path::Path;
 use std::ptr::{null, null_mut};
 
 use crate::check::check;
-use crate::kernel32::{CloseHandle, CreateFileW, WriteFile};
+use crate::kernel32::{CloseHandle, CreateFileW, ReadFile, WriteFile};
 use crate::layouts::Handle;
 use crate::wide::wide;
 
 const INVALID_HANDLE: Handle = -1;
+const GENERIC_READ: u32 = 0x8000_0000;
 const GENERIC_WRITE: u32 = 0x4000_0000;
 const ATTRIBUTE_NORMAL: u32 = 0x80;
 
+pub(crate) const OPEN_EXISTING: u32 = 3;
 pub(crate) const CREATE_NEW: u32 = 1;
 pub(crate) const CREATE_ALWAYS: u32 = 2;
 pub(crate) const SHARE_READ: u32 = 1;
 pub(crate) const SHARE_NONE: u32 = 0;
 
 pub(crate) fn open_for_write(path: &Path, share: u32, disposition: u32) -> io::Result<Handle> {
+    open(path, GENERIC_WRITE, share, disposition)
+}
+
+pub(crate) fn open_for_read(path: &Path) -> io::Result<Handle> {
+    open(path, GENERIC_READ, SHARE_READ, OPEN_EXISTING)
+}
+
+fn open(path: &Path, access: u32, share: u32, disposition: u32) -> io::Result<Handle> {
     let handle = unsafe {
         CreateFileW(
             wide(path).as_ptr(),
-            GENERIC_WRITE,
+            access,
             share,
             null(),
             disposition,
@@ -55,4 +65,26 @@ pub(crate) fn write_all(handle: Handle, mut bytes: &[u8]) -> io::Result<()> {
         bytes = &bytes[written as usize..];
     }
     Ok(())
+}
+
+pub(crate) fn read_all(handle: Handle) -> io::Result<Vec<u8>> {
+    let mut bytes = Vec::new();
+    let mut chunk = [0u8; 512];
+    loop {
+        let mut read = 0;
+        let result = unsafe {
+            ReadFile(
+                handle,
+                chunk.as_mut_ptr(),
+                chunk.len() as u32,
+                &mut read,
+                null_mut(),
+            )
+        };
+        check(result)?;
+        if read == 0 {
+            return Ok(bytes);
+        }
+        bytes.extend_from_slice(&chunk[..read as usize]);
+    }
 }

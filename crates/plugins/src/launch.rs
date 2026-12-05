@@ -3,7 +3,8 @@ use std::ffi::OsStr;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use wnn_win32::{remove_file, write_file};
+use wnn_text::decimal;
+use wnn_win32::{read_file, remove_file, write_file};
 
 use crate::interpreter::command_line;
 use crate::locate::locate;
@@ -31,7 +32,7 @@ impl Launch {
         let script = locate(directory, plugin)?;
         let cwd = invocation.cwd.to_string_lossy();
         let arguments = [invocation.hovered.unwrap_or(""), cwd.as_ref()];
-        let line = command_line(&script, &arguments)?;
+        let line = command_line(&script, &arguments);
         let launch = Self {
             line,
             cwd: invocation.cwd.to_path_buf(),
@@ -51,7 +52,7 @@ impl Launch {
     }
 
     pub fn finish(self) -> Reply {
-        let reply = std::fs::read(&self.pipe)
+        let reply = read_file(&self.pipe)
             .map(|bytes| Reply::parse(&String::from_utf8_lossy(&bytes)))
             .unwrap_or_default();
         let _ = remove_file(&self.pipe);
@@ -69,19 +70,15 @@ impl Launch {
 }
 
 fn selection_bytes(selection: &[PathBuf]) -> Vec<u8> {
-    selection
-        .iter()
-        .flat_map(|path| {
-            path.to_string_lossy()
-                .into_owned()
-                .into_bytes()
-                .into_iter()
-                .chain(std::iter::once(0))
-        })
-        .collect()
+    let mut bytes = Vec::new();
+    for path in selection {
+        bytes.extend_from_slice(path.to_string_lossy().as_bytes());
+        bytes.push(0);
+    }
+    bytes
 }
 
 fn scratch_file(kind: &str) -> PathBuf {
-    let name = ["nnn-", kind, ".", &std::process::id().to_string()].concat();
+    let name = ["nnn-", kind, ".", &decimal(u64::from(std::process::id()))].concat();
     env::temp_dir().join(OsStr::new(&name))
 }

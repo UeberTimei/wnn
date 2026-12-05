@@ -1,12 +1,9 @@
-use std::io;
 use std::path::Path;
 
 use wnn_opener::quote_argument;
 
-use crate::shell::posix_shell;
-
-/// Builds the command line that runs `script`, picking the interpreter from its extension.
-pub fn command_line(script: &Path, arguments: &[&str]) -> io::Result<String> {
+/// Builds the command line that runs `script`; anything but `.exe` and `.ps1` goes through `cmd`, which honours file associations.
+pub fn command_line(script: &Path, arguments: &[&str]) -> String {
     let script = script.to_string_lossy();
     let words = |prefix: &[&str]| -> String {
         prefix
@@ -19,19 +16,15 @@ pub fn command_line(script: &Path, arguments: &[&str]) -> io::Result<String> {
             .join(" ")
     };
     match extension(&script).as_str() {
-        "exe" | "com" => Ok(words(&[])),
-        "cmd" | "bat" => Ok(words(&["cmd", "/d", "/c", "call"])),
-        "ps1" => Ok(words(&[
+        "exe" | "com" => words(&[]),
+        "ps1" => words(&[
             "powershell",
             "-NoProfile",
             "-ExecutionPolicy",
             "Bypass",
             "-File",
-        ])),
-        _ => {
-            let shell = posix_shell()?;
-            Ok(words(&[&shell.to_string_lossy()]))
-        }
+        ]),
+        _ => words(&["cmd", "/d", "/c", "call"]),
     }
 }
 
