@@ -3,6 +3,7 @@ use std::cmp::Ordering;
 use wnn_text::lowercase;
 
 use crate::entry::Entry;
+use crate::numeric::compare_names;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum SortMode {
@@ -68,7 +69,7 @@ fn by_mode(a: &Entry, b: &Entry, mode: SortMode) -> Ordering {
 }
 
 fn by_name(a: &Entry, b: &Entry) -> Ordering {
-    lowercase(&a.name).cmp(&lowercase(&b.name))
+    compare_names(&a.name, &b.name)
 }
 
 fn by_extension(a: &Entry, b: &Entry) -> Ordering {

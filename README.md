@@ -58,7 +58,7 @@ missing part noted.
 - [x] Subtree search plugin to open or edit files (`fzopen.ps1`, needs `fzf` or `sk`; picker mode is not supported)
 
 ### Sort
-- [ ] Ordered pure numeric names by default
+- [x] Ordered pure numeric names by default
 - [x] Case-insensitive (natural) sort
 - [ ] By name, access/change/mod time, size, extension; access and change time are missing
 - [x] Reverse sort
