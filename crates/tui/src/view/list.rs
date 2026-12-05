@@ -2,7 +2,7 @@ use std::path::MAIN_SEPARATOR;
 
 use wnn_entries::Entry;
 use wnn_session::{Context, Session};
-use wnn_text::{pad_left, pad_right};
+use wnn_text::{display_width, pad_left, pad_right};
 
 use crate::format::{fit, format_time, human_size};
 use crate::term::{Frame, Style};
@@ -49,7 +49,7 @@ fn row_text(session: &Session, entry: &Entry, width: usize) -> String {
     } else {
         String::new()
     };
-    let name_width = width.saturating_sub(2 + detail.chars().count());
+    let name_width = width.saturating_sub(2 + display_width(&detail));
     let name = fit(&display_name(entry), name_width);
     [
         &*String::from(marker),

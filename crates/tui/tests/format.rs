@@ -35,3 +35,9 @@ fn long_text_is_cut_with_an_ellipsis_within_the_width() {
 fn width_counts_characters_not_bytes() {
     assert_eq!(fit("привет мир", 6), "приве…");
 }
+
+#[test]
+fn fit_counts_wide_characters_as_two_columns() {
+    assert_eq!(fit("日本語日本語", 5), "日本…");
+    assert_eq!(fit("日本", 4), "日本");
+}

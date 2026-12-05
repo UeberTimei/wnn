@@ -1,6 +1,6 @@
 use std::iter::once;
 
-use wnn_text::{decimal, push_zero_padded};
+use wnn_text::{char_width, decimal, display_width, push_zero_padded};
 use wnn_win32::local_time;
 
 const UNITS: [&str; 5] = ["B", "K", "M", "G", "T"];
@@ -46,14 +46,24 @@ pub fn format_time(ticks: u64) -> String {
     )
 }
 
-/// Shortens `text` to at most `width` characters, ending in an ellipsis when cut.
+/// Shortens `text` to at most `width` columns, ending in an ellipsis when cut.
 pub fn fit(text: &str, width: usize) -> String {
-    if text.chars().count() <= width {
+    if display_width(text) <= width {
         return text.to_string();
     }
-    text.chars()
-        .take(width.saturating_sub(1))
+    let room = width.saturating_sub(1);
+    let mut used = 0;
+    let kept: String = text
+        .chars()
+        .take_while(|&symbol| {
+            used += char_width(symbol);
+            used <= room
+        })
         .chain(once('…'))
-        .take(width)
-        .collect()
+        .collect();
+    if width == 0 {
+        String::new()
+    } else {
+        kept
+    }
 }
