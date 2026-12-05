@@ -94,7 +94,7 @@ jobs:
     steps:
       - uses: vedantmgoyal9/winget-releaser@v2
         with:
-          identifier: UeberTimei.wnn
+          identifier: UeberTimaeus.wnn
           version: ${{ needs.build.outputs.version }}
           release-tag: v${{ needs.build.outputs.version }}
           installers-regex: '\.zip$'
