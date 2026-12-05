@@ -14,11 +14,20 @@ impl Context {
     }
 
     pub fn cycle_sort(&mut self) {
+        self.sort_pinned = true;
         self.keeping_focus(|context| context.sort.mode = context.sort.mode.next());
     }
 
     pub fn toggle_reverse(&mut self) {
+        self.sort_pinned = true;
         self.keeping_focus(|context| context.sort.reverse = !context.sort.reverse);
+    }
+
+    /// A directory listed in `NNN_ORDER` gets its own order until the user picks one by hand.
+    pub(crate) fn apply_directory_order(&mut self) {
+        if !self.sort_pinned && !self.usage {
+            self.sort = self.orders.lookup(&self.cwd).unwrap_or_default();
+        }
     }
 
     pub fn set_filter(&mut self, text: &str) {

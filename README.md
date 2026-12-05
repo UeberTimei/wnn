@@ -64,7 +64,7 @@ missing part noted.
 - [x] Case-insensitive (natural) sort
 - [x] By name, access/change/mod time, size, extension; Windows has no inode change time, so ctime uses the creation time
 - [x] Reverse sort
-- [ ] Directory-specific ordering
+- [x] Directory-specific ordering (`NNN_ORDER`, keys c/s/t/e, uppercase reverses)
 
 ### Mimes
 - [ ] Built-in previewer for directory and text files

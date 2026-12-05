@@ -1,6 +1,7 @@
 use std::io;
 use std::path::PathBuf;
 
+use wnn_entries::OrderTable;
 use wnn_text::describe_io;
 
 use crate::bookmarks::Bookmarks;
@@ -30,7 +31,11 @@ pub struct Session {
 
 impl Session {
     pub fn new(start: PathBuf) -> io::Result<Self> {
-        let first = Context::open(start)?;
+        Self::with_orders(start, OrderTable::from_env())
+    }
+
+    pub fn with_orders(start: PathBuf, orders: OrderTable) -> io::Result<Self> {
+        let first = Context::open(start, orders)?;
         Ok(Self {
             contexts: vec![first; CONTEXT_COUNT],
             active: 0,

@@ -18,7 +18,7 @@ pub struct Reply {
 
 impl Reply {
     pub fn parse(text: &str) -> Self {
-        let text = text.trim_end_matches(['\r', '\n', '\0']);
+        let text = text.trim_end_matches(is_terminator);
         let (clear_selection, rest) = match text.strip_prefix('-') {
             Some(rest) => (true, rest),
             None => (false, text),
@@ -33,6 +33,10 @@ impl Reply {
             request,
         }
     }
+}
+
+fn is_terminator(character: char) -> bool {
+    matches!(character, '\r' | '\n' | '\0')
 }
 
 fn context_index(symbol: char) -> Option<usize> {

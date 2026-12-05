@@ -25,3 +25,4 @@ pub use input::Input;
 pub use mode::{BookmarkIntent, Mode, PromptKind};
 pub use selection::Selection;
 pub use session::{Session, CONTEXT_COUNT};
+pub use wnn_entries::OrderTable;
