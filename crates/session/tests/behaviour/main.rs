@@ -1,3 +1,4 @@
+mod directory_order;
 mod file_ops;
 mod filter;
 mod filter_cursor;

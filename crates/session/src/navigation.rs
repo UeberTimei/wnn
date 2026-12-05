@@ -8,6 +8,8 @@ impl Context {
     pub fn change_dir(&mut self, target: PathBuf, focus: Option<&str>) -> io::Result<()> {
         let saved = (self.cursor, self.offset, std::mem::take(&mut self.filter));
         let leaving = std::mem::replace(&mut self.cwd, target);
+        let previous_sort = self.sort;
+        self.apply_directory_order();
         (self.cursor, self.offset) = (0, 0);
         match self.load(focus) {
             Ok(()) => {
@@ -16,6 +18,7 @@ impl Context {
             }
             Err(error) => {
                 self.cwd = leaving;
+                self.sort = previous_sort;
                 (self.cursor, self.offset, self.filter) = saved;
                 Err(error)
             }

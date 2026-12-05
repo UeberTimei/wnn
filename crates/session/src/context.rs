@@ -2,7 +2,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use wnn_entries::{
-    fill_dir_sizes, filter_entries, read_dir, sort_entries, Entry, FilterMode, Sort,
+    fill_dir_sizes, filter_entries, read_dir, sort_entries, Entry, FilterMode, OrderTable, Sort,
 };
 
 /// One directory pane: its listing, cursor, filter and view settings.
@@ -17,13 +17,15 @@ pub struct Context {
     pub(crate) filter: String,
     pub(crate) filter_mode: FilterMode,
     pub(crate) sort: Sort,
+    pub(crate) sort_pinned: bool,
+    pub(crate) orders: OrderTable,
     pub(crate) show_hidden: bool,
     pub(crate) detail: bool,
     pub(crate) usage: bool,
 }
 
 impl Context {
-    pub fn open(cwd: PathBuf) -> io::Result<Self> {
+    pub fn open(cwd: PathBuf, orders: OrderTable) -> io::Result<Self> {
         let mut context = Self {
             cwd,
             previous: None,
@@ -34,10 +36,13 @@ impl Context {
             filter: String::new(),
             filter_mode: FilterMode::default(),
             sort: Sort::default(),
+            sort_pinned: false,
+            orders,
             show_hidden: false,
             detail: false,
             usage: false,
         };
+        context.apply_directory_order();
         context.load(None)?;
         Ok(context)
     }

@@ -8,8 +8,12 @@ pub fn command_line<'a>(arguments: impl IntoIterator<Item = &'a str>) -> String 
         .join(" ")
 }
 
+fn needs_quotes(character: char) -> bool {
+    matches!(character, ' ' | '\t' | '"')
+}
+
 pub fn quote_argument(argument: &str) -> String {
-    if !argument.is_empty() && !argument.contains([' ', '\t', '"']) {
+    if !argument.is_empty() && !argument.contains(needs_quotes) {
         return argument.to_string();
     }
     let mut quoted = String::from('"');

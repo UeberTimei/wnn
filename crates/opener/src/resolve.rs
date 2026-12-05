@@ -1,6 +1,7 @@
 use std::env;
 use std::path::{Path, PathBuf};
 
+use wnn_text::semicolon_items;
 use wnn_win32::is_file;
 
 pub fn resolve_program(program: &str) -> PathBuf {
@@ -12,13 +13,12 @@ pub fn resolve_program(program: &str) -> PathBuf {
     let directories = env::var_os("PATH")
         .map(|paths| env::split_paths(&paths).collect::<Vec<_>>())
         .unwrap_or_default();
-    directories
+    let found = directories
         .iter()
         .flat_map(|dir| {
-            extensions
-                .split(';')
+            semicolon_items(&extensions)
                 .map(move |extension| dir.join([program, extension].concat()))
         })
-        .find(|candidate| is_file(candidate))
-        .unwrap_or_else(|| path.to_path_buf())
+        .find(|candidate| is_file(candidate));
+    found.unwrap_or_else(|| path.to_path_buf())
 }

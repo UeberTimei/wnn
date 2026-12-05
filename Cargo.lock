@@ -140,6 +140,7 @@ dependencies = [
 name = "wnn-opener"
 version = "0.1.0"
 dependencies = [
+ "wnn-text",
  "wnn-win32",
 ]
 
