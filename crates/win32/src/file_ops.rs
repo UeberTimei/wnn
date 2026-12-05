@@ -5,7 +5,8 @@ use std::ptr::null;
 use crate::attributes::exists;
 use crate::check::check;
 use crate::handle::{
-    close, open_for_write, write_all, CREATE_ALWAYS, CREATE_NEW, SHARE_NONE, SHARE_READ,
+    close, open_for_read, open_for_write, read_all, write_all, CREATE_ALWAYS, CREATE_NEW,
+    SHARE_NONE, SHARE_READ,
 };
 use crate::kernel32::{CopyFileW, CreateDirectoryW, DeleteFileW, MoveFileExW, RemoveDirectoryW};
 use crate::wide::wide;
@@ -52,6 +53,13 @@ pub fn create_new_file(path: &Path) -> io::Result<()> {
 pub fn write_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let handle = open_for_write(path, SHARE_READ, CREATE_ALWAYS)?;
     let outcome = write_all(handle, bytes);
+    close(handle);
+    outcome
+}
+
+pub fn read_file(path: &Path) -> io::Result<Vec<u8>> {
+    let handle = open_for_read(path)?;
+    let outcome = read_all(handle);
     close(handle);
     outcome
 }

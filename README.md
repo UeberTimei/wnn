@@ -23,7 +23,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: 111.5 KiB (about 114 KB) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: 99.5 KiB (about 102 KB, capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -35,7 +35,7 @@ missing part noted.
 - [x] Single binary available (no need to install)
 - [x] Minimal library deps, easy to compile
 - [x] No config file, sensible defaults
-- [x] Plugin to backup configuration (`nbak.ps1`, zips plugins and `NNN_*` into `%APPDATA%wnnbackups`)
+- [x] Plugin to backup configuration (`nbak.ps1`, zips plugins and `NNN_*` into `%APPDATA%\wnn\backups`)
 - [x] Unicode support (wide and combining characters)
 
 ### Modes
@@ -152,7 +152,7 @@ wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do n
 - Bind keys with `NNN_PLUG`, for example `set NNN_PLUG=f:finder;o:fzopen`, then press `;` and the key.
 - A plugin receives the hovered name as `%1` and the directory as `%2`. The selection is in the NUL-separated file `%NNN_SEL%`.
 - A plugin replies by writing `[-]<context><op><path>` to `%NNN_PIPE%`. Operations `c` (change directory) and `o` (open file) are supported.
-- `.exe`, `.cmd`, `.bat` and `.ps1` run natively; any other extension runs through `sh.exe` (Git for Windows).
+- `.exe` runs directly, `.ps1` through PowerShell, and everything else through `cmd`, so `.cmd`, `.bat` and anything with a file association (`.py`, ...) work. POSIX `sh` scripts and `/c/dir` style paths are not supported; reply paths must be Windows paths.
 - `!command` entries and the `l` and `p` operations are not supported.
 
 Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak`.

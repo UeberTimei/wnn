@@ -34,19 +34,6 @@ fn open_request_carries_the_file() {
 }
 
 #[test]
-fn posix_drive_paths_are_converted() {
-    assert_eq!(
-        Reply::parse("0c/c/Users/me").request,
-        change_dir(r"C:\Users\me")
-    );
-}
-
-#[test]
-fn bare_posix_drive_becomes_the_drive_root() {
-    assert_eq!(Reply::parse("0c/d").request, change_dir(r"D:\"));
-}
-
-#[test]
 fn relative_paths_and_unknown_operations_are_ignored() {
     assert_eq!(Reply::parse("0cdir").request, None);
     assert_eq!(Reply::parse(r"0zC:\").request, None);

@@ -24,8 +24,8 @@ pub use clock::{local_time, LocalTime};
 pub use console::{mode, pending_inputs, read_key_press, set_mode, window_size, Stream};
 pub use console_write::write;
 pub use file_ops::{
-    copy_file, create_dir, create_dir_all, create_new_file, move_path, remove_dir, remove_file,
-    write_file,
+    copy_file, create_dir, create_dir_all, create_new_file, move_path, read_file, remove_dir,
+    remove_file, write_file,
 };
 pub use find::{find_all, Found};
 pub use full_path::full_path;

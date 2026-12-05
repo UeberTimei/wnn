@@ -5,7 +5,6 @@ use std::path::PathBuf;
 pub fn plugin_directory() -> PathBuf {
     let base = env::var_os("APPDATA")
         .map(PathBuf::from)
-        .or_else(|| env::home_dir().map(|home| home.join(".config")))
         .unwrap_or_default();
     base.join("wnn").join("plugins")
 }

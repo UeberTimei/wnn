@@ -6,6 +6,7 @@ publish = false
 
 [dependencies]
 wnn-opener = { path = "../opener" }
+wnn-text = { path = "../text" }
 wnn-win32 = { path = "../win32" }
 
 [dev-dependencies]

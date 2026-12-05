@@ -8,6 +8,7 @@ pub fn describe_io(error: &io::Error) -> String {
         ErrorKind::PermissionDenied => "permission denied".to_string(),
         ErrorKind::AlreadyExists => "already exists".to_string(),
         ErrorKind::InvalidInput => "invalid input".to_string(),
+        ErrorKind::Unsupported => "not supported".to_string(),
         _ => os_code(error),
     }
 }

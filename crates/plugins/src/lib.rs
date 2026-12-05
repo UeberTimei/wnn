@@ -5,7 +5,6 @@ mod launch;
 mod locate;
 mod paths;
 mod reply;
-mod shell;
 
 pub use bindings::Bindings;
 pub use directory::plugin_directory;

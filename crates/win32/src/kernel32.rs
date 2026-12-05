@@ -36,6 +36,13 @@ extern "system" {
         written: *mut u32,
         overlapped: *mut c_void,
     ) -> i32;
+    pub(crate) fn ReadFile(
+        handle: Handle,
+        buffer: *mut u8,
+        length: u32,
+        read: *mut u32,
+        overlapped: *mut c_void,
+    ) -> i32;
     pub(crate) fn CloseHandle(handle: Handle) -> i32;
 
     pub(crate) fn FindFirstFileW(pattern: *const u16, data: *mut FindData) -> Handle;

@@ -1,4 +1,5 @@
 use crate::shell::cargo;
+use crate::size;
 
 pub fn run() -> Result<(), String> {
     cargo(&["fmt", "--all", "--check"])?;
@@ -10,5 +11,6 @@ pub fn run() -> Result<(), String> {
         "-D",
         "warnings",
     ])?;
-    cargo(&["test", "--workspace"])
+    cargo(&["test", "--workspace"])?;
+    size::run()
 }
