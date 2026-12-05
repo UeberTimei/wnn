@@ -11,6 +11,17 @@ cargo run --release -p wnn -- [DIR]
 cargo xtask ci          # fmt, clippy (warnings denied), tests
 ```
 
+## Install
+
+```powershell
+winget install UeberTimaeus.wnn
+
+scoop bucket add wnn https://github.com/UeberTimei/scoop-wnn
+scoop install wnn
+
+choco install wnn
+```
+
 ## Port status
 
 `[x]` ported, `[ ]` still to port. Partly ported items stay unchecked, with the
