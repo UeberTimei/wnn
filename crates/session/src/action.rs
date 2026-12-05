@@ -40,6 +40,8 @@ pub enum Action {
     QuitToCwd,
     Char(char),
     Backspace,
+    CursorLeft,
+    CursorRight,
     Submit,
     Cancel,
 }

@@ -23,7 +23,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: 100.0 KiB (about 102 KB, capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: ~100 KiB (capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -104,7 +104,7 @@ missing part noted.
 | `~` `-` `\` | home / previous directory / drive root |
 | `B`+digit, `b`+digit, `b`+letter | save bookmark / jump to bookmark / jump to drive |
 | `1`-`4`, `Tab` | switch context |
-| `/` | filter as you type (`Enter` keeps, `Esc` clears) |
+| `/` | filter as you type (`Left`/`Right` move the cursor, `Enter` keeps, `Esc` clears) |
 | `Space` `a` `A` `Esc` | select / select all / invert / clear |
 | `p` `v` | copy / move the selection into the current directory |
 | `x` `r` `n` | delete (confirmed) / rename / new (end with `\` for a folder) |

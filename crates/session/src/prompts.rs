@@ -42,23 +42,24 @@ impl Session {
     pub(crate) fn filtering(&mut self, action: Action) {
         match action {
             Action::Char('/') => self.context_mut().cycle_filter_mode(),
-            Action::Char(symbol) => self.edit_filter(|input| input.push(symbol)),
-            Action::Backspace => self.edit_filter(|input| input.pop()),
             Action::Up => self.context_mut().move_by(-1),
             Action::Down => self.context_mut().move_by(1),
             Action::Submit => self.mode = Mode::Browse,
             Action::Cancel => {
-                self.edit_filter(|input| input.clear());
+                self.input.clear();
+                self.sync_filter();
                 self.mode = Mode::Browse;
             }
-            _ => {}
+            _ => {
+                if self.input.edit(action) {
+                    self.sync_filter();
+                }
+            }
         }
     }
 
     pub(crate) fn prompting(&mut self, kind: PromptKind, action: Action) {
         match action {
-            Action::Char(symbol) => self.input.push(symbol),
-            Action::Backspace => self.input.pop(),
             Action::Submit => {
                 let text = self.input.take();
                 self.mode = Mode::Browse;
@@ -68,7 +69,9 @@ impl Session {
                 self.input.clear();
                 self.mode = Mode::Browse;
             }
-            _ => {}
+            _ => {
+                self.input.edit(action);
+            }
         }
     }
 
@@ -109,9 +112,8 @@ impl Session {
         }
     }
 
-    fn edit_filter(&mut self, edit: impl FnOnce(&mut crate::input::Input)) {
-        edit(&mut self.input);
-        let text = self.input.text().to_string();
+    fn sync_filter(&mut self) {
+        let text = self.input.text();
         self.context_mut().set_filter(&text);
     }
 }

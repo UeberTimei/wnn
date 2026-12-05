@@ -7,6 +7,8 @@ pub fn translate(key: KeyEvent, navigable: bool) -> Option<Action> {
     match key.code {
         KeyCode::Char(symbol) if !is_control(key) => Some(Action::Char(symbol)),
         KeyCode::Backspace => Some(Action::Backspace),
+        KeyCode::Left => Some(Action::CursorLeft),
+        KeyCode::Right => Some(Action::CursorRight),
         KeyCode::Enter => Some(Action::Submit),
         KeyCode::Esc => Some(Action::Cancel),
         KeyCode::Up if navigable => Some(Action::Up),
