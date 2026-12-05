@@ -3,13 +3,15 @@ pub enum FilterMode {
     #[default]
     Substring,
     Fuzzy,
+    Regex,
 }
 
 impl FilterMode {
     pub fn next(self) -> Self {
         match self {
             Self::Substring => Self::Fuzzy,
-            Self::Fuzzy => Self::Substring,
+            Self::Fuzzy => Self::Regex,
+            Self::Regex => Self::Substring,
         }
     }
 
@@ -17,6 +19,7 @@ impl FilterMode {
         match self {
             Self::Substring => "str",
             Self::Fuzzy => "fzy",
+            Self::Regex => "reg",
         }
     }
 }

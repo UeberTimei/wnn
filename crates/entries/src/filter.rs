@@ -3,6 +3,15 @@ use wnn_text::lowercase;
 use crate::entry::Entry;
 use crate::filter_mode::FilterMode;
 use crate::fuzzy::fuzzy_matches;
+use crate::regex::regex_matches;
+
+fn matches(mode: FilterMode, needle: &str, name: &str) -> bool {
+    match mode {
+        FilterMode::Substring => name.contains(needle),
+        FilterMode::Fuzzy => fuzzy_matches(needle, name),
+        FilterMode::Regex => regex_matches(needle, name),
+    }
+}
 
 pub fn filter_entries(
     entries: &[Entry],
@@ -13,11 +22,7 @@ pub fn filter_entries(
     let lowered = lowercase(needle);
     let mut kept = entries.to_vec();
     kept.retain(|entry| {
-        (show_hidden || !entry.hidden)
-            && match mode {
-                FilterMode::Substring => lowercase(&entry.name).contains(&lowered),
-                FilterMode::Fuzzy => fuzzy_matches(&lowered, &entry.name),
-            }
+        (show_hidden || !entry.hidden) && matches(mode, &lowered, &lowercase(&entry.name))
     });
     kept
 }
