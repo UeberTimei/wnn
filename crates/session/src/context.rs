@@ -1,7 +1,9 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use wnn_entries::{fill_dir_sizes, filter_entries, read_dir, sort_entries, Entry, Sort};
+use wnn_entries::{
+    fill_dir_sizes, filter_entries, read_dir, sort_entries, Entry, FilterMode, Sort,
+};
 
 /// One directory pane: its listing, cursor, filter and view settings.
 #[derive(Debug, Clone)]
@@ -13,6 +15,7 @@ pub struct Context {
     pub(crate) cursor: usize,
     pub(crate) offset: usize,
     pub(crate) filter: String,
+    pub(crate) filter_mode: FilterMode,
     pub(crate) sort: Sort,
     pub(crate) show_hidden: bool,
     pub(crate) detail: bool,
@@ -29,6 +32,7 @@ impl Context {
             cursor: 0,
             offset: 0,
             filter: String::new(),
+            filter_mode: FilterMode::default(),
             sort: Sort::default(),
             show_hidden: false,
             detail: false,
@@ -56,6 +60,10 @@ impl Context {
 
     pub fn filter(&self) -> &str {
         &self.filter
+    }
+
+    pub fn filter_mode(&self) -> FilterMode {
+        self.filter_mode
     }
 
     pub fn sort(&self) -> Sort {
@@ -97,7 +105,7 @@ impl Context {
     }
 
     pub(crate) fn rebuild(&mut self) {
-        self.view = filter_entries(&self.raw, self.show_hidden, &self.filter);
+        self.view = filter_entries(&self.raw, self.show_hidden, self.filter_mode, &self.filter);
         sort_entries(&mut self.view, self.sort);
         self.cursor = self.cursor.min(self.view.len().saturating_sub(1));
     }

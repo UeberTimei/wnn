@@ -27,6 +27,12 @@ impl Context {
         self.rebuild();
     }
 
+    pub fn cycle_filter_mode(&mut self) {
+        self.filter_mode = self.filter_mode.next();
+        self.cursor = 0;
+        self.rebuild();
+    }
+
     /// Disk-usage mode sizes every directory recursively and orders by size.
     pub fn toggle_usage(&mut self) -> io::Result<()> {
         self.usage = !self.usage;
