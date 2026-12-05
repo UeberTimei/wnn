@@ -7,8 +7,8 @@ pub(crate) const NAME_CAPACITY: usize = 260;
 #[repr(C)]
 pub(crate) struct FindData {
     pub attributes: u32,
-    pub _created: [u32; 2],
-    pub _accessed: [u32; 2],
+    pub created: [u32; 2],
+    pub accessed: [u32; 2],
     pub written: [u32; 2],
     pub size_high: u32,
     pub size_low: u32,

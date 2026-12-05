@@ -10,6 +10,8 @@ pub fn entry(name: &str, kind: Kind, size: u64) -> Entry {
         is_symlink: false,
         size,
         modified: 0,
+        accessed: 0,
+        created: 0,
         hidden: name.starts_with('.'),
         readonly: false,
     }

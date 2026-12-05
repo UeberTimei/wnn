@@ -62,7 +62,7 @@ missing part noted.
 ### Sort
 - [x] Ordered pure numeric names by default
 - [x] Case-insensitive (natural) sort
-- [ ] By name, access/change/mod time, size, extension; access and change time are missing
+- [x] By name, access/change/mod time, size, extension; Windows has no inode change time, so ctime uses the creation time
 - [x] Reverse sort
 - [ ] Directory-specific ordering
 
