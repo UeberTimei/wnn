@@ -13,7 +13,10 @@ pub fn render(frame: &mut Frame, row: usize, session: &Session) {
 
 fn content(session: &Session) -> Vec<Span> {
     match session.mode() {
-        Mode::Filter => prompt("/", session),
+        Mode::Filter => prompt(
+            &[session.context().filter_mode().label(), "/"].concat(),
+            session,
+        ),
         Mode::Prompt(kind) => prompt(prompt_label(kind), session),
         Mode::ConfirmDelete => vec![(
             [

@@ -25,6 +25,16 @@ fn submit_keeps_the_filter_and_returns_to_browsing() {
 }
 
 #[test]
+fn slash_inside_the_filter_switches_to_fuzzy_matching() {
+    let (_root, mut session) = workspace(&["alpha", "beta", "apple"], &[]);
+    send(&mut session, &[Action::StartFilter]);
+    type_text(&mut session, "ale");
+    assert!(names(&session).is_empty());
+    send(&mut session, &[Action::Char('/')]);
+    assert_eq!(names(&session), ["apple"]);
+}
+
+#[test]
 fn cancel_discards_the_filter() {
     let (_root, mut session) = workspace(&["alpha", "beta"], &[]);
     send(&mut session, &[Action::StartFilter]);

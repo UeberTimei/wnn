@@ -41,6 +41,7 @@ impl Session {
 
     pub(crate) fn filtering(&mut self, action: Action) {
         match action {
+            Action::Char('/') => self.context_mut().cycle_filter_mode(),
             Action::Char(symbol) => self.edit_filter(|input| input.push(symbol)),
             Action::Backspace => self.edit_filter(|input| input.pop()),
             Action::Up => self.context_mut().move_by(-1),
