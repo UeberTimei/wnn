@@ -11,26 +11,27 @@ pub enum SortMode {
     Name,
     Size,
     Modified,
+    Accessed,
+    Created,
     Extension,
 }
 
+const MODES: [(SortMode, &str); 6] = [
+    (SortMode::Name, "name"),
+    (SortMode::Size, "size"),
+    (SortMode::Modified, "mtime"),
+    (SortMode::Accessed, "atime"),
+    (SortMode::Created, "ctime"),
+    (SortMode::Extension, "ext"),
+];
+
 impl SortMode {
     pub fn next(self) -> Self {
-        match self {
-            Self::Name => Self::Size,
-            Self::Size => Self::Modified,
-            Self::Modified => Self::Extension,
-            Self::Extension => Self::Name,
-        }
+        MODES[(self as usize + 1) % MODES.len()].0
     }
 
     pub fn label(self) -> &'static str {
-        match self {
-            Self::Name => "name",
-            Self::Size => "size",
-            Self::Modified => "time",
-            Self::Extension => "ext",
-        }
+        MODES[self as usize].1
     }
 }
 
@@ -64,6 +65,8 @@ fn by_mode(a: &Entry, b: &Entry, mode: SortMode) -> Ordering {
         SortMode::Name => by_name(a, b),
         SortMode::Size => b.size.cmp(&a.size),
         SortMode::Modified => b.modified.cmp(&a.modified),
+        SortMode::Accessed => b.accessed.cmp(&a.accessed),
+        SortMode::Created => b.created.cmp(&a.created),
         SortMode::Extension => by_extension(a, b),
     }
 }

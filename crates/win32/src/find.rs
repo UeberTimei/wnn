@@ -13,6 +13,8 @@ pub struct Found {
     pub attributes: u32,
     pub size: u64,
     pub written: u64,
+    pub accessed: u64,
+    pub created: u64,
 }
 
 impl Found {
@@ -23,6 +25,8 @@ impl Found {
             attributes: data.attributes,
             size: join(data.size_high, data.size_low),
             written: join(data.written[1], data.written[0]),
+            accessed: join(data.accessed[1], data.accessed[0]),
+            created: join(data.created[1], data.created[0]),
         }
     }
 

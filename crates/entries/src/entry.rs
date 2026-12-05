@@ -19,6 +19,8 @@ pub struct Entry {
     pub size: u64,
     /// Windows FILETIME ticks (100 ns since 1601); zero when unknown.
     pub modified: u64,
+    pub accessed: u64,
+    pub created: u64,
     pub hidden: bool,
     pub readonly: bool,
 }
@@ -38,6 +40,8 @@ impl Entry {
             is_symlink: found.attributes & REPARSE_POINT != 0,
             size: found.size,
             modified: found.written,
+            accessed: found.accessed,
+            created: found.created,
             readonly: found.attributes & READONLY != 0,
         }
     }

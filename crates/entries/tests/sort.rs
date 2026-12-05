@@ -54,5 +54,9 @@ fn extension_mode_groups_files_by_extension() {
 
 #[test]
 fn sort_modes_cycle_back_to_name() {
-    assert_eq!(SortMode::Name.next().next().next().next(), SortMode::Name);
+    let mut mode = SortMode::Name;
+    for _ in 0..6 {
+        mode = mode.next();
+    }
+    assert_eq!(mode, SortMode::Name);
 }
