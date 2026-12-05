@@ -55,7 +55,7 @@ missing part noted.
 ### Search
 - [x] Instant filtering with search-as-you-type (substring)
 - [x] Fuzzy and regex filters (`/` inside the filter prompt cycles str, fzy, reg)
-- [ ] Subtree search plugin to open or edit files
+- [x] Subtree search plugin to open or edit files (`fzopen.ps1`, needs `fzf` or `sk`; picker mode is not supported)
 
 ### Sort
 - [ ] Ordered pure numeric names by default
@@ -153,4 +153,4 @@ wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do n
 - `.exe` runs directly, `.ps1` through PowerShell, and everything else through `cmd`, so `.cmd`, `.bat` and anything with a file association (`.py`, ...) work. POSIX `sh` scripts and `/c/dir` style paths are not supported; reply paths must be Windows paths.
 - `!command` entries and the `l` and `p` operations are not supported.
 
-Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak`.
+Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak` and `fzopen` (fuzzy find in the subtree, needs `fzf` or `sk` on `PATH`) with `set NNN_PLUG=o:fzopen`.
