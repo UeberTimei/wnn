@@ -4,6 +4,7 @@ mod filter_mode;
 mod fuzzy;
 mod hidden;
 mod listing;
+mod regex;
 mod sort;
 mod usage;
 
