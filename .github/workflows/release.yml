@@ -1,0 +1,101 @@
+name: release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      publish: ${{ steps.version.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: version
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cargo xtask version)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.version.outputs.publish == 'true'
+        run: rustup toolchain install nightly --profile minimal --component rust-src
+      - if: steps.version.outputs.publish == 'true'
+        run: cargo xtask ci
+      - if: steps.version.outputs.publish == 'true'
+        run: cargo xtask package
+      - if: steps.version.outputs.publish == 'true'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.version.outputs.version }}" dist/*.zip dist/*.zip.sha256 \
+            --title "v${{ steps.version.outputs.version }}" --generate-notes
+      - if: steps.version.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: scoop
+          path: dist/scoop
+      - if: steps.version.outputs.publish == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: choco
+          path: dist/choco
+
+  chocolatey:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: windows-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: choco
+          path: choco
+      - run: choco pack choco/wnn.nuspec --outputdirectory choco
+      - run: >
+          choco push choco/wnn.${{ needs.build.outputs.version }}.nupkg
+          --source https://push.chocolatey.org/
+          --api-key ${{ secrets.CHOCO_API_KEY }}
+
+  scoop:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: UeberTimei/scoop-wnn
+          token: ${{ secrets.SCOOP_BUCKET_TOKEN }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: scoop
+          path: bucket
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bucket/wnn.json
+          git commit -m "wnn ${{ needs.build.outputs.version }}"
+          git push
+
+  winget:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: vedantmgoyal9/winget-releaser@v2
+        with:
+          identifier: UeberTimei.wnn
+          version: ${{ needs.build.outputs.version }}
+          release-tag: v${{ needs.build.outputs.version }}
+          installers-regex: '\.zip$'
+          token: ${{ secrets.WINGET_TOKEN }}
