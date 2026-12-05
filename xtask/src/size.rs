@@ -4,7 +4,7 @@ use crate::shell::cargo_with_env;
 
 const LIMIT_BYTES: u64 = 100 * 1024;
 const TARGET: &str = "x86_64-pc-windows-msvc";
-const BINARY: &str = "target/x86_64-pc-windows-msvc/release/wnn.exe";
+pub const BINARY: &str = "target/x86_64-pc-windows-msvc/release/wnn.exe";
 const RUSTFLAGS: &str =
     "-Zunstable-options -Cpanic=immediate-abort -Zlocation-detail=none -Zfmt-debug=none \
     -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF=10 -Clink-arg=/EMITTOOLVERSIONINFO:NO -Clink-arg=/NOCOFFGRPINFO -Clink-arg=/MERGE:.rdata=.text \

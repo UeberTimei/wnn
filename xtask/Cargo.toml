@@ -5,4 +5,6 @@ edition = "2021"
 publish = false
 
 [dependencies]
+sha2 = "0.11.3"
 wnn-plugins = { path = "../crates/plugins" }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
