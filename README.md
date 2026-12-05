@@ -2,7 +2,7 @@
 
 A port of [nnn](https://github.com/jarun/nnn) to Windows, written in Rust.
 nnn only targets Unix. wnn brings its features to PowerShell
-and `cmd`. 
+and `cmd`.
 
 ## Build and run
 
