@@ -35,7 +35,7 @@ missing part noted.
 - [x] Single binary available (no need to install)
 - [x] Minimal library deps, easy to compile
 - [x] No config file, sensible defaults
-- [ ] Plugin to backup configuration
+- [x] Plugin to backup configuration (`nbak.ps1`, zips plugins and `NNN_*` into `%APPDATA%wnnbackups`)
 - [ ] Unicode support; wide characters are not yet handled
 
 ### Modes
@@ -154,3 +154,5 @@ wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do n
 - A plugin replies by writing `[-]<context><op><path>` to `%NNN_PIPE%`. Operations `c` (change directory) and `o` (open file) are supported.
 - `.exe`, `.cmd`, `.bat` and `.ps1` run natively; any other extension runs through `sh.exe` (Git for Windows).
 - `!command` entries and the `l` and `p` operations are not supported.
+
+Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak`.
