@@ -1,6 +1,6 @@
 use crate::term::{Frame, Style};
 
-const LINES: [&str; 15] = [
+const LINES: [&str; 16] = [
     " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
     " Open       Enter l Right   Parent  h Left Backspace",
     " Go         ~ home   - previous   \\ drive root",
@@ -12,6 +12,7 @@ const LINES: [&str; 15] = [
     " Transfer   p copy  v move  (selection -> here)",
     " Change     x delete  r rename  n new (end with \\ = folder)",
     " Launch     o open with  e edit ($EDITOR)  ! shell",
+    " Plugins    ; then the key bound in NNN_PLUG",
     " View       . hidden  d details  t sort  T reverse",
     " Usage      S disk usage per directory",
     " Reload     R or Ctrl+R",

@@ -2,6 +2,7 @@ mod app;
 mod effects;
 mod format;
 mod keymap;
+mod plugins;
 mod term;
 mod view;
 

@@ -144,6 +144,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "wnn-plugins"
+version = "0.1.0"
+dependencies = [
+ "tempfile",
+ "wnn-opener",
+ "wnn-win32",
+]
+
+[[package]]
 name = "wnn-session"
 version = "0.1.0"
 dependencies = [
@@ -167,6 +176,7 @@ version = "0.1.0"
 dependencies = [
  "wnn-entries",
  "wnn-opener",
+ "wnn-plugins",
  "wnn-session",
  "wnn-text",
  "wnn-win32",

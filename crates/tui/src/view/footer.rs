@@ -25,6 +25,10 @@ fn content(session: &Session) -> Vec<Span> {
             Style::PLAIN.yellow().bold(),
         )],
         Mode::Bookmark(intent) => vec![(bookmark_hint(intent).to_string(), Style::PLAIN.yellow())],
+        Mode::Plugin => vec![(
+            " plugin key (NNN_PLUG): ".to_string(),
+            Style::PLAIN.yellow(),
+        )],
         Mode::Browse | Mode::Help => vec![summary(session)],
     }
 }

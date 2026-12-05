@@ -46,7 +46,7 @@ fn handle_key(session: &mut Session, key: KeyEvent) {
     if let Some(action) = translate(session.mode(), key) {
         session.apply(action);
     }
-    if let Some(effect) = session.take_effect() {
+    while let Some(effect) = session.take_effect() {
         perform(session, effect);
     }
 }

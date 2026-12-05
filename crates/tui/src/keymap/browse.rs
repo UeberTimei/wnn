@@ -93,6 +93,7 @@ fn file_command(symbol: char) -> Option<Action> {
 fn session_command(symbol: char) -> Option<Action> {
     match symbol {
         '!' => Some(Action::Shell),
+        ';' => Some(Action::StartPlugin),
         '?' => Some(Action::Help),
         'R' => Some(Action::Reload),
         'q' => Some(Action::Quit),
