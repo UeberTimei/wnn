@@ -2,6 +2,7 @@ mod action;
 mod bookmarks;
 mod context;
 mod context_settings;
+mod context_usage;
 mod dispatch;
 mod effects;
 mod file_ops;
@@ -15,6 +16,7 @@ mod navigation;
 mod plugins;
 mod prompts;
 mod report;
+mod scanning;
 mod selection;
 mod session;
 

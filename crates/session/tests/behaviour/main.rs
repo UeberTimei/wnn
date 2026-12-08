@@ -7,3 +7,4 @@ mod plugins;
 mod prompts;
 mod selection;
 mod support;
+mod usage;

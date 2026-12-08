@@ -14,7 +14,7 @@ const LINES: [&str; 16] = [
     " Launch     o open with  e edit ($EDITOR)  ! shell",
     " Plugins    ; then the key bound in NNN_PLUG",
     " View       . hidden  d details  t sort  T reverse",
-    " Usage      S disk usage per directory",
+    " Usage      S disk usage per directory, D apparent or block sizes",
     " Reload     R or Ctrl+R",
     " Quit       q   quit and cd: Q or Ctrl+G",
 ];

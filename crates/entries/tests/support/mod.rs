@@ -14,6 +14,7 @@ pub fn entry(name: &str, kind: Kind, size: u64) -> Entry {
         created: 0,
         hidden: name.starts_with('.'),
         readonly: false,
+        measuring: false,
     }
 }
 

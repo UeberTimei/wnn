@@ -1,7 +1,7 @@
 use std::io;
 use std::path::PathBuf;
 
-use wnn_entries::OrderTable;
+use wnn_entries::{OrderTable, UsageScan};
 use wnn_text::describe_io;
 
 use crate::bookmarks::Bookmarks;
@@ -27,6 +27,7 @@ pub struct Session {
     pub(crate) effect: Option<Effect>,
     pub(crate) exit: Option<Exit>,
     pub(crate) viewport: usize,
+    pub(crate) scans: Vec<Option<UsageScan>>,
 }
 
 impl Session {
@@ -48,6 +49,7 @@ impl Session {
             effect: None,
             exit: None,
             viewport: DEFAULT_VIEWPORT,
+            scans: (0..CONTEXT_COUNT).map(|_| None).collect(),
         })
     }
 

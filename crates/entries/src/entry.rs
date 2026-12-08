@@ -23,6 +23,8 @@ pub struct Entry {
     pub created: u64,
     pub hidden: bool,
     pub readonly: bool,
+    /// True while a background scan has yet to size this directory.
+    pub measuring: bool,
 }
 
 impl Entry {
@@ -43,6 +45,7 @@ impl Entry {
             accessed: found.accessed,
             created: found.created,
             readonly: found.attributes & READONLY != 0,
+            measuring: false,
         }
     }
 

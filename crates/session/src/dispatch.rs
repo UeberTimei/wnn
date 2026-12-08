@@ -40,6 +40,7 @@ impl Session {
             Action::CycleSort => self.context_mut().cycle_sort(),
             Action::ToggleReverse => self.context_mut().toggle_reverse(),
             Action::ToggleUsage => self.toggle_usage(),
+            Action::CycleSizeBasis => self.cycle_size_basis(),
             Action::ToggleSelect => self.toggle_select(),
             Action::SelectAll => self.select_all(),
             Action::InvertSelection => self.invert_selection(),
@@ -81,5 +82,12 @@ impl Session {
     fn toggle_usage(&mut self) {
         let result = self.context_mut().toggle_usage();
         self.report(result);
+    }
+
+    fn cycle_size_basis(&mut self) {
+        let result = self.context_mut().cycle_basis();
+        self.report(result);
+        let label = self.context().basis().label();
+        self.notify(["sizes: ", label].concat());
     }
 }

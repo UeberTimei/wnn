@@ -27,7 +27,7 @@ pub use file_ops::{
     copy_file, create_dir, create_dir_all, create_new_file, move_path, read_file, remove_dir,
     remove_file, write_file,
 };
-pub use find::{find_all, Found};
+pub use find::{find_all, DirReader, Found};
 pub use full_path::full_path;
 pub use layouts::KeyRecord;
 pub use process::{spawn, Process, CREATE_NO_WINDOW};

@@ -7,13 +7,17 @@ mod listing;
 mod numeric;
 mod order_table;
 mod regex;
+mod size_basis;
 mod sort;
 mod usage;
+mod usage_scan;
 
 pub use entry::{Entry, Kind};
 pub use filter::filter_entries;
 pub use filter_mode::FilterMode;
 pub use listing::read_dir;
 pub use order_table::OrderTable;
+pub use size_basis::SizeBasis;
 pub use sort::{sort_entries, Sort, SortMode};
-pub use usage::{dir_size, fill_dir_sizes};
+pub use usage::{apply_basis_to_files, dir_size};
+pub use usage_scan::UsageScan;

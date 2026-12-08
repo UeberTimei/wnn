@@ -70,6 +70,7 @@ fn view_setting(symbol: char) -> Option<Action> {
         't' => Some(Action::CycleSort),
         'T' => Some(Action::ToggleReverse),
         'S' => Some(Action::ToggleUsage),
+        'D' => Some(Action::CycleSizeBasis),
         _ => None,
     }
 }

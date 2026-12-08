@@ -17,6 +17,7 @@ pub fn run(mut session: Session) -> io::Result<Exit> {
 fn event_loop(session: &mut Session) -> io::Result<Exit> {
     let mut input = Input::default();
     loop {
+        session.poll_usage();
         let (width, height) = term::size()?;
         session.set_viewport(view::list_height(height));
         let mut frame = Frame::new(width, height);
@@ -31,7 +32,7 @@ fn event_loop(session: &mut Session) -> io::Result<Exit> {
 
 /// Handles the key that woke the loop and every key already queued, so a burst costs one redraw.
 fn drain_events(input: &mut Input, session: &mut Session) -> io::Result<()> {
-    let mut block = true;
+    let mut block = !session.is_scanning();
     while let Some(key) = input.next_key(block)? {
         handle_key(session, key);
         if session.exit().is_some() {

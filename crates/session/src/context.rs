@@ -2,7 +2,8 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use wnn_entries::{
-    fill_dir_sizes, filter_entries, read_dir, sort_entries, Entry, FilterMode, OrderTable, Sort,
+    apply_basis_to_files, filter_entries, read_dir, sort_entries, Entry, FilterMode, OrderTable,
+    SizeBasis, Sort,
 };
 
 /// One directory pane: its listing, cursor, filter and view settings.
@@ -22,6 +23,8 @@ pub struct Context {
     pub(crate) show_hidden: bool,
     pub(crate) detail: bool,
     pub(crate) usage: bool,
+    pub(crate) basis: SizeBasis,
+    pub(crate) scan_wanted: bool,
 }
 
 impl Context {
@@ -41,6 +44,8 @@ impl Context {
             show_hidden: false,
             detail: false,
             usage: false,
+            basis: SizeBasis::default(),
+            scan_wanted: false,
         };
         context.apply_directory_order();
         context.load(None)?;
@@ -99,7 +104,11 @@ impl Context {
     pub(crate) fn load(&mut self, focus: Option<&str>) -> io::Result<()> {
         let mut raw = read_dir(&self.cwd)?;
         if self.usage {
-            fill_dir_sizes(&mut raw);
+            apply_basis_to_files(&mut raw, self.basis);
+            raw.iter_mut()
+                .filter(|entry| entry.is_dir())
+                .for_each(|entry| entry.measuring = true);
+            self.scan_wanted = raw.iter().any(|entry| entry.measuring);
         }
         self.raw = raw;
         self.rebuild();

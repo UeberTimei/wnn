@@ -1,7 +1,3 @@
-use std::io;
-
-use wnn_entries::{Sort, SortMode};
-
 use crate::context::Context;
 
 impl Context {
@@ -42,21 +38,7 @@ impl Context {
         self.rebuild();
     }
 
-    /// Disk-usage mode sizes every directory recursively and orders by size.
-    pub fn toggle_usage(&mut self) -> io::Result<()> {
-        self.usage = !self.usage;
-        self.sort = if self.usage {
-            Sort {
-                mode: SortMode::Size,
-                reverse: false,
-            }
-        } else {
-            Sort::default()
-        };
-        self.reload()
-    }
-
-    fn keeping_focus(&mut self, change: impl FnOnce(&mut Self)) {
+    pub(crate) fn keeping_focus(&mut self, change: impl FnOnce(&mut Self)) {
         let focus = self.current().map(|entry| entry.name.clone());
         change(self);
         self.rebuild();

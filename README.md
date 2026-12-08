@@ -32,7 +32,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: ~100 KiB (capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: ~103 KiB (capped at 108 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -49,7 +49,7 @@ missing part noted.
 
 ### Modes
 - [x] Light (default) and detail mode
-- [ ] Disk usage analyzer (block/apparent); recursive sizes exist, apparent/block choice and background computation are missing
+- [x] Disk usage analyzer (block/apparent sizes with `D`, computed in slices so the UI stays responsive)
 - [ ] File picker mode and (neo)vim plugin
 
 ### Navigation
@@ -118,7 +118,7 @@ missing part noted.
 | `p` `v` | copy / move the selection into the current directory |
 | `x` `r` `n` | delete (confirmed) / rename / new (end with `\` for a folder) |
 | `o` `e` `!` | open with / edit (`%VISUAL%`, `%EDITOR%`, else notepad) / shell (`%WNN_SHELL%`, else `%COMSPEC%`) |
-| `.` `d` `t` `T` `S` | hidden / details / sort mode / reverse / disk usage |
+| `.` `d` `t` `T` `S` `D` | hidden / details / sort mode / reverse / disk usage / apparent or block sizes |
 | `?` `q` | help / quit |
 | `Q` `Ctrl+G` | quit and `cd` (see below) |
 

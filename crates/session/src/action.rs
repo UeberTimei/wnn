@@ -16,6 +16,7 @@ pub enum Action {
     CycleSort,
     ToggleReverse,
     ToggleUsage,
+    CycleSizeBasis,
     ToggleSelect,
     SelectAll,
     InvertSelection,

@@ -45,7 +45,7 @@ fn row_text(session: &Session, entry: &Entry, width: usize) -> String {
         ' '
     };
     let detail = if context.detail() || context.usage() {
-        detail_text(entry, context.usage())
+        detail_text(entry, context.usage(), entry.measuring)
     } else {
         String::new()
     };
@@ -68,8 +68,10 @@ fn display_name(entry: &Entry) -> String {
     name
 }
 
-fn detail_text(entry: &Entry, usage: bool) -> String {
-    let size = if entry.is_dir() && !usage {
+fn detail_text(entry: &Entry, usage: bool, measuring: bool) -> String {
+    let size = if measuring {
+        "...".to_string()
+    } else if entry.is_dir() && !usage {
         "-".to_string()
     } else {
         human_size(entry.size)
