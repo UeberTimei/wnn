@@ -2,7 +2,7 @@ use wnn_text::char_width;
 
 use super::style::Style;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Cell {
     pub symbol: char,
     pub style: Style,
@@ -47,6 +47,10 @@ impl Frame {
 
     pub fn height(&self) -> usize {
         self.height
+    }
+
+    pub fn same_size(&self, other: &Frame) -> bool {
+        self.width == other.width && self.height == other.height
     }
 
     /// Writes `text` from column `x` of row `y`, clipped to the frame; returns the next free column.

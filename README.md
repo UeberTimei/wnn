@@ -35,7 +35,7 @@ missing part noted.
 - [x] Tiny binary: ~100 KiB (capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
-- [ ] Minimizes screen refresh with fast line redraws
+- [x] Minimizes screen refresh with fast line redraws (only rows that changed since the last frame are sent)
 - [ ] 1-column mode for smaller terminals
 - [ ] Hackable: compile in/out features and dependencies
 

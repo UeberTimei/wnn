@@ -3,9 +3,6 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use wnn_win32::{mode, set_mode, window_size, write as write_stream, Stream};
 
-use super::flush;
-use super::frame::Frame;
-
 const RAW_INPUT: u32 = 0x80;
 const VT_OUTPUT: u32 = 0x1 | 0x4;
 const ENTER: &str = "\x1b[?1049h\x1b[?25l";
@@ -13,6 +10,7 @@ const LEAVE: &str = "\x1b[0m\x1b[?25h\x1b[?1049l";
 
 static SAVED_INPUT: AtomicU32 = AtomicU32::new(0);
 static SAVED_OUTPUT: AtomicU32 = AtomicU32::new(0);
+static SESSIONS: AtomicU32 = AtomicU32::new(0);
 
 pub fn resume() -> io::Result<()> {
     let input = mode(Stream::Input)?;
@@ -21,6 +19,7 @@ pub fn resume() -> io::Result<()> {
     SAVED_OUTPUT.store(output, Ordering::Relaxed);
     set_mode(Stream::Input, RAW_INPUT)?;
     set_mode(Stream::Output, output | VT_OUTPUT)?;
+    SESSIONS.fetch_add(1, Ordering::Relaxed);
     write(ENTER)
 }
 
@@ -34,10 +33,11 @@ pub fn size() -> io::Result<(usize, usize)> {
     window_size()
 }
 
-pub fn present(frame: &Frame) -> io::Result<()> {
-    write(&flush::encode(frame))
+/// Counts how often the alternate screen was entered; a new count means nothing painted before survives.
+pub fn session_count() -> u32 {
+    SESSIONS.load(Ordering::Relaxed)
 }
 
-fn write(text: &str) -> io::Result<()> {
+pub fn write(text: &str) -> io::Result<()> {
     write_stream(Stream::Output, text)
 }

@@ -5,14 +5,19 @@ use super::style::Style;
 
 const RESET: &str = "\x1b[0m";
 
-pub fn encode(frame: &Frame) -> String {
+/// Encodes only the rows that differ from `previous`, which must still be on screen.
+pub fn encode(frame: &Frame, previous: Option<&Frame>) -> String {
     let mut out = String::with_capacity(frame.width() * frame.height() * 2);
+    let mut painted = previous.filter(|old| old.same_size(frame)).map(Frame::rows);
     for (row, cells) in frame.rows().enumerate() {
+        if painted.as_mut().and_then(Iterator::next) == Some(cells) {
+            continue;
+        }
         move_to_row(&mut out, row);
         let mut current = Style::PLAIN;
         for cell in cells.iter().filter(|cell| cell.symbol != CONTINUATION) {
             if cell.style != current {
-                out.push_str(&cell.style.escape());
+                cell.style.push_escape(&mut out);
                 current = cell.style;
             }
             out.push(cell.symbol);
