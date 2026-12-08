@@ -53,6 +53,7 @@ impl Session {
             _ => {
                 if self.input.edit(action) {
                     self.sync_filter();
+                    self.enter_sole_directory();
                 }
             }
         }

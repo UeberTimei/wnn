@@ -1,4 +1,5 @@
 mod action;
+mod auto_enter;
 mod bookmarks;
 mod context;
 mod context_settings;

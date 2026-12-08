@@ -1,3 +1,4 @@
+mod auto_enter;
 mod directory_order;
 mod file_ops;
 mod filter;

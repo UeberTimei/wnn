@@ -53,7 +53,7 @@ missing part noted.
 - [x] File picker mode (`--pick FILE`, `-` for stdout) and (neo)vim plugin (`crates/wnn/contrib/wnn.vim`)
 
 ### Navigation
-- [ ] Filter with automatic dir entry on unique match
+- [x] Filter with automatic dir entry on unique match
 - [ ] Type-to-nav (turbo navigation/always filter) mode
 - [ ] Jump to an entry with visible relative offset
 - [ ] Contexts with custom colors; four contexts work, colors are missing
