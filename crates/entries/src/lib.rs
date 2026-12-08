@@ -1,3 +1,4 @@
+mod class;
 mod entry;
 mod filter;
 mod filter_mode;
@@ -12,6 +13,7 @@ mod sort;
 mod usage;
 mod usage_scan;
 
+pub use class::Class;
 pub use entry::{Entry, Kind};
 pub use filter::filter_entries;
 pub use filter_mode::FilterMode;

@@ -1,6 +1,8 @@
 use wnn_text::push_decimal;
 
 const BLUE: u8 = 34;
+const CYAN: u8 = 36;
+const GREEN: u8 = 32;
 const YELLOW: u8 = 33;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -36,6 +38,14 @@ impl Style {
 
     pub const fn blue(self) -> Self {
         self.colored(BLUE)
+    }
+
+    pub const fn cyan(self) -> Self {
+        self.colored(CYAN)
+    }
+
+    pub const fn green(self) -> Self {
+        self.colored(GREEN)
     }
 
     pub const fn yellow(self) -> Self {

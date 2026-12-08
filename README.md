@@ -79,7 +79,7 @@ missing part noted.
 - [ ] Built-in previewer for directory and text files
 - [ ] FIFO-based previewer plugins
 - [x] Open with the default app or a custom opener
-- [ ] File-specific colors
+- [x] File-specific colors (directories, symlinks, executables, hidden files)
 - [ ] Icons and emojis
 - [ ] Plugin for image, video and audio thumbnails
 - [ ] Create, list, extract (to), mount archives

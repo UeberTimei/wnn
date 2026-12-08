@@ -1,6 +1,6 @@
 use std::path::MAIN_SEPARATOR;
 
-use wnn_entries::Entry;
+use wnn_entries::{Class, Entry};
 use wnn_session::{Context, Mode, Session};
 use wnn_text::{decimal, display_width, pad_left, pad_right};
 
@@ -57,12 +57,16 @@ fn row_text(session: &Session, entry: &Entry, (width, offset): (usize, usize)) -
         String::new()
     };
     let name_width = width.saturating_sub(2 + display_width(&detail));
-    let name = fit(&display_name(entry), name_width);
+    let name = fit(&display_name(entry, context.icons()), name_width);
     [&*gutter, &*pad_right(&name, name_width), &*detail].concat()
 }
 
-fn display_name(entry: &Entry) -> String {
-    let mut name = entry.name.clone();
+fn display_name(entry: &Entry, icons: bool) -> String {
+    let mut name = if icons {
+        [entry.icon(), " ", &entry.name].concat()
+    } else {
+        entry.name.clone()
+    };
     if entry.is_dir() {
         name.push(MAIN_SEPARATOR);
     }
@@ -90,16 +94,20 @@ fn detail_text(entry: &Entry, usage: bool, measuring: bool) -> String {
 }
 
 fn row_style(entry: &Entry, is_cursor: bool) -> Style {
-    let base = if entry.is_dir() {
-        Style::PLAIN.blue().bold()
-    } else if entry.hidden {
-        Style::PLAIN.dim()
-    } else {
-        Style::PLAIN
-    };
+    let base = class_style(entry.class());
     if is_cursor {
         base.reversed()
     } else {
         base
+    }
+}
+
+fn class_style(class: Class) -> Style {
+    match class {
+        Class::Directory => Style::PLAIN.blue().bold(),
+        Class::Symlink => Style::PLAIN.cyan(),
+        Class::Executable => Style::PLAIN.green(),
+        Class::Hidden => Style::PLAIN.dim(),
+        Class::Regular => Style::PLAIN,
     }
 }
