@@ -98,7 +98,7 @@ missing part noted.
 - [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
 - [x] Copy file paths to system clipboard on select
-- [ ] Launch apps, run commands, spawn a shell, toggle exe; toggle exe is missing
+- [x] Launch apps, run commands, spawn a shell; toggle exe has no Windows equivalent because files carry no executable bit
 - [x] Access context paths/files at prompt or spawned shell (`%nnn%` holds the hovered path)
 - [ ] Lock terminal after configurable idle timeout
 - [ ] Capture and show output of a program in help screen
