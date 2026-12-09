@@ -9,7 +9,7 @@ pub fn encode<'a>(paths: impl Iterator<Item = Option<&'a Path>>) -> String {
 }
 
 pub fn decode(text: &str) -> Vec<Option<PathBuf>> {
-    text.lines()
+    text.split('\n')
         .map(|line| (!line.is_empty()).then(|| PathBuf::from(line)))
         .collect()
 }

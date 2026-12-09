@@ -41,14 +41,14 @@ fn empty_notice(context: &Context) -> &'static str {
 fn row_text(session: &Session, entry: &Entry, (width, offset): (usize, usize)) -> String {
     let context = session.context();
     let marker = if session.selection().contains(&entry.path) {
-        '+'
+        "+ "
     } else {
-        ' '
+        "  "
     };
     let gutter = if session.mode() == Mode::Jump {
         pad_left(&decimal(offset as u64), 2)
     } else {
-        [&*String::from(marker), " "].concat()
+        marker.to_owned()
     };
     let detail = if context.detail() || context.usage() {
         detail_text(entry, context.usage(), entry.measuring)
@@ -76,10 +76,10 @@ fn detail_text(entry: &Entry, usage: bool, measuring: bool) -> String {
     } else {
         human_size(entry.size)
     };
-    let flag = if entry.readonly { 'r' } else { ' ' };
+    let flag = if entry.readonly { "r" } else { " " };
     [
         " ",
-        &*String::from(flag),
+        flag,
         " ",
         &*pad_left(&size, 8),
         "  ",

@@ -3,7 +3,6 @@ use std::path::{Path, PathBuf};
 
 use wnn_win32::{read_file, write_file};
 
-use crate::bookmarks::BOOKMARK_SLOTS;
 use crate::session::Session;
 use crate::snapshot::{decode, encode};
 
@@ -13,39 +12,21 @@ pub fn state_file() -> Option<PathBuf> {
 }
 
 impl Session {
-    /// Restores the bookmarks and the other contexts from `file`, then keeps it up to date.
+    /// Restores the bookmarks from `file`, then keeps it up to date.
     pub fn persisted_at(mut self, file: PathBuf) -> Self {
-        if let Some(text) = read_file(&file)
-            .ok()
-            .and_then(|bytes| String::from_utf8(bytes).ok())
-        {
-            self.restore(&decode(&text));
+        if let Ok(bytes) = read_file(&file) {
+            self.bookmarks
+                .restore(&decode(&String::from_utf8_lossy(&bytes)));
         }
         self.state_file = Some(file);
         self
-    }
-
-    fn restore(&mut self, saved: &[Option<PathBuf>]) {
-        self.bookmarks.restore(saved);
-        let panes = saved.iter().skip(BOOKMARK_SLOTS);
-        let reopened = self.contexts.iter_mut().skip(1).zip(panes);
-        for (context, directory) in reopened {
-            if let Some(directory) = directory {
-                let _ = context.change_dir(directory.clone(), None);
-            }
-        }
     }
 
     pub(crate) fn save_state(&mut self) {
         let Some(file) = &self.state_file else {
             return;
         };
-        let panes = self
-            .contexts
-            .iter()
-            .skip(1)
-            .map(|context| Some(context.cwd()));
-        let text = encode(self.bookmarks.slots().chain(panes));
+        let text = encode(self.bookmarks.slots());
         let saved = write_file(file, text.as_bytes());
         self.report(saved);
     }

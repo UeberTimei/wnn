@@ -62,7 +62,7 @@ fn absorb(
     stack: &mut Vec<PathBuf>,
 ) {
     if found.attributes & (DIRECTORY | REPARSE_POINT) == DIRECTORY {
-        stack.push(dir.join(&found.name));
+        stack.push(wnn_text::join(dir, &found.name));
     } else {
         *total += basis.measure(found.size);
     }

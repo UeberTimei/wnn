@@ -32,23 +32,6 @@ fn a_saved_bookmark_survives_a_restart() {
 }
 
 #[test]
-fn other_contexts_come_back_where_they_were_left() {
-    let (root, session) = workspace(&[], &["alpha"]);
-    let state_dir = tempfile::tempdir().unwrap();
-    let state = state_in(&state_dir);
-    let mut session = session.persisted_at(state.clone());
-    send(
-        &mut session,
-        &[Action::SwitchContext(1), Action::Open, Action::Quit],
-    );
-
-    let mut restarted = restart(root.path(), &state);
-    restarted.apply(Action::SwitchContext(1));
-
-    assert!(restarted.context().cwd().ends_with("alpha"));
-}
-
-#[test]
 fn a_missing_state_file_changes_nothing() {
     let (root, _session) = workspace(&[], &["alpha"]);
     let state_dir = tempfile::tempdir().unwrap();

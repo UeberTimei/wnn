@@ -9,9 +9,14 @@ use crate::term;
 
 pub fn run_plugin(session: &mut Session, key: char) -> Result<(), String> {
     let bindings = Bindings::from_env();
-    let plugin = bindings
-        .lookup(key)
-        .ok_or_else(|| ["no plugin bound to '", &String::from(key), "' in NNN_PLUG"].concat())?;
+    let plugin = bindings.lookup(key).ok_or_else(|| {
+        [
+            "no plugin bound to '",
+            key.encode_utf8(&mut [0; 4]),
+            "' in NNN_PLUG",
+        ]
+        .concat()
+    })?;
     let reply =
         execute(session, plugin).map_err(|error| [plugin, ": ", &describe_io(&error)].concat())?;
     apply(session, reply);

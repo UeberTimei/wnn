@@ -19,12 +19,20 @@ impl Session {
         }
     }
 
+    #[inline(always)]
     fn jump_by(&mut self, direction: isize) {
-        let count = self.input.text().parse::<isize>().unwrap_or(1);
-        self.context_mut().move_by(direction * count);
+        let count = self
+            .input
+            .text()
+            .bytes()
+            .fold(None, |count: Option<isize>, digit| {
+                Some(count.unwrap_or(0).saturating_mul(10) + isize::from(digit - b'0'))
+            });
+        self.context_mut().move_by(direction * count.unwrap_or(1));
         self.finish_jump();
     }
 
+    #[inline(always)]
     fn finish_jump(&mut self) {
         self.input.clear();
         self.mode = Mode::Browse;

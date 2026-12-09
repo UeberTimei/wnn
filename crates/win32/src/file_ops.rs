@@ -42,7 +42,10 @@ pub fn create_dir_all(path: &Path) -> io::Result<()> {
 }
 
 fn enclosing_directory(path: &Path) -> Option<&Path> {
-    let text = path.to_str()?.trim_end_matches(['\\', '/']);
+    let std::borrow::Cow::Borrowed(text) = path.to_string_lossy() else {
+        return None;
+    };
+    let text = text.trim_end_matches(['\\', '/']);
     let parent = &text[..text.rfind(['\\', '/'])?];
     (!parent.is_empty()).then(|| Path::new(parent))
 }
