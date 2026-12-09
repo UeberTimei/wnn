@@ -7,9 +7,6 @@ const EXTENSIONS: [&str; 5] = ["", ".exe", ".cmd", ".bat", ".ps1"];
 
 /// Finds `plugin` in `directory`, with or without one of the script extensions.
 pub fn locate(directory: &Path, plugin: &str) -> io::Result<PathBuf> {
-    if plugin.starts_with('!') {
-        return Err(io::ErrorKind::Unsupported.into());
-    }
     EXTENSIONS
         .iter()
         .map(|extension| wnn_text::join(directory, [plugin, extension].concat()))

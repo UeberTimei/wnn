@@ -62,13 +62,19 @@ fn missing_plugin_is_reported() {
 }
 
 #[test]
-fn command_plugins_are_rejected() {
+fn bang_entries_run_the_command_through_cmd_in_the_directory() {
+    let _guard = SERIAL
+        .lock()
+        .unwrap_or_else(|poisoned| poisoned.into_inner());
     let root = tempfile::tempdir().unwrap();
     let invocation = Invocation {
         hovered: None,
         cwd: root.path(),
         selection: &[],
     };
-    let error = Launch::prepare(root.path(), "!ls", invocation).unwrap_err();
-    assert_eq!(error.kind(), ErrorKind::Unsupported);
+    let launch = Launch::prepare(root.path(), "!echo hi> out.txt", invocation).unwrap();
+    run_foreground(launch.command_line(), None, launch.cwd()).unwrap();
+    launch.finish();
+    let written = fs::read_to_string(root.path().join("out.txt")).unwrap();
+    assert_eq!(written.trim(), "hi");
 }

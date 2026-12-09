@@ -29,10 +29,10 @@ pub struct Launch {
 
 impl Launch {
     pub fn prepare(directory: &Path, plugin: &str, invocation: Invocation) -> io::Result<Self> {
-        let script = locate(directory, plugin)?;
-        let cwd = invocation.cwd.to_string_lossy();
-        let arguments = [invocation.hovered.unwrap_or(""), cwd.as_ref()];
-        let line = command_line(&script, &arguments);
+        let line = match plugin.strip_prefix('!') {
+            Some(command) => ["cmd /d /c ", command].concat(),
+            None => scripted_line(directory, plugin, &invocation)?,
+        };
         let launch = Self {
             line,
             cwd: invocation.cwd.to_path_buf(),
@@ -67,6 +67,13 @@ impl Launch {
         env::set_var("NNN_SEL", &self.selection_file);
         Ok(())
     }
+}
+
+fn scripted_line(directory: &Path, plugin: &str, invocation: &Invocation) -> io::Result<String> {
+    let script = locate(directory, plugin)?;
+    let cwd = invocation.cwd.to_string_lossy();
+    let arguments = [invocation.hovered.unwrap_or(""), cwd.as_ref()];
+    Ok(command_line(&script, &arguments))
 }
 
 fn selection_bytes(selection: &[PathBuf]) -> Vec<u8> {

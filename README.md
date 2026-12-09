@@ -87,7 +87,7 @@ missing part noted.
 
 ### Convenience
 - [ ] Detailed file stats and mime information
-- [ ] Run plugins and custom commands with hotkeys
+- [x] Run plugins and custom commands with hotkeys (`NNN_PLUG`, including `!command` entries)
 - [ ] Trash utility integration (Recycle Bin on Windows)
 - [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
 - [x] Create (with parents), rename, duplicate files and dirs
@@ -168,6 +168,6 @@ wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do n
 - A plugin receives the hovered name as `%1` and the directory as `%2`. The selection is in the NUL-separated file `%NNN_SEL%`.
 - A plugin replies by writing `[-]<context><op><path>` to `%NNN_PIPE%`. Operations `c` (change directory) and `o` (open file) are supported.
 - `.exe` runs directly, `.ps1` through PowerShell, and everything else through `cmd`, so `.cmd`, `.bat` and anything with a file association (`.py`, ...) work. POSIX `sh` scripts and `/c/dir` style paths are not supported; reply paths must be Windows paths.
-- `!command` entries and the `l` and `p` operations are not supported.
+- `!command` entries run through `cmd` in the current directory. The `l` and `p` operations are not supported.
 
 Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak` and `fzopen` (fuzzy find in the subtree, needs `fzf` or `sk` on `PATH`) with `set NNN_PLUG=o:fzopen`.
