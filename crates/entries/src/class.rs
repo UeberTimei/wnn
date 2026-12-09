@@ -1,6 +1,7 @@
 use crate::entry::Entry;
+use crate::extension_set::contains;
 
-const EXECUTABLE_EXTENSIONS: [&str; 6] = ["exe", "com", "bat", "cmd", "ps1", "msi"];
+const EXECUTABLE_EXTENSIONS: &str = "exe com bat cmd ps1 msi";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Class {
@@ -27,10 +28,7 @@ impl Entry {
     }
 
     fn is_executable(&self) -> bool {
-        self.extension().is_some_and(|extension| {
-            EXECUTABLE_EXTENSIONS
-                .iter()
-                .any(|known| known.eq_ignore_ascii_case(extension))
-        })
+        self.extension()
+            .is_some_and(|extension| contains(EXECUTABLE_EXTENSIONS, extension))
     }
 }
