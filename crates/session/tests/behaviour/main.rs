@@ -9,4 +9,5 @@ mod plugins;
 mod prompts;
 mod selection;
 mod support;
+mod type_to_nav;
 mod usage;

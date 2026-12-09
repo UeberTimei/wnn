@@ -54,7 +54,7 @@ missing part noted.
 
 ### Navigation
 - [x] Filter with automatic dir entry on unique match
-- [ ] Type-to-nav (turbo navigation/always filter) mode
+- [x] Type-to-nav (turbo navigation/always filter) mode
 - [ ] Jump to an entry with visible relative offset
 - [ ] Contexts with custom colors; four contexts work, colors are missing
 - [ ] Sessions, bookmarks, mark and visit a dir; bookmarks work but are not saved

@@ -34,6 +34,7 @@ fn control(symbol: char) -> Option<Action> {
         'd' => Some(Action::PageDown),
         'r' => Some(Action::Reload),
         'g' => Some(Action::QuitToCwd),
+        'n' => Some(Action::ToggleTypeToNav),
         _ => None,
     }
 }

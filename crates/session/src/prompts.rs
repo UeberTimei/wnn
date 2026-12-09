@@ -44,12 +44,14 @@ impl Session {
             Action::Char('/') => self.context_mut().cycle_filter_mode(),
             Action::Up => self.context_mut().move_by(-1),
             Action::Down => self.context_mut().move_by(1),
+            Action::Submit if self.type_to_nav => self.open_selected(),
             Action::Submit => self.mode = Mode::Browse,
             Action::Cancel => {
                 self.input.clear();
                 self.sync_filter();
                 self.mode = Mode::Browse;
             }
+            Action::Backspace if self.type_to_nav && self.input.text().is_empty() => self.go_up(),
             _ => {
                 if self.input.edit(action) {
                     self.sync_filter();

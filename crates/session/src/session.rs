@@ -22,6 +22,7 @@ pub struct Session {
     pub(crate) bookmarks: Bookmarks,
     pub(crate) mode: Mode,
     pub(crate) input: Input,
+    pub(crate) type_to_nav: bool,
     pub(crate) pending_delete: Vec<PathBuf>,
     pub(crate) status: Option<String>,
     pub(crate) effect: Option<Effect>,
@@ -45,6 +46,7 @@ impl Session {
             bookmarks: Bookmarks::default(),
             mode: Mode::Browse,
             input: Input::default(),
+            type_to_nav: false,
             pending_delete: Vec::new(),
             status: None,
             effect: None,
@@ -77,6 +79,10 @@ impl Session {
 
     pub fn input(&self) -> &Input {
         &self.input
+    }
+
+    pub fn type_to_nav(&self) -> bool {
+        self.type_to_nav
     }
 
     pub fn status(&self) -> Option<&str> {

@@ -5,6 +5,7 @@ use crate::term::{KeyCode, KeyEvent};
 
 pub fn translate(key: KeyEvent, navigable: bool) -> Option<Action> {
     match key.code {
+        KeyCode::Char('n') if navigable && is_control(key) => Some(Action::ToggleTypeToNav),
         KeyCode::Char(symbol) if !is_control(key) => Some(Action::Char(symbol)),
         KeyCode::Backspace => Some(Action::Backspace),
         KeyCode::Left => Some(Action::CursorLeft),

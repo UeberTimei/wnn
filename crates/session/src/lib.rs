@@ -20,6 +20,7 @@ mod report;
 mod scanning;
 mod selection;
 mod session;
+mod type_to_nav;
 
 pub use action::Action;
 pub use context::Context;

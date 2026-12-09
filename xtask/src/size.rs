@@ -9,7 +9,7 @@ const RUSTFLAGS: &str =
     "-Zunstable-options -Cpanic=immediate-abort -Zlocation-detail=none -Zfmt-debug=none \
     -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF=10 -Clink-arg=/EMITTOOLVERSIONINFO:NO -Clink-arg=/NOCOFFGRPINFO -Clink-arg=/MERGE:.rdata=.text \
     -Zmerge-functions=aliases -Zinline-mir=no -Cno-vectorize-loops -Cno-vectorize-slp \
-    -Clink-arg=/MANIFEST:NO -Clink-arg=/INCREMENTAL:NO -Clink-arg=/DEBUG:NONE";
+    -Clink-arg=/MANIFEST:NO -Clink-arg=/INCREMENTAL:NO -Clink-arg=/DEBUG:NONE -Clink-arg=/FIXED -Clink-arg=/DYNAMICBASE:NO";
 
 pub fn run() -> Result<(), String> {
     cargo_with_env(

@@ -11,6 +11,9 @@ impl Session {
             self.exit = Some(Exit::Plain);
             return;
         }
+        if action == Action::ToggleTypeToNav {
+            return self.toggle_type_to_nav();
+        }
         match self.mode {
             Mode::Browse => self.browse(action),
             Mode::Filter => self.filtering(action),
@@ -20,6 +23,7 @@ impl Session {
             Mode::Plugin => self.choosing_plugin(action),
             Mode::Help => self.mode = Mode::Browse,
         }
+        self.resume_type_to_nav();
     }
 
     fn browse(&mut self, action: Action) {
@@ -65,6 +69,7 @@ impl Session {
                 self.exit = Some(Exit::ChangeDir(self.context().cwd().to_path_buf()))
             }
             Action::Quit
+            | Action::ToggleTypeToNav
             | Action::Char(_)
             | Action::Backspace
             | Action::CursorLeft
