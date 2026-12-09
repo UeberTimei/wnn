@@ -4,6 +4,7 @@ use wnn_session::{Exit, Session};
 
 use crate::effects::perform;
 use crate::keymap::translate;
+use crate::palette::Palette;
 use crate::term::{self, Frame, Input, KeyEvent};
 use crate::view;
 
@@ -16,12 +17,13 @@ pub fn run(mut session: Session) -> io::Result<Exit> {
 
 fn event_loop(session: &mut Session) -> io::Result<Exit> {
     let mut input = Input::default();
+    let palette = Palette::from_env();
     loop {
         session.poll_usage();
         let (width, height) = term::size()?;
         session.set_viewport(view::list_height(height));
         let mut frame = Frame::new(width, height);
-        view::render(&mut frame, session);
+        view::render(&mut frame, session, &palette);
         term::present(&frame)?;
         drain_events(&mut input, session)?;
         if let Some(exit) = session.exit() {

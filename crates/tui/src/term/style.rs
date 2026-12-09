@@ -1,16 +1,15 @@
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Color {
-    Blue,
-    Yellow,
-    Gray,
-}
+use wnn_text::decimal;
+
+const BLUE: u8 = 34;
+const YELLOW: u8 = 33;
+const GRAY: u8 = 90;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Style {
     bold: bool,
     dim: bool,
     reverse: bool,
-    color: Option<Color>,
+    color: Option<u8>,
 }
 
 impl Style {
@@ -37,35 +36,31 @@ impl Style {
     }
 
     pub const fn blue(self) -> Self {
-        self.colored(Color::Blue)
+        self.colored(BLUE)
     }
 
     pub const fn yellow(self) -> Self {
-        self.colored(Color::Yellow)
+        self.colored(YELLOW)
     }
 
     pub const fn gray(self) -> Self {
-        self.colored(Color::Gray)
+        self.colored(GRAY)
     }
 
-    const fn colored(self, color: Color) -> Self {
+    pub const fn colored(self, code: u8) -> Self {
         Self {
-            color: Some(color),
+            color: Some(code),
             ..self
         }
     }
 
     pub fn escape(self) -> String {
-        let color = self.color.map(|color| match color {
-            Color::Blue => "34",
-            Color::Yellow => "33",
-            Color::Gray => "90",
-        });
+        let color = self.color.map(|code| decimal(u64::from(code)));
         let codes = [
             self.bold.then_some("1"),
             self.dim.then_some("2"),
             self.reverse.then_some("7"),
-            color,
+            color.as_deref(),
         ];
         codes
             .into_iter()

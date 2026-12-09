@@ -56,7 +56,7 @@ missing part noted.
 - [x] Filter with automatic dir entry on unique match
 - [x] Type-to-nav (turbo navigation/always filter) mode
 - [x] Jump to an entry with visible relative offset
-- [ ] Contexts with custom colors; four contexts work, colors are missing
+- [x] Contexts with custom colors
 - [ ] Sessions, bookmarks, mark and visit a dir; bookmarks work but are not saved
 - [ ] Remote mounts
 - [ ] Familiar shortcuts (arrows, `~`, `-`, `@`); `@` is missing
