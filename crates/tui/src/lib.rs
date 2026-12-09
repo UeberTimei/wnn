@@ -4,6 +4,7 @@ mod effects;
 mod format;
 mod help_program;
 mod idle;
+mod hover;
 mod keymap;
 mod palette;
 #[cfg(feature = "plugins")]

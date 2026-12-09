@@ -9,6 +9,7 @@ mod context_usage;
 mod dispatch;
 mod effects;
 mod file_ops;
+mod hover;
 mod input;
 mod jump;
 mod launch;
