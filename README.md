@@ -99,7 +99,7 @@ missing part noted.
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
 - [x] Copy file paths to system clipboard on select
 - [ ] Launch apps, run commands, spawn a shell, toggle exe; toggle exe is missing
-- [ ] Access context paths/files at prompt or spawned shell
+- [x] Access context paths/files at prompt or spawned shell (`%nnn%` holds the hovered path)
 - [ ] Lock terminal after configurable idle timeout
 - [ ] Capture and show output of a program in help screen
 - [ ] Basic support for screen readers and braille displays

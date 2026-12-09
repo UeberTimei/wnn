@@ -10,6 +10,9 @@ use crate::term;
 
 pub fn perform(session: &mut Session, effect: Effect) {
     let cwd = session.context().cwd().to_path_buf();
+    if let Some(entry) = session.context().current() {
+        std::env::set_var("nnn", &entry.path);
+    }
     let outcome = match effect {
         Effect::OpenDefault(path) => open_default(&path).map_err(|error| describe_io(&error)),
         Effect::Edit(path) => foreground(&editor_line(), Some(&path), &cwd),
