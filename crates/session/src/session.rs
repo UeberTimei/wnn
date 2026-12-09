@@ -31,6 +31,8 @@ pub struct Session {
     pub(crate) effect: Option<Effect>,
     pub(crate) exit: Option<Exit>,
     pub(crate) viewport: usize,
+    pub(crate) edit_text: bool,
+    pub(crate) hovered: Option<PathBuf>,
     pub(crate) picker: bool,
     pub(crate) scans: Vec<Option<UsageScan>>,
 }
@@ -58,6 +60,8 @@ impl Session {
             effect: None,
             exit: None,
             viewport: DEFAULT_VIEWPORT,
+            edit_text: false,
+            hovered: None,
             picker: false,
             scans: (0..CONTEXT_COUNT).map(|_| None).collect(),
         })
@@ -126,6 +130,11 @@ impl Session {
 
     pub fn notify(&mut self, message: impl Into<String>) {
         self.status = Some(message.into());
+    }
+
+    /// Opening a text file starts the editor instead of the default application.
+    pub fn edit_text_files(&mut self, enabled: bool) {
+        self.edit_text = enabled;
     }
 
     pub fn set_viewport(&mut self, height: usize) {

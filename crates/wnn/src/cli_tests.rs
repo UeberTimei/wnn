@@ -10,6 +10,7 @@ fn run(start: Option<&str>, cd_file: Option<&str>) -> Invocation {
     Invocation::Run(Options {
         start: start.map(PathBuf::from),
         cd_file: cd_file.map(PathBuf::from),
+        edit_text: false,
         pick: None,
     })
 }
@@ -65,4 +66,12 @@ fn bad_input_is_reported() {
     assert!(parse(args(&["--pick"]), None).is_err());
     assert!(parse(args(&["--nope"]), None).is_err());
     assert!(parse(args(&["a", "b"]), None).is_err());
+}
+
+#[test]
+fn edit_text_flag_is_recognised() {
+    let Ok(Invocation::Run(options)) = parse(args(&["-e"]), None) else {
+        panic!("expected a run");
+    };
+    assert!(options.edit_text);
 }

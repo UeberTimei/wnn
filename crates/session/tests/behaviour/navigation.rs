@@ -81,3 +81,14 @@ fn hidden_entries_appear_only_when_toggled() {
     send(&mut session, &[Action::ToggleHidden]);
     assert_eq!(names(&session), [".hidden", "shown"]);
 }
+
+#[test]
+fn edit_text_mode_opens_text_files_in_the_editor() {
+    let (root, mut session) = workspace(&["doc.txt"], &[]);
+    session.edit_text_files(true);
+    send(&mut session, &[Action::Open]);
+    assert_eq!(
+        session.take_effect(),
+        Some(Effect::Edit(root.path().join("doc.txt")))
+    );
+}

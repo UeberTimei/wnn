@@ -1,5 +1,6 @@
 mod class;
 mod entry;
+mod extension_set;
 mod filter;
 mod filter_mode;
 mod fuzzy;
@@ -8,9 +9,11 @@ mod icon;
 mod listing;
 mod numeric;
 mod order_table;
+mod preview;
 mod regex;
 mod size_basis;
 mod sort;
+mod text_sniff;
 mod usage;
 mod usage_scan;
 
@@ -22,5 +25,6 @@ pub use listing::{read_dir, read_paths};
 pub use order_table::OrderTable;
 pub use size_basis::SizeBasis;
 pub use sort::{sort_entries, Sort, SortMode};
+pub use text_sniff::looks_like_text;
 pub use usage::{apply_basis_to_files, dir_size};
 pub use usage_scan::UsageScan;

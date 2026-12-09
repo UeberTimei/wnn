@@ -6,6 +6,7 @@ usage: wnn [--cd-file FILE] [--pick FILE] [DIR]
   DIR              directory to start in, created if missing (default: current directory)
   --cd-file FILE   on Q or Ctrl+G, write the final directory to FILE
                    (default: $WNN_CD_FILE)
+  -e, --edit-text  open text files in $VISUAL or $EDITOR
   --pick FILE      picker mode: opening a file writes its path (or the
                    selection) to FILE, or to stdout for `-`, and quits
   -h, --help       show this help
@@ -15,6 +16,7 @@ usage: wnn [--cd-file FILE] [--pick FILE] [DIR]
 pub struct Options {
     pub start: Option<PathBuf>,
     pub cd_file: Option<PathBuf>,
+    pub edit_text: bool,
     pub pick: Option<PathBuf>,
 }
 
@@ -32,6 +34,7 @@ pub fn parse(
     let mut options = Options {
         start: None,
         cd_file: default_cd_file,
+        edit_text: false,
         pick: None,
     };
     let mut args = args.into_iter();
@@ -39,6 +42,7 @@ pub fn parse(
         match arg.as_str() {
             "-h" | "--help" => return Ok(Invocation::Help),
             "-V" | "--version" => return Ok(Invocation::Version),
+            "-e" | "--edit-text" => options.edit_text = true,
             "--cd-file" => {
                 let file = args.next().ok_or("--cd-file needs a path")?;
                 options.cd_file = Some(PathBuf::from(file));

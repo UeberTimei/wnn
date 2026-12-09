@@ -1,5 +1,7 @@
 use std::path::{Path, PathBuf};
 
+use wnn_entries::looks_like_text;
+
 use crate::effects::Effect;
 use crate::session::{Session, CONTEXT_COUNT};
 
@@ -13,6 +15,8 @@ impl Session {
             self.enter(path);
         } else if self.picker {
             self.pick(path);
+        } else if self.edit_text && looks_like_text(&path) {
+            self.effect = Some(Effect::Edit(path));
         } else {
             self.effect = Some(Effect::OpenDefault(path));
             if self.auto_next {

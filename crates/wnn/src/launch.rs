@@ -13,6 +13,7 @@ pub fn run(options: &Options) -> io::Result<()> {
         Some(file) => session.persisted_at(file),
         None => session,
     };
+    session.edit_text_files(options.edit_text);
     if options.pick.is_some() {
         session.enable_picker();
     }
