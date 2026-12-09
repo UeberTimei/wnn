@@ -15,6 +15,7 @@ pub enum BookmarkIntent {
 pub enum Mode {
     Browse,
     Filter,
+    Jump,
     Prompt(PromptKind),
     ConfirmDelete,
     Bookmark(BookmarkIntent),

@@ -8,6 +8,7 @@ mod dispatch;
 mod effects;
 mod file_ops;
 mod input;
+mod jump;
 mod launch;
 mod marking;
 mod mode;

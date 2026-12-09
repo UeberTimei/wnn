@@ -18,7 +18,7 @@ pub fn render(frame: &mut Frame, row: usize, session: &Session) {
 }
 
 fn is_text_entry(session: &Session) -> bool {
-    matches!(session.mode(), Mode::Filter | Mode::Prompt(_))
+    matches!(session.mode(), Mode::Filter | Mode::Jump | Mode::Prompt(_))
 }
 
 fn content(session: &Session) -> Vec<Span> {
@@ -27,6 +27,7 @@ fn content(session: &Session) -> Vec<Span> {
             &[session.context().filter_mode().label(), "/"].concat(),
             session,
         ),
+        Mode::Jump => prompt("jump (count, then j/k): ", session),
         Mode::Prompt(kind) => prompt(prompt_label(kind), session),
         Mode::ConfirmDelete => vec![(
             [

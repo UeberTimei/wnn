@@ -1,8 +1,8 @@
 use std::path::MAIN_SEPARATOR;
 
 use wnn_entries::Entry;
-use wnn_session::{Context, Session};
-use wnn_text::{display_width, pad_left, pad_right};
+use wnn_session::{Context, Mode, Session};
+use wnn_text::{decimal, display_width, pad_left, pad_right};
 
 use crate::format::{fit, format_time, human_size};
 use crate::term::{Frame, Style};
@@ -23,7 +23,8 @@ pub fn render(frame: &mut Frame, rows: usize, session: &Session) {
         .take(rows)
         .for_each(|(index, entry)| {
             let is_cursor = index == context.cursor();
-            let text = row_text(session, entry, frame.width());
+            let offset = index.abs_diff(context.cursor());
+            let text = row_text(session, entry, (frame.width(), offset));
             let line = index - context.offset() + FIRST_ROW;
             frame.put(0, line, &text, row_style(entry, is_cursor));
         });
@@ -37,12 +38,17 @@ fn empty_notice(context: &Context) -> &'static str {
     }
 }
 
-fn row_text(session: &Session, entry: &Entry, width: usize) -> String {
+fn row_text(session: &Session, entry: &Entry, (width, offset): (usize, usize)) -> String {
     let context = session.context();
     let marker = if session.selection().contains(&entry.path) {
         '+'
     } else {
         ' '
+    };
+    let gutter = if session.mode() == Mode::Jump {
+        pad_left(&decimal(offset as u64), 2)
+    } else {
+        [&*String::from(marker), " "].concat()
     };
     let detail = if context.detail() || context.usage() {
         detail_text(entry, context.usage(), entry.measuring)
@@ -51,13 +57,7 @@ fn row_text(session: &Session, entry: &Entry, width: usize) -> String {
     };
     let name_width = width.saturating_sub(2 + display_width(&detail));
     let name = fit(&display_name(entry), name_width);
-    [
-        &*String::from(marker),
-        " ",
-        &*pad_right(&name, name_width),
-        &*detail,
-    ]
-    .concat()
+    [&*gutter, &*pad_right(&name, name_width), &*detail].concat()
 }
 
 fn display_name(entry: &Entry) -> String {

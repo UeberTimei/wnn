@@ -60,6 +60,7 @@ fn navigation(symbol: char) -> Option<Action> {
         'b' => Some(Action::JumpBookmark),
         'B' => Some(Action::SetBookmark),
         '/' => Some(Action::StartFilter),
+        'J' => Some(Action::StartJump),
         _ => None,
     }
 }

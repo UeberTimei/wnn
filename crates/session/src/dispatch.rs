@@ -17,6 +17,7 @@ impl Session {
         match self.mode {
             Mode::Browse => self.browse(action),
             Mode::Filter => self.filtering(action),
+            Mode::Jump => self.jumping(action),
             Mode::Prompt(kind) => self.prompting(kind, action),
             Mode::ConfirmDelete => self.confirming_delete(action),
             Mode::Bookmark(intent) => self.bookmarking(intent, action),
@@ -52,6 +53,7 @@ impl Session {
             Action::PasteCopy => self.paste(Transfer::Copy),
             Action::PasteMove => self.paste(Transfer::Move),
             Action::StartFilter => self.start_filter(),
+            Action::StartJump => self.start_jump(),
             Action::StartRename => self.start_rename(),
             Action::StartNew => self.start_new(),
             Action::StartDelete => self.start_delete(),
