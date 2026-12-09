@@ -31,11 +31,12 @@ impl Session {
             #[cfg(feature = "plugins")]
             Mode::Plugin => self.choosing_plugin(action),
             Mode::Help => self.mode = Mode::Browse,
+            Mode::Preview => self.previewing(action),
         }
         self.resume_type_to_nav();
     }
 
-    fn browse(&mut self, action: Action) {
+    pub(crate) fn browse(&mut self, action: Action) {
         match action {
             Action::Up => self.context_mut().move_by(-1),
             Action::Down => self.context_mut().move_by(1),
@@ -53,6 +54,7 @@ impl Session {
             Action::ToggleHidden => self.context_mut().toggle_hidden(),
             Action::ToggleDetail => self.context_mut().toggle_detail(),
             Action::ToggleIcons => self.context_mut().toggle_icons(),
+            Action::TogglePreview => self.mode = Mode::Preview,
             Action::CycleSort => self.context_mut().cycle_sort(),
             Action::ToggleReverse => self.context_mut().toggle_reverse(),
             Action::ToggleUsage => self.toggle_usage(),

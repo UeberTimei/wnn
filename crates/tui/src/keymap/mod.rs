@@ -18,5 +18,6 @@ pub fn translate(mode: Mode, key: KeyEvent) -> Option<Action> {
         #[cfg(feature = "plugins")]
         Mode::Plugin => text::single_key(key),
         Mode::Help => Some(Action::Cancel),
+        Mode::Preview => browse::translate(key),
     }
 }

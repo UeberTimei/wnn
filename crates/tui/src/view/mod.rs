@@ -4,6 +4,7 @@ mod help;
 mod list;
 #[cfg(test)]
 mod list_tests;
+mod preview;
 
 use wnn_session::{Mode, Session};
 
@@ -21,6 +22,9 @@ pub fn render(frame: &mut Frame, session: &Session, palette: &Palette) {
     header::render(frame, session, palette);
     list::render(frame, list_height(frame.height()), session);
     footer::render(frame, last_row, session);
+    if session.mode() == Mode::Preview {
+        preview::render(frame, list_height(frame.height()), session);
+    }
     if session.mode() == Mode::Help {
         help::render(frame);
     }

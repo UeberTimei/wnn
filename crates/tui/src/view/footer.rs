@@ -41,7 +41,7 @@ fn content(session: &Session) -> Vec<Span> {
         Mode::Bookmark(intent) => vec![(bookmark_hint(intent).to_string(), Style::PLAIN.yellow())],
         #[cfg(feature = "plugins")]
         Mode::Plugin => vec![(" plugin key: ".to_string(), Style::PLAIN.yellow())],
-        Mode::Browse | Mode::Help => vec![summary(session)],
+        Mode::Browse | Mode::Help | Mode::Preview => vec![summary(session)],
     }
 }
 

@@ -17,6 +17,7 @@ pub enum Action {
     ToggleHidden,
     ToggleDetail,
     ToggleIcons,
+    TogglePreview,
     CycleSort,
     ToggleReverse,
     ToggleUsage,

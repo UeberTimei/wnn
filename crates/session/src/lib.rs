@@ -20,6 +20,7 @@ mod navigation;
 mod persistence;
 #[cfg(feature = "plugins")]
 mod plugins;
+mod preview;
 mod prompts;
 mod remote;
 mod report;

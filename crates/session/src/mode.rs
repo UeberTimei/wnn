@@ -25,4 +25,5 @@ pub enum Mode {
     #[cfg(feature = "plugins")]
     Plugin,
     Help,
+    Preview,
 }
