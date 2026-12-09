@@ -4,7 +4,7 @@ const LINES: [&str; 19] = [
     " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
     " Jump       J, a count, then j or k",
     " Open       Enter l Right   Parent  h Left Backspace",
-    " Go         ~ home   - previous   \\ drive root",
+    " Go         ~ home   - previous   \\ root   @ start",
     " Bookmark   B+digit saves here, b+digit jumps",
     " Drives     b+letter jumps to that drive",
     " Contexts   1-4 or Tab",

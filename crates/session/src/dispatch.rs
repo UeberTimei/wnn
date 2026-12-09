@@ -47,6 +47,7 @@ impl Session {
             Action::Home => self.go_home(),
             Action::Back => self.go_back(),
             Action::Root => self.go_root(),
+            Action::GoStart => self.enter(self.start_dir.clone()),
             Action::ToggleHidden => self.context_mut().toggle_hidden(),
             Action::ToggleDetail => self.context_mut().toggle_detail(),
             Action::CycleSort => self.context_mut().cycle_sort(),

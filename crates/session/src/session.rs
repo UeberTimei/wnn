@@ -18,6 +18,7 @@ const DEFAULT_VIEWPORT: usize = 20;
 pub struct Session {
     pub(crate) contexts: Vec<Context>,
     pub(crate) active: usize,
+    pub(crate) start_dir: PathBuf,
     pub(crate) selection: Selection,
     pub(crate) bookmarks: Bookmarks,
     pub(crate) state_file: Option<PathBuf>,
@@ -39,10 +40,11 @@ impl Session {
     }
 
     pub fn with_orders(start: PathBuf, orders: OrderTable) -> io::Result<Self> {
-        let first = Context::open(start, orders)?;
+        let first = Context::open(start.clone(), orders)?;
         Ok(Self {
             contexts: vec![first; CONTEXT_COUNT],
             active: 0,
+            start_dir: start,
             selection: Selection::default(),
             bookmarks: Bookmarks::default(),
             state_file: None,

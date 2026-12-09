@@ -12,6 +12,7 @@ pub enum Action {
     Home,
     Back,
     Root,
+    GoStart,
     ToggleHidden,
     ToggleDetail,
     CycleSort,

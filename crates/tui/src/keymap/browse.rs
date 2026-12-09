@@ -56,6 +56,7 @@ fn navigation(symbol: char) -> Option<Action> {
         'G' => Some(Action::Last),
         '~' => Some(Action::Home),
         '-' => Some(Action::Back),
+        '@' => Some(Action::GoStart),
         '\\' | '`' => Some(Action::Root),
         'b' => Some(Action::JumpBookmark),
         'B' => Some(Action::SetBookmark),

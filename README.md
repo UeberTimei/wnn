@@ -59,7 +59,7 @@ missing part noted.
 - [x] Contexts with custom colors
 - [x] Sessions, bookmarks, mark and visit a dir
 - [x] Remote mounts
-- [ ] Familiar shortcuts (arrows, `~`, `-`, `@`); `@` is missing
+- [x] Familiar shortcuts (arrows, `~`, `-`, `@`)
 - [x] `cd` on quit (shell integration)
 - [ ] Proceed to next file on file open and selection
 

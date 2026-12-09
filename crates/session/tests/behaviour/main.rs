@@ -11,6 +11,7 @@ mod plugins;
 mod prompts;
 mod remote;
 mod selection;
+mod start_directory;
 mod support;
 mod type_to_nav;
 mod usage;
