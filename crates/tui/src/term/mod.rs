@@ -8,6 +8,8 @@ mod presenter;
 mod screen;
 mod stdio;
 mod style;
+#[cfg(test)]
+mod style_tests;
 
 pub use frame::Frame;
 pub use input::Input;

@@ -92,7 +92,7 @@ fn row_style(entry: &Entry, is_cursor: bool) -> Style {
     let base = if entry.is_dir() {
         Style::PLAIN.blue().bold()
     } else if entry.hidden {
-        Style::PLAIN.gray()
+        Style::PLAIN.dim()
     } else {
         Style::PLAIN
     };
