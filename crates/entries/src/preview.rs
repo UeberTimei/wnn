@@ -42,11 +42,10 @@ fn text_lines(file: &Entry, limit: usize) -> Vec<String> {
     read_prefix(&file.path, SAMPLE_BYTES).map_or_else(
         |_| vec![UNREADABLE_NOTICE.to_string()],
         |bytes| {
-            String::from_utf8_lossy(&bytes)
-                .lines()
-                .take(limit)
-                .map(str::to_string)
-                .collect()
+            let text = std::str::from_utf8(&bytes).unwrap_or_else(|error| {
+                std::str::from_utf8(&bytes[..error.valid_up_to()]).unwrap_or_default()
+            });
+            text.lines().take(limit).map(str::to_string).collect()
         },
     )
 }
