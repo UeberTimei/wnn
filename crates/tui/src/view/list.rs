@@ -8,6 +8,7 @@ use crate::format::{fit, format_time, human_size};
 use crate::term::{Frame, Style};
 
 const FIRST_ROW: usize = 1;
+const NARROW_WIDTH: usize = 50;
 
 pub fn render(frame: &mut Frame, rows: usize, session: &Session) {
     let context = session.context();
@@ -50,7 +51,7 @@ fn row_text(session: &Session, entry: &Entry, (width, offset): (usize, usize)) -
     } else {
         marker.to_owned()
     };
-    let detail = if context.detail() || context.usage() {
+    let detail = if (context.detail() || context.usage()) && width >= NARROW_WIDTH {
         detail_text(entry, context.usage(), entry.measuring)
     } else {
         String::new()

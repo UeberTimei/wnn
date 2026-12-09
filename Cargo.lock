@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "wnn"
-version = "0.6.5"
+version = "0.6.6"
 dependencies = [
  "tempfile",
  "wnn-session",
@@ -451,6 +451,7 @@ dependencies = [
 name = "wnn-tui"
 version = "0.1.0"
 dependencies = [
+ "tempfile",
  "wnn-entries",
  "wnn-opener",
  "wnn-plugins",

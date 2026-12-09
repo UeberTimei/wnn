@@ -2,6 +2,8 @@ mod footer;
 mod header;
 mod help;
 mod list;
+#[cfg(test)]
+mod list_tests;
 
 use wnn_session::{Mode, Session};
 
