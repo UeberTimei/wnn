@@ -383,7 +383,7 @@ dependencies = [
 
 [[package]]
 name = "wnn"
-version = "0.4.6"
+version = "0.5.3"
 dependencies = [
  "tempfile",
  "wnn-session",
