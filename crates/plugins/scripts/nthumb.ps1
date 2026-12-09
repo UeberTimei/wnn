@@ -10,7 +10,13 @@ function Resize-Image {
     Add-Type -AssemblyName System.Drawing
     $image = [Drawing.Image]::FromFile($source)
     $scale = [Math]::Min(1, 512 / [Math]::Max($image.Width, $image.Height))
-    $small = New-Object Drawing.Bitmap $image, ([int]($image.Width * $scale)), ([int]($image.Height * $scale))
+    $width = [Math]::Max(1, [int]($image.Width * $scale))
+    $height = [Math]::Max(1, [int]($image.Height * $scale))
+    $small = New-Object Drawing.Bitmap $width, $height
+    $canvas = [Drawing.Graphics]::FromImage($small)
+    $canvas.InterpolationMode = [Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+    $canvas.DrawImage($image, 0, 0, $width, $height)
+    $canvas.Dispose()
     $small.Save($thumbnail, [Drawing.Imaging.ImageFormat]::Png)
     $small.Dispose()
     $image.Dispose()
