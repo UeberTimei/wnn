@@ -20,6 +20,8 @@ pub fn run(options: &Options) -> io::Result<()> {
     record(options.cd_file.as_deref(), options.pick.as_deref(), &exit)
 }
 
-fn start_directory(requested: Option<&Path>) -> io::Result<PathBuf> {
-    full_path(requested.unwrap_or_else(|| Path::new(".")))
+pub(crate) fn start_directory(requested: Option<&Path>) -> io::Result<PathBuf> {
+    let start = requested.unwrap_or_else(|| Path::new("."));
+    wnn_win32::create_dir_all(start)?;
+    full_path(start)
 }

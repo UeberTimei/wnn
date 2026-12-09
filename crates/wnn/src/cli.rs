@@ -3,7 +3,7 @@ use std::path::PathBuf;
 pub const USAGE: &str = "\
 usage: wnn [--cd-file FILE] [--pick FILE] [DIR]
 
-  DIR              directory to start in (default: current directory)
+  DIR              directory to start in, created if missing (default: current directory)
   --cd-file FILE   on Q or Ctrl+G, write the final directory to FILE
                    (default: $WNN_CD_FILE)
   --pick FILE      picker mode: opening a file writes its path (or the

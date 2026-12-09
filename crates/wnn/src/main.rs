@@ -9,6 +9,8 @@ mod launch;
 mod cli_tests;
 #[cfg(test)]
 mod exit_tests;
+#[cfg(test)]
+mod launch_tests;
 
 use std::io;
 use std::path::PathBuf;

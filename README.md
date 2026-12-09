@@ -91,7 +91,7 @@ missing part noted.
 - [ ] Trash utility integration (Recycle Bin on Windows)
 - [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
 - [x] Create (with parents), rename, duplicate files and dirs
-- [ ] Create new file or directory (tree) on startup
+- [x] Create new file or directory (tree) on startup
 - [ ] Batch renamer for selection or dir
 - [ ] List input stream of file paths from stdin or plugin
 - [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
