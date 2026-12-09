@@ -12,6 +12,6 @@ pub use copy::copy_into;
 pub use create::create;
 pub use duplicate::duplicate;
 pub use error::{OpError, Result};
-pub use remove::remove;
+pub use remove::{remove, trash};
 pub use rename::rename;
 pub use transfer::move_into;

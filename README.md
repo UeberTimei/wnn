@@ -88,7 +88,7 @@ missing part noted.
 ### Convenience
 - [ ] Detailed file stats and mime information
 - [x] Run plugins and custom commands with hotkeys (`NNN_PLUG`, including `!command` entries)
-- [ ] Trash utility integration (Recycle Bin on Windows)
+- [x] Trash utility integration (set `NNN_TRASH` and confirmed deletes go to the Recycle Bin)
 - [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
 - [x] Create (with parents), rename, duplicate files and dirs
 - [x] Create new file or directory (tree) on startup

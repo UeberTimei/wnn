@@ -1,6 +1,6 @@
 use std::path::PathBuf;
 
-use wnn_fileops::{copy_into, create, duplicate, move_into, remove, rename, OpError};
+use wnn_fileops::{copy_into, create, duplicate, move_into, remove, rename, trash, OpError};
 
 use crate::report::summarize;
 use crate::session::Session;
@@ -38,7 +38,12 @@ impl Session {
 
     pub(crate) fn delete_pending(&mut self) {
         let targets = std::mem::take(&mut self.pending_delete);
-        let results: Vec<_> = targets.iter().map(|path| remove(path)).collect();
+        let discard = if std::env::var_os("NNN_TRASH").is_some() {
+            trash
+        } else {
+            remove
+        };
+        let results: Vec<_> = targets.iter().map(|path| discard(path)).collect();
         targets
             .iter()
             .zip(&results)

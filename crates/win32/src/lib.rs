@@ -16,6 +16,8 @@ mod kernel32;
 mod layouts;
 mod process;
 mod stamp;
+mod shell32;
+mod trash;
 mod user32;
 mod wide;
 
@@ -36,3 +38,4 @@ pub use full_path::full_path;
 pub use layouts::KeyRecord;
 pub use process::{spawn, Process, CREATE_NO_WINDOW};
 pub use stamp::modified_stamp;
+pub use trash::trash;

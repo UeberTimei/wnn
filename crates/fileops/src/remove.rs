@@ -11,6 +11,10 @@ pub fn remove(path: &Path) -> Result<()> {
     remove_with(path, attributes).at("delete", path)
 }
 
+pub fn trash(path: &Path) -> Result<()> {
+    win32::trash(path).at("trash", path)
+}
+
 fn remove_with(path: &Path, attributes: u32) -> io::Result<()> {
     if attributes & READONLY != 0 {
         let _ = win32::set_attributes(path, attributes & !READONLY);
