@@ -40,8 +40,9 @@ impl Selection {
 
     pub(crate) fn extend(&mut self, paths: impl IntoIterator<Item = PathBuf>) {
         self.paths.extend(paths);
-        self.paths.sort_unstable();
-        self.paths.dedup();
+        self.paths
+            .sort_unstable_by(|a, b| a.as_os_str().cmp(b.as_os_str()));
+        self.paths.dedup_by(|a, b| a.as_os_str() == b.as_os_str());
     }
 
     pub(crate) fn clear(&mut self) {
@@ -50,6 +51,6 @@ impl Selection {
 
     fn position(&self, path: &Path) -> Result<usize, usize> {
         self.paths
-            .binary_search_by(|candidate| candidate.as_path().cmp(path))
+            .binary_search_by(|candidate| candidate.as_os_str().cmp(path.as_os_str()))
     }
 }

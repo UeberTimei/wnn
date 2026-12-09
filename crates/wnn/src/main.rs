@@ -1,3 +1,6 @@
+#![cfg_attr(not(test), no_main)]
+#![cfg_attr(test, allow(dead_code))]
+
 mod cli;
 mod exit;
 mod launch;
@@ -9,32 +12,50 @@ mod exit_tests;
 
 use std::io;
 use std::path::PathBuf;
-use std::process::ExitCode;
 
 use cli::Invocation;
 use wnn_text::describe_io;
 use wnn_tui::{eprint_line, print_line};
 
-fn main() -> ExitCode {
+/// Skipping std's runtime startup keeps the binary under its size cap.
+#[cfg(not(test))]
+#[no_mangle]
+pub extern "C" fn main(_argc: i32, _argv: *const *const u8) -> i32 {
+    run()
+}
+
+fn run() -> i32 {
     let cd_file = std::env::var_os("WNN_CD_FILE").map(PathBuf::from);
     match cli::parse(std::env::args().skip(1), cd_file) {
         Ok(Invocation::Run(options)) => finish(launch::run(&options)),
         Ok(Invocation::Help) => say(cli::USAGE),
         Ok(Invocation::Version) => say(concat!("wnn ", env!("CARGO_PKG_VERSION"))),
-        Err(message) => fail(&[&message, "\n\n", cli::USAGE].concat()),
+        Err(message) => fail(
+            &[
+                &message,
+                "
+
+",
+                cli::USAGE,
+            ]
+            .concat(),
+        ),
     }
 }
 
-fn say(text: &str) -> ExitCode {
+const SUCCESS: i32 = 0;
+const FAILURE: i32 = 1;
+
+fn say(text: &str) -> i32 {
     let _ = print_line(text);
-    ExitCode::SUCCESS
+    SUCCESS
 }
 
-fn fail(message: &str) -> ExitCode {
+fn fail(message: &str) -> i32 {
     let _ = eprint_line(&["wnn: ", message].concat());
-    ExitCode::FAILURE
+    FAILURE
 }
 
-fn finish(result: io::Result<()>) -> ExitCode {
-    result.map_or_else(|error| fail(&describe_io(&error)), |()| ExitCode::SUCCESS)
+fn finish(result: io::Result<()>) -> i32 {
+    result.map_or_else(|error| fail(&describe_io(&error)), |()| SUCCESS)
 }

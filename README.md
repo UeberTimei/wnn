@@ -32,7 +32,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: ~105 KiB (capped at 108 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: ~100 KiB (capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws

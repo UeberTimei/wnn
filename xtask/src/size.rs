@@ -2,7 +2,7 @@ use std::fs;
 
 use crate::shell::cargo_with_env;
 
-const LIMIT_BYTES: u64 = 108 * 1024;
+const LIMIT_BYTES: u64 = 100 * 1024;
 const TARGET: &str = "x86_64-pc-windows-msvc";
 pub const BINARY: &str = "target/x86_64-pc-windows-msvc/release/wnn.exe";
 const RUSTFLAGS: &str =

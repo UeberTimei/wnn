@@ -17,11 +17,14 @@ pub fn record(cd_file: Option<&Path>, pick_file: Option<&Path>, exit: &Exit) -> 
 }
 
 fn deliver(target: &Path, paths: &[PathBuf]) -> io::Result<()> {
-    let lines: Vec<_> = paths.iter().map(|path| path.to_string_lossy()).collect();
-    let text = lines.join("\n");
-    if target == Path::new(STDOUT_TARGET) {
-        print_line(&text)
+    let mut text = String::new();
+    for path in paths {
+        text.push_str(&path.to_string_lossy());
+        text.push('\n');
+    }
+    if target.as_os_str() == STDOUT_TARGET {
+        print_line(text.trim_end())
     } else {
-        write_file(target, [text.as_bytes(), b"\n"].concat().as_slice())
+        write_file(target, text.as_bytes())
     }
 }
