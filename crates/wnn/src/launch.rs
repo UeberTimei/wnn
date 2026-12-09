@@ -1,14 +1,18 @@
 use std::io;
 use std::path::{Path, PathBuf};
 
-use wnn_session::Session;
+use wnn_session::{state_file, Session};
 use wnn_win32::full_path;
 
 use crate::cli::Options;
 use crate::exit::record;
 
 pub fn run(options: &Options) -> io::Result<()> {
-    let mut session = Session::new(start_directory(options.start.as_deref())?)?;
+    let session = Session::new(start_directory(options.start.as_deref())?)?;
+    let mut session = match state_file() {
+        Some(file) => session.persisted_at(file),
+        None => session,
+    };
     if options.pick.is_some() {
         session.enable_picker();
     }

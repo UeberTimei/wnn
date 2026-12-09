@@ -5,6 +5,7 @@ mod filter;
 mod filter_cursor;
 mod jump;
 mod navigation;
+mod persistence;
 mod picker;
 mod plugins;
 mod prompts;

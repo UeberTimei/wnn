@@ -6,6 +6,13 @@ use crate::session::{Session, CONTEXT_COUNT};
 
 impl Session {
     pub fn apply(&mut self, action: Action) {
+        self.dispatch(action);
+        if self.exit.is_some() {
+            self.save_state();
+        }
+    }
+
+    fn dispatch(&mut self, action: Action) {
         self.status = None;
         if action == Action::Quit {
             self.exit = Some(Exit::Plain);

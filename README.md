@@ -57,7 +57,7 @@ missing part noted.
 - [x] Type-to-nav (turbo navigation/always filter) mode
 - [x] Jump to an entry with visible relative offset
 - [x] Contexts with custom colors
-- [ ] Sessions, bookmarks, mark and visit a dir; bookmarks work but are not saved
+- [x] Sessions, bookmarks, mark and visit a dir
 - [ ] Remote mounts
 - [ ] Familiar shortcuts (arrows, `~`, `-`, `@`); `@` is missing
 - [x] `cd` on quit (shell integration)

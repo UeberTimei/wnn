@@ -99,6 +99,7 @@ impl Session {
             BookmarkIntent::Set => {
                 let here = self.context().cwd().to_path_buf();
                 if self.bookmarks.set(key, here) {
+                    self.save_state();
                     self.notify(["bookmark ", &String::from(key), " saved"].concat());
                 } else {
                     self.notify("bookmark keys are the digits 0-9");
