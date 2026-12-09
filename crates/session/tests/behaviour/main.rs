@@ -1,6 +1,7 @@
 mod auto_enter;
 mod auto_next;
 mod context_reload;
+mod batch_rename;
 mod directory_order;
 mod duplicate;
 mod file_ops;

@@ -67,6 +67,7 @@ impl Session {
             Action::StartFilter => self.start_filter(),
             Action::StartJump => self.start_jump(),
             Action::StartRename => self.start_rename(),
+            Action::StartBatchRename => self.start_batch_rename(),
             Action::StartNew => self.start_new(),
             Action::StartDelete => self.start_delete(),
             Action::StartOpenWith => self.start_open_with(),

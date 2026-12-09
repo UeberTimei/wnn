@@ -92,7 +92,7 @@ missing part noted.
 - [x] Cross-dir file/all/range selection (the selection persists across directories; `m` selects a range)
 - [x] Create (with parents), rename, duplicate files and dirs
 - [x] Create new file or directory (tree) on startup
-- [ ] Batch renamer for selection or dir
+- [x] Batch renamer for selection or dir (`E` edits the names in `$EDITOR`)
 - [ ] List input stream of file paths from stdin or plugin
 - [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
 - [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
@@ -116,7 +116,7 @@ missing part noted.
 | `/` | filter as you type (`Left`/`Right` move the cursor, `Enter` keeps, `Esc` clears) |
 | `Space` `m` `a` `A` `Esc` | select / select range / select all / invert / clear |
 | `p` `v` | copy / move the selection into the current directory |
-| `x` `r` `n` `c` | delete (confirmed) / rename / new (end with `\` for a folder) / duplicate |
+| `x` `r` `E` `n` `c` | delete (confirmed) / rename / batch rename / new (end with `\` for a folder) / duplicate |
 | `o` `e` `!` | open with / edit (`%VISUAL%`, `%EDITOR%`, else notepad) / shell (`%WNN_SHELL%`, else `%COMSPEC%`) |
 | `.` `d` `t` `T` `S` `D` | hidden / details / sort mode / reverse / disk usage / apparent or block sizes |
 | `?` `q` | help / quit |

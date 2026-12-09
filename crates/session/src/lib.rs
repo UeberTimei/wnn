@@ -1,5 +1,6 @@
 mod action;
 mod auto_enter;
+mod batch_rename;
 mod bookmarks;
 mod clipboard_sources;
 mod context;

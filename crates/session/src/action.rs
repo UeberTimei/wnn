@@ -32,6 +32,7 @@ pub enum Action {
     StartFilter,
     StartJump,
     StartRename,
+    StartBatchRename,
     StartNew,
     StartDelete,
     StartOpenWith,

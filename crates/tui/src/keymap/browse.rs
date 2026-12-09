@@ -91,6 +91,7 @@ fn file_command(symbol: char) -> Option<Action> {
         'f' => Some(Action::Stats),
         'x' => Some(Action::StartDelete),
         'r' => Some(Action::StartRename),
+        'E' => Some(Action::StartBatchRename),
         'n' => Some(Action::StartNew),
         'o' => Some(Action::StartOpenWith),
         'e' => Some(Action::Edit),

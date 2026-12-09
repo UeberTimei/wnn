@@ -4,6 +4,7 @@ use wnn_opener::{editor_line, open_default, run_foreground, shell_line};
 use wnn_session::{Action, Effect, Session};
 use wnn_text::describe_io;
 
+use crate::batch_rename::batch_rename;
 #[cfg(feature = "plugins")]
 use crate::plugins::run_plugin;
 use crate::term;
@@ -20,6 +21,7 @@ pub fn perform(session: &mut Session, effect: Effect) {
         Effect::Shell(dir) => foreground(&shell_line(), None, &dir),
         #[cfg(feature = "plugins")]
         Effect::Plugin(key) => run_plugin(session, key),
+        Effect::BatchRename(paths) => batch_rename(session, &paths),
     };
     session.apply(Action::Reload);
     if let Err(message) = outcome {
@@ -27,7 +29,7 @@ pub fn perform(session: &mut Session, effect: Effect) {
     }
 }
 
-fn foreground(line: &str, target: Option<&Path>, cwd: &Path) -> Result<(), String> {
+pub(crate) fn foreground(line: &str, target: Option<&Path>, cwd: &Path) -> Result<(), String> {
     term::suspend();
     let outcome = run_foreground(line, target, cwd);
     term::resume().map_err(|error| describe_io(&error))?;

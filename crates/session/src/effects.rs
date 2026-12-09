@@ -12,6 +12,7 @@ pub enum Effect {
     #[cfg(feature = "plugins")]
     Plugin(char),
     Shell(PathBuf),
+    BatchRename(Vec<PathBuf>),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
