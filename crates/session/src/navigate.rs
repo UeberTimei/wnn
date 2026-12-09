@@ -37,8 +37,8 @@ impl Session {
     }
 
     pub(crate) fn go_home(&mut self) {
-        match std::env::home_dir() {
-            Some(home) => self.enter(home),
+        match std::env::var_os("USERPROFILE") {
+            Some(home) => self.enter(home.into()),
             None => self.notify("no home directory"),
         }
     }
