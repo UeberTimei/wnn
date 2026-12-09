@@ -9,7 +9,7 @@ $thumbnail = Join-Path $cache ("{0}-{1}.png" -f [IO.Path]::GetFileNameWithoutExt
 function Resize-Image {
     Add-Type -AssemblyName System.Drawing
     $image = [Drawing.Image]::FromFile($source)
-    $scale = [Math]::Min(1, 512 / [Math]::Max($image.Width, $image.Height))
+    $scale = [Math]::Min(1.0, 512.0 / [Math]::Max($image.Width, $image.Height))
     $width = [Math]::Max(1, [int]($image.Width * $scale))
     $height = [Math]::Max(1, [int]($image.Height * $scale))
     $small = New-Object Drawing.Bitmap $width, $height
