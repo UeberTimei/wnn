@@ -32,7 +32,7 @@ missing part noted.
 - [x] Static analysis integrated (clippy with warnings denied in CI)
 
 ### Frugal
-- [x] Tiny binary: ~103 KiB (capped at 108 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
+- [x] Tiny binary: ~105 KiB (capped at 108 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [ ] Works with 8 colors (and 256 colors); not yet tested on 8-color terminals
 - [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
 - [ ] Minimizes screen refresh with fast line redraws
@@ -50,7 +50,7 @@ missing part noted.
 ### Modes
 - [x] Light (default) and detail mode
 - [x] Disk usage analyzer (block/apparent sizes with `D`, computed in slices so the UI stays responsive)
-- [ ] File picker mode and (neo)vim plugin
+- [x] File picker mode (`--pick FILE`, `-` for stdout) and (neo)vim plugin (`crates/wnn/contrib/wnn.vim`)
 
 ### Navigation
 - [ ] Filter with automatic dir entry on unique match
@@ -138,6 +138,12 @@ function n {
     }
 }
 ```
+
+## Picker mode
+
+`wnn --pick FILE` turns wnn into a file chooser: opening a file (or `Enter` with a selection) writes the chosen paths, one per line, to `FILE` and quits. Use `-` as `FILE` to print them to stdout. `q` quits without choosing.
+
+For (neo)vim, copy `crates/wnn/contrib/wnn.vim` into a `plugin` directory on your `runtimepath` and run `:Wnn [dir]`. The picked files open in the editor; set `g:wnn_command` when `wnn` is not on `PATH`.
 
 ## Layout
 

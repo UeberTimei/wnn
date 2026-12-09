@@ -8,9 +8,12 @@ use crate::cli::Options;
 use crate::exit::record;
 
 pub fn run(options: &Options) -> io::Result<()> {
-    let session = Session::new(start_directory(options.start.as_deref())?)?;
+    let mut session = Session::new(start_directory(options.start.as_deref())?)?;
+    if options.pick.is_some() {
+        session.enable_picker();
+    }
     let exit = wnn_tui::run(session)?;
-    record(options.cd_file.as_deref(), &exit)
+    record(options.cd_file.as_deref(), options.pick.as_deref(), &exit)
 }
 
 fn start_directory(requested: Option<&Path>) -> io::Result<PathBuf> {

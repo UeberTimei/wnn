@@ -3,6 +3,7 @@ mod file_ops;
 mod filter;
 mod filter_cursor;
 mod navigation;
+mod picker;
 mod plugins;
 mod prompts;
 mod selection;

@@ -27,6 +27,7 @@ pub struct Session {
     pub(crate) effect: Option<Effect>,
     pub(crate) exit: Option<Exit>,
     pub(crate) viewport: usize,
+    pub(crate) picker: bool,
     pub(crate) scans: Vec<Option<UsageScan>>,
 }
 
@@ -49,6 +50,7 @@ impl Session {
             effect: None,
             exit: None,
             viewport: DEFAULT_VIEWPORT,
+            picker: false,
             scans: (0..CONTEXT_COUNT).map(|_| None).collect(),
         })
     }
@@ -91,6 +93,11 @@ impl Session {
 
     pub fn take_effect(&mut self) -> Option<Effect> {
         self.effect.take()
+    }
+
+    /// Opening a file reports it as the pick and exits instead of launching it.
+    pub fn enable_picker(&mut self) {
+        self.picker = true;
     }
 
     pub fn notify(&mut self, message: impl Into<String>) {

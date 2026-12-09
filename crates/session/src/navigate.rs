@@ -11,6 +11,8 @@ impl Session {
         let path = entry.path.clone();
         if entry.is_dir() {
             self.enter(path);
+        } else if self.picker {
+            self.pick(path);
         } else {
             self.effect = Some(Effect::OpenDefault(path));
         }

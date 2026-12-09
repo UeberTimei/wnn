@@ -1,4 +1,6 @@
-use crate::effects::Effect;
+use std::path::PathBuf;
+
+use crate::effects::{Effect, Exit};
 use crate::session::Session;
 
 impl Session {
@@ -19,7 +21,17 @@ impl Session {
         }
     }
 
-    pub(crate) fn current_file(&self) -> Option<std::path::PathBuf> {
+    /// A non-empty selection wins over the file under the cursor.
+    pub(crate) fn pick(&mut self, hovered: PathBuf) {
+        let picked = if self.selection.is_empty() {
+            vec![hovered]
+        } else {
+            self.selection.to_vec()
+        };
+        self.exit = Some(Exit::Pick(picked));
+    }
+
+    pub(crate) fn current_file(&self) -> Option<PathBuf> {
         self.context()
             .current()
             .filter(|entry| !entry.is_dir())

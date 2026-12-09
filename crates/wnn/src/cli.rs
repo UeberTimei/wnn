@@ -1,11 +1,13 @@
 use std::path::PathBuf;
 
 pub const USAGE: &str = "\
-usage: wnn [--cd-file FILE] [DIR]
+usage: wnn [--cd-file FILE] [--pick FILE] [DIR]
 
   DIR              directory to start in (default: current directory)
   --cd-file FILE   on Q or Ctrl+G, write the final directory to FILE
                    (default: $WNN_CD_FILE)
+  --pick FILE      picker mode: opening a file writes its path (or the
+                   selection) to FILE, or to stdout for `-`, and quits
   -h, --help       show this help
   -V, --version    show the version";
 
@@ -13,6 +15,7 @@ usage: wnn [--cd-file FILE] [DIR]
 pub struct Options {
     pub start: Option<PathBuf>,
     pub cd_file: Option<PathBuf>,
+    pub pick: Option<PathBuf>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -29,6 +32,7 @@ pub fn parse(
     let mut options = Options {
         start: None,
         cd_file: default_cd_file,
+        pick: None,
     };
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
@@ -38,6 +42,10 @@ pub fn parse(
             "--cd-file" => {
                 let file = args.next().ok_or("--cd-file needs a path")?;
                 options.cd_file = Some(PathBuf::from(file));
+            }
+            "--pick" | "-p" => {
+                let file = args.next().ok_or("--pick needs a path")?;
+                options.pick = Some(PathBuf::from(file));
             }
             flag if flag.starts_with('-') => return Err(["unknown option: ", flag].concat()),
             _ if options.start.is_some() => return Err("only one directory may be given".into()),

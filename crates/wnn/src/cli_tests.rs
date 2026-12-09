@@ -10,6 +10,7 @@ fn run(start: Option<&str>, cd_file: Option<&str>) -> Invocation {
     Invocation::Run(Options {
         start: start.map(PathBuf::from),
         cd_file: cd_file.map(PathBuf::from),
+        pick: None,
     })
 }
 
@@ -51,8 +52,17 @@ fn help_and_version_short_circuit() {
 }
 
 #[test]
+fn pick_flag_names_the_output_file() {
+    let Ok(Invocation::Run(options)) = parse(args(&["--pick", "-"]), None) else {
+        panic!("expected a run");
+    };
+    assert_eq!(options.pick, Some(PathBuf::from("-")));
+}
+
+#[test]
 fn bad_input_is_reported() {
     assert!(parse(args(&["--cd-file"]), None).is_err());
+    assert!(parse(args(&["--pick"]), None).is_err());
     assert!(parse(args(&["--nope"]), None).is_err());
     assert!(parse(args(&["a", "b"]), None).is_err());
 }

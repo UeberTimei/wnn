@@ -14,4 +14,5 @@ pub enum Effect {
 pub enum Exit {
     Plain,
     ChangeDir(PathBuf),
+    Pick(Vec<PathBuf>),
 }
