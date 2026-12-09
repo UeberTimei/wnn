@@ -87,6 +87,7 @@ fn file_command(symbol: char) -> Option<Action> {
         'p' => Some(Action::PasteCopy),
         'v' => Some(Action::PasteMove),
         'c' => Some(Action::Duplicate),
+        'f' => Some(Action::Stats),
         'x' => Some(Action::StartDelete),
         'r' => Some(Action::StartRename),
         'n' => Some(Action::StartNew),

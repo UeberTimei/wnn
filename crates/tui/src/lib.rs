@@ -5,6 +5,7 @@ mod keymap;
 mod palette;
 #[cfg(feature = "plugins")]
 mod plugins;
+mod stats;
 mod term;
 mod view;
 

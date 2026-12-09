@@ -85,6 +85,7 @@ impl Session {
             }
             Action::Quit
             | Action::ToggleTypeToNav
+            | Action::Stats
             | Action::Char(_)
             | Action::Backspace
             | Action::CursorLeft

@@ -1,10 +1,11 @@
 use std::io;
 
-use wnn_session::{Exit, Session};
+use wnn_session::{Action, Exit, Session};
 
 use crate::effects::perform;
 use crate::keymap::translate;
 use crate::palette::Palette;
+use crate::stats::stats_line;
 use crate::term::{self, Frame, Input, KeyEvent, Presenter};
 use crate::view;
 
@@ -46,9 +47,17 @@ fn drain_events(input: &mut Input, session: &mut Session) -> io::Result<()> {
     Ok(())
 }
 
+fn show_stats(session: &mut Session) {
+    if let Some(line) = session.context().current().map(stats_line) {
+        session.notify(line);
+    }
+}
+
 fn handle_key(session: &mut Session, key: KeyEvent) {
-    if let Some(action) = translate(session.mode(), key) {
-        session.apply(action);
+    match translate(session.mode(), key) {
+        Some(Action::Stats) => show_stats(session),
+        Some(action) => session.apply(action),
+        None => {}
     }
     while let Some(effect) = session.take_effect() {
         perform(session, effect);

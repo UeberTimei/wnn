@@ -86,7 +86,7 @@ missing part noted.
 - [ ] Option to open all text files in `$EDITOR`
 
 ### Convenience
-- [ ] Detailed file stats and mime information
+- [x] Detailed file stats (`f` shows size, attributes and timestamps; `d` toggles the detail columns; mime type is not shown)
 - [x] Run plugins and custom commands with hotkeys (`NNN_PLUG`, including `!command` entries)
 - [x] Trash utility integration (set `NNN_TRASH` and confirmed deletes go to the Recycle Bin)
 - [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
