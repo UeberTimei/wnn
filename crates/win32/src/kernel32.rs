@@ -95,6 +95,10 @@ extern "system" {
         local: *mut SystemTime,
     ) -> i32;
 
+    pub(crate) fn GlobalAlloc(flags: u32, bytes: usize) -> Handle;
+    pub(crate) fn GlobalLock(memory: Handle) -> *mut c_void;
+    pub(crate) fn GlobalUnlock(memory: Handle) -> i32;
+
     pub(crate) fn LCMapStringEx(
         locale: *const u16,
         flags: u32,

@@ -97,7 +97,7 @@ missing part noted.
 - [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
 - [ ] Copy, move paths in system clipboard to current dir
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
-- [ ] Copy file paths to system clipboard on select
+- [x] Copy file paths to system clipboard on select
 - [ ] Launch apps, run commands, spawn a shell, toggle exe; toggle exe is missing
 - [ ] Access context paths/files at prompt or spawned shell
 - [ ] Lock terminal after configurable idle timeout

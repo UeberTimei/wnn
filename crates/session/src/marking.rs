@@ -1,5 +1,7 @@
 use std::path::PathBuf;
 
+use wnn_win32::set_clipboard_paths;
+
 use crate::session::Session;
 
 impl Session {
@@ -8,7 +10,12 @@ impl Session {
             return;
         };
         self.selection.toggle(path);
+        self.copy_selection_paths();
         self.context_mut().move_by(1);
+    }
+
+    fn copy_selection_paths(&self) {
+        set_clipboard_paths(&self.selection.to_vec());
     }
 
     pub(crate) fn select_all(&mut self) {

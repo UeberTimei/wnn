@@ -4,6 +4,7 @@
 mod attributes;
 mod case;
 mod check;
+mod clipboard;
 mod clock;
 mod console;
 mod console_write;
@@ -15,12 +16,14 @@ mod kernel32;
 mod layouts;
 mod process;
 mod stamp;
+mod user32;
 mod wide;
 
 pub use attributes::{
     attributes, exists, is_file, set_attributes, DIRECTORY, READONLY, REPARSE_POINT,
 };
 pub use case::lower_utf16;
+pub use clipboard::set_clipboard_paths;
 pub use clock::{local_time, LocalTime};
 pub use console::{mode, pending_inputs, read_key_press, set_mode, window_size, Stream};
 pub use console_write::write;
