@@ -1,6 +1,7 @@
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Action {
     ToggleTypeToNav,
+    ToggleAutoNext,
     Up,
     Down,
     PageUp,

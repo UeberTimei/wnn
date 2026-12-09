@@ -25,6 +25,7 @@ pub struct Session {
     pub(crate) mode: Mode,
     pub(crate) input: Input,
     pub(crate) type_to_nav: bool,
+    pub(crate) auto_next: bool,
     pub(crate) pending_delete: Vec<PathBuf>,
     pub(crate) status: Option<String>,
     pub(crate) effect: Option<Effect>,
@@ -51,6 +52,7 @@ impl Session {
             mode: Mode::Browse,
             input: Input::default(),
             type_to_nav: false,
+            auto_next: false,
             pending_delete: Vec::new(),
             status: None,
             effect: None,
@@ -87,6 +89,10 @@ impl Session {
 
     pub fn type_to_nav(&self) -> bool {
         self.type_to_nav
+    }
+
+    pub fn auto_next(&self) -> bool {
+        self.auto_next
     }
 
     pub fn status(&self) -> Option<&str> {

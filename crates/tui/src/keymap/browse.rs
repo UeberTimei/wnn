@@ -35,6 +35,7 @@ fn control(symbol: char) -> Option<Action> {
         'r' => Some(Action::Reload),
         'g' => Some(Action::QuitToCwd),
         'n' => Some(Action::ToggleTypeToNav),
+        'j' => Some(Action::ToggleAutoNext),
         _ => None,
     }
 }

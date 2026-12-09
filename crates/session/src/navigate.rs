@@ -15,6 +15,9 @@ impl Session {
             self.pick(path);
         } else {
             self.effect = Some(Effect::OpenDefault(path));
+            if self.auto_next {
+                self.context_mut().move_by(1);
+            }
         }
     }
 

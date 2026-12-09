@@ -1,6 +1,6 @@
 use crate::term::{Frame, Style};
 
-const LINES: [&str; 19] = [
+const LINES: [&str; 20] = [
     " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
     " Jump       J, a count, then j or k",
     " Open       Enter l Right   Parent  h Left Backspace",
@@ -10,6 +10,7 @@ const LINES: [&str; 19] = [
     " Contexts   1-4 or Tab",
     " Filter     /  (Enter keeps it, Esc clears it)",
     " Type-nav   Ctrl+N toggles an always-on filter",
+    " Auto-next  Ctrl+J advances after opening a file",
     " Select     Space  a all  A invert  Esc clear",
     " Transfer   p copy  v move  (selection -> here)",
     " Change     x delete  r rename  n new (end with \\ = folder)",

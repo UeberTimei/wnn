@@ -61,7 +61,7 @@ missing part noted.
 - [x] Remote mounts
 - [x] Familiar shortcuts (arrows, `~`, `-`, `@`)
 - [x] `cd` on quit (shell integration)
-- [ ] Proceed to next file on file open and selection
+- [x] Proceed to next file on file open and selection
 
 ### Search
 - [x] Instant filtering with search-as-you-type (substring)
