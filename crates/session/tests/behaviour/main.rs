@@ -7,12 +7,15 @@ mod duplicate;
 mod file_ops;
 mod filter;
 mod filter_cursor;
+mod hover;
+mod icons;
 mod jump;
 mod navigation;
 mod persistence;
 mod picker;
 #[cfg(feature = "plugins")]
 mod plugins;
+mod preview;
 mod prompts;
 mod remote;
 mod selection;

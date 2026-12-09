@@ -4,6 +4,7 @@ mod filter;
 mod filter_mode;
 mod fuzzy;
 mod hidden;
+mod icon;
 mod listing;
 mod numeric;
 mod order_table;

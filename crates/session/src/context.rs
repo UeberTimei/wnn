@@ -23,6 +23,7 @@ pub struct Context {
     pub(crate) orders: OrderTable,
     pub(crate) show_hidden: bool,
     pub(crate) detail: bool,
+    pub(crate) icons: bool,
     pub(crate) usage: bool,
     pub(crate) basis: SizeBasis,
     pub(crate) scan_wanted: bool,
@@ -46,6 +47,7 @@ impl Context {
             orders,
             show_hidden: false,
             detail: false,
+            icons: false,
             usage: false,
             basis: SizeBasis::default(),
             scan_wanted: false,
@@ -91,6 +93,10 @@ impl Context {
 
     pub fn detail(&self) -> bool {
         self.detail
+    }
+
+    pub fn icons(&self) -> bool {
+        self.icons
     }
 
     pub fn usage(&self) -> bool {

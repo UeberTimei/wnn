@@ -71,6 +71,7 @@ fn view_setting(symbol: char) -> Option<Action> {
     match symbol {
         '.' => Some(Action::ToggleHidden),
         'd' => Some(Action::ToggleDetail),
+        'i' => Some(Action::ToggleIcons),
         't' => Some(Action::CycleSort),
         'T' => Some(Action::ToggleReverse),
         'S' => Some(Action::ToggleUsage),

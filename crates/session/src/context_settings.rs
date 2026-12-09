@@ -9,6 +9,10 @@ impl Context {
         self.detail = !self.detail;
     }
 
+    pub fn toggle_icons(&mut self) {
+        self.icons = !self.icons;
+    }
+
     pub fn cycle_sort(&mut self) {
         self.sort_pinned = true;
         self.keeping_focus(|context| context.sort.mode = context.sort.mode.next());

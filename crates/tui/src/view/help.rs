@@ -16,8 +16,9 @@ const LINES: &[&str] = &[
     " Remote    c  host[:dir] or \\\\unc",
     #[cfg(feature = "plugins")]
     " Plugin    ; then a key from NNN_PLUG",
-    " View      . hidden  d details  t sort  T rev  f stats",
+    " View      . hidden  d details  i icons  t sort  T rev  f stats",
     " Usage     S sizes  D apparent/block",
+    " Preview   P  (other key moves, Esc closes)",
     " Reload    R or Ctrl+R",
     " Quit      q   cd on exit: Q or Ctrl+G",
 ];

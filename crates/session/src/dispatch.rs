@@ -52,6 +52,7 @@ impl Session {
             Action::ToggleAutoNext => self.auto_next = !self.auto_next,
             Action::ToggleHidden => self.context_mut().toggle_hidden(),
             Action::ToggleDetail => self.context_mut().toggle_detail(),
+            Action::ToggleIcons => self.context_mut().toggle_icons(),
             Action::CycleSort => self.context_mut().cycle_sort(),
             Action::ToggleReverse => self.context_mut().toggle_reverse(),
             Action::ToggleUsage => self.toggle_usage(),
