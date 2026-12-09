@@ -83,6 +83,7 @@ fn file_command(symbol: char) -> Option<Action> {
     match symbol {
         ' ' => Some(Action::ToggleSelect),
         'a' => Some(Action::SelectAll),
+        'm' => Some(Action::SelectRange),
         'A' => Some(Action::InvertSelection),
         'p' => Some(Action::PasteCopy),
         'v' => Some(Action::PasteMove),

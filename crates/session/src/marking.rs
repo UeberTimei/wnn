@@ -23,6 +23,23 @@ impl Session {
         self.selection.extend(paths);
     }
 
+    pub(crate) fn select_range(&mut self) {
+        let context = self.context();
+        let cursor = context.cursor();
+        let entries = context.entries();
+        let anchor = entries[..cursor.min(entries.len())]
+            .iter()
+            .rposition(|entry| self.selection.contains(&entry.path))
+            .unwrap_or(0);
+        let paths: Vec<PathBuf> = entries
+            .iter()
+            .take(cursor + 1)
+            .skip(anchor)
+            .map(|entry| entry.path.clone())
+            .collect();
+        self.selection.extend(paths);
+    }
+
     pub(crate) fn invert_selection(&mut self) {
         for path in self.visible_paths() {
             self.selection.toggle(path);

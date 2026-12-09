@@ -22,6 +22,7 @@ pub enum Action {
     CycleSizeBasis,
     ToggleSelect,
     SelectAll,
+    SelectRange,
     InvertSelection,
     Escape,
     PasteCopy,

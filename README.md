@@ -89,7 +89,7 @@ missing part noted.
 - [x] Detailed file stats (`f` shows size, attributes and timestamps; `d` toggles the detail columns; mime type is not shown)
 - [x] Run plugins and custom commands with hotkeys (`NNN_PLUG`, including `!command` entries)
 - [x] Trash utility integration (set `NNN_TRASH` and confirmed deletes go to the Recycle Bin)
-- [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
+- [x] Cross-dir file/all/range selection (the selection persists across directories; `m` selects a range)
 - [x] Create (with parents), rename, duplicate files and dirs
 - [x] Create new file or directory (tree) on startup
 - [ ] Batch renamer for selection or dir
@@ -114,7 +114,7 @@ missing part noted.
 | `B`+digit, `b`+digit, `b`+letter | save bookmark / jump to bookmark / jump to drive |
 | `1`-`4`, `Tab` | switch context |
 | `/` | filter as you type (`Left`/`Right` move the cursor, `Enter` keeps, `Esc` clears) |
-| `Space` `a` `A` `Esc` | select / select all / invert / clear |
+| `Space` `m` `a` `A` `Esc` | select / select range / select all / invert / clear |
 | `p` `v` | copy / move the selection into the current directory |
 | `x` `r` `n` `c` | delete (confirmed) / rename / new (end with `\` for a folder) / duplicate |
 | `o` `e` `!` | open with / edit (`%VISUAL%`, `%EDITOR%`, else notepad) / shell (`%WNN_SHELL%`, else `%COMSPEC%`) |

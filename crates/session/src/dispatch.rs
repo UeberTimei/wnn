@@ -58,6 +58,7 @@ impl Session {
             Action::CycleSizeBasis => self.cycle_size_basis(),
             Action::ToggleSelect => self.toggle_select(),
             Action::SelectAll => self.select_all(),
+            Action::SelectRange => self.select_range(),
             Action::InvertSelection => self.invert_selection(),
             Action::Escape => self.escape(),
             Action::PasteCopy => self.paste(Transfer::Copy),
