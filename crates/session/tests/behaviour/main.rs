@@ -2,6 +2,7 @@ mod auto_enter;
 mod auto_next;
 mod context_reload;
 mod directory_order;
+mod duplicate;
 mod file_ops;
 mod filter;
 mod filter_cursor;

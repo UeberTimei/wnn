@@ -26,6 +26,7 @@ pub enum Action {
     Escape,
     PasteCopy,
     PasteMove,
+    Duplicate,
     StartFilter,
     StartJump,
     StartRename,

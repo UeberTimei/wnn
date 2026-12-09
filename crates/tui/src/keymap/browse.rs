@@ -86,6 +86,7 @@ fn file_command(symbol: char) -> Option<Action> {
         'A' => Some(Action::InvertSelection),
         'p' => Some(Action::PasteCopy),
         'v' => Some(Action::PasteMove),
+        'c' => Some(Action::Duplicate),
         'x' => Some(Action::StartDelete),
         'r' => Some(Action::StartRename),
         'n' => Some(Action::StartNew),

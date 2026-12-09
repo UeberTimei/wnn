@@ -1,4 +1,6 @@
-use wnn_fileops::{copy_into, create, move_into, remove, rename};
+use std::path::PathBuf;
+
+use wnn_fileops::{copy_into, create, duplicate, move_into, remove, rename, OpError};
 
 use crate::report::summarize;
 use crate::session::Session;
@@ -60,11 +62,23 @@ impl Session {
         }
     }
 
+    pub(crate) fn duplicate_current(&mut self) {
+        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
+            return;
+        };
+        self.show_created(duplicate(&path));
+    }
+
     pub(crate) fn create_entry(&mut self, name: &str) {
-        match create(self.context().cwd(), name) {
-            Ok(created) => {
+        let created = create(self.context().cwd(), name);
+        self.show_created(created);
+    }
+
+    fn show_created(&mut self, created: Result<PathBuf, OpError>) {
+        match created {
+            Ok(path) => {
                 self.refresh();
-                self.focus_on(&created);
+                self.focus_on(&path);
             }
             Err(error) => self.notify(error.message()),
         }

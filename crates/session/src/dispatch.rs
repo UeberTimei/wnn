@@ -62,6 +62,7 @@ impl Session {
             Action::Escape => self.escape(),
             Action::PasteCopy => self.paste(Transfer::Copy),
             Action::PasteMove => self.paste(Transfer::Move),
+            Action::Duplicate => self.duplicate_current(),
             Action::StartFilter => self.start_filter(),
             Action::StartJump => self.start_jump(),
             Action::StartRename => self.start_rename(),

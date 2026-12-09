@@ -90,7 +90,7 @@ missing part noted.
 - [ ] Run plugins and custom commands with hotkeys
 - [ ] Trash utility integration (Recycle Bin on Windows)
 - [ ] Cross-dir file/all/range selection; select, all and invert work in one directory
-- [ ] Create (with parents), rename, duplicate files and dirs; duplicate is missing
+- [x] Create (with parents), rename, duplicate files and dirs
 - [ ] Create new file or directory (tree) on startup
 - [ ] Batch renamer for selection or dir
 - [ ] List input stream of file paths from stdin or plugin
@@ -116,7 +116,7 @@ missing part noted.
 | `/` | filter as you type (`Left`/`Right` move the cursor, `Enter` keeps, `Esc` clears) |
 | `Space` `a` `A` `Esc` | select / select all / invert / clear |
 | `p` `v` | copy / move the selection into the current directory |
-| `x` `r` `n` | delete (confirmed) / rename / new (end with `\` for a folder) |
+| `x` `r` `n` `c` | delete (confirmed) / rename / new (end with `\` for a folder) / duplicate |
 | `o` `e` `!` | open with / edit (`%VISUAL%`, `%EDITOR%`, else notepad) / shell (`%WNN_SHELL%`, else `%COMSPEC%`) |
 | `.` `d` `t` `T` `S` `D` | hidden / details / sort mode / reverse / disk usage / apparent or block sizes |
 | `?` `q` | help / quit |
