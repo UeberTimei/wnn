@@ -30,6 +30,7 @@ pub enum Action {
     StartNew,
     StartDelete,
     StartOpenWith,
+    StartRemote,
     StartPlugin,
     JumpBookmark,
     SetBookmark,

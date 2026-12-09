@@ -58,7 +58,7 @@ missing part noted.
 - [x] Jump to an entry with visible relative offset
 - [x] Contexts with custom colors
 - [x] Sessions, bookmarks, mark and visit a dir
-- [ ] Remote mounts
+- [x] Remote mounts
 - [ ] Familiar shortcuts (arrows, `~`, `-`, `@`); `@` is missing
 - [x] `cd` on quit (shell integration)
 - [ ] Proceed to next file on file open and selection

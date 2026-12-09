@@ -65,6 +65,7 @@ impl Session {
             Action::StartNew => self.start_new(),
             Action::StartDelete => self.start_delete(),
             Action::StartOpenWith => self.start_open_with(),
+            Action::StartRemote => self.start_remote(),
             Action::JumpBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Jump),
             Action::SetBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Set),
             Action::StartPlugin => self.mode = Mode::Plugin,

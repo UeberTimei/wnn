@@ -113,6 +113,7 @@ impl Session {
             PromptKind::Rename => self.rename_current(&text),
             PromptKind::New => self.create_entry(&text),
             PromptKind::OpenWith => self.open_with(text),
+            PromptKind::Remote => self.connect_remote(&text),
         }
     }
 

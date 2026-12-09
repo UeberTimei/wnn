@@ -18,6 +18,7 @@ mod navigation;
 mod persistence;
 mod plugins;
 mod prompts;
+mod remote;
 mod report;
 mod scanning;
 mod selection;

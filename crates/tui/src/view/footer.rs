@@ -64,6 +64,7 @@ fn prompt_label(kind: PromptKind) -> &'static str {
         PromptKind::Rename => "rename: ",
         PromptKind::New => "new (end with \\ for a folder): ",
         PromptKind::OpenWith => "open with: ",
+        PromptKind::Remote => "remote host[:dir] or \\\\unc: ",
     }
 }
 

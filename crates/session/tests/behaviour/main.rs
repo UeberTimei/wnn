@@ -9,6 +9,7 @@ mod persistence;
 mod picker;
 mod plugins;
 mod prompts;
+mod remote;
 mod selection;
 mod support;
 mod type_to_nav;

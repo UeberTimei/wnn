@@ -97,6 +97,7 @@ fn session_command(symbol: char) -> Option<Action> {
     match symbol {
         '!' => Some(Action::Shell),
         ';' => Some(Action::StartPlugin),
+        'c' => Some(Action::StartRemote),
         '?' => Some(Action::Help),
         'R' => Some(Action::Reload),
         'q' => Some(Action::Quit),
