@@ -1,6 +1,7 @@
 mod action;
 mod auto_enter;
 mod bookmarks;
+mod clipboard_sources;
 mod context;
 mod context_settings;
 mod context_usage;

@@ -2,6 +2,7 @@ use std::path::PathBuf;
 
 use wnn_fileops::{copy_into, create, duplicate, move_into, remove, rename, trash, OpError};
 
+use crate::clipboard_sources::clipboard_sources;
 use crate::report::summarize;
 use crate::session::Session;
 
@@ -13,7 +14,10 @@ pub(crate) enum Transfer {
 
 impl Session {
     pub(crate) fn paste(&mut self, transfer: Transfer) {
-        let sources = self.selection.to_vec();
+        let mut sources = self.selection.to_vec();
+        if sources.is_empty() {
+            sources = clipboard_sources();
+        }
         if sources.is_empty() {
             return self.notify("nothing selected");
         }

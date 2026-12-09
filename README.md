@@ -95,7 +95,7 @@ missing part noted.
 - [ ] Batch renamer for selection or dir
 - [ ] List input stream of file paths from stdin or plugin
 - [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
-- [ ] Copy, move paths in system clipboard to current dir
+- [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
 - [x] Copy file paths to system clipboard on select
 - [ ] Launch apps, run commands, spawn a shell, toggle exe; toggle exe is missing

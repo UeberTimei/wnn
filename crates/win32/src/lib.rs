@@ -5,6 +5,7 @@ mod attributes;
 mod case;
 mod check;
 mod clipboard;
+mod clipboard_read;
 mod clock;
 mod console;
 mod console_write;
@@ -26,6 +27,7 @@ pub use attributes::{
 };
 pub use case::lower_utf16;
 pub use clipboard::set_clipboard_paths;
+pub use clipboard_read::clipboard_text;
 pub use clock::{local_time, LocalTime};
 pub use console::{mode, pending_inputs, read_key_press, set_mode, window_size, Stream};
 pub use console_write::write;
