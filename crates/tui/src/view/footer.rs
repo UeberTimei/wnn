@@ -39,10 +39,7 @@ fn content(session: &Session) -> Vec<Span> {
             Style::PLAIN.yellow().bold(),
         )],
         Mode::Bookmark(intent) => vec![(bookmark_hint(intent).to_string(), Style::PLAIN.yellow())],
-        Mode::Plugin => vec![(
-            " plugin key (NNN_PLUG): ".to_string(),
-            Style::PLAIN.yellow(),
-        )],
+        Mode::Plugin => vec![(" plugin key: ".to_string(), Style::PLAIN.yellow())],
         Mode::Browse | Mode::Help => vec![summary(session)],
     }
 }
@@ -62,7 +59,7 @@ fn prompt(label: &str, session: &Session) -> Vec<Span> {
 fn prompt_label(kind: PromptKind) -> &'static str {
     match kind {
         PromptKind::Rename => "rename: ",
-        PromptKind::New => "new (end with \\ for a folder): ",
+        PromptKind::New => "new (\\ = folder): ",
         PromptKind::OpenWith => "open with: ",
         PromptKind::Remote => "remote host[:dir] or \\\\unc: ",
     }
@@ -70,8 +67,8 @@ fn prompt_label(kind: PromptKind) -> &'static str {
 
 fn bookmark_hint(intent: BookmarkIntent) -> &'static str {
     match intent {
-        BookmarkIntent::Jump => " jump to: 0-9 bookmark, letter = drive",
-        BookmarkIntent::Set => " save bookmark as: 0-9",
+        BookmarkIntent::Jump => " jump: 0-9 or drive letter",
+        BookmarkIntent::Set => " save as: 0-9",
     }
 }
 

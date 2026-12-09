@@ -5,6 +5,7 @@ use wnn_entries::{
     apply_basis_to_files, filter_entries, read_dir, sort_entries, Entry, FilterMode, OrderTable,
     SizeBasis, Sort,
 };
+use wnn_win32::modified_stamp;
 
 /// One directory pane: its listing, cursor, filter and view settings.
 #[derive(Debug, Clone)]
@@ -25,6 +26,7 @@ pub struct Context {
     pub(crate) usage: bool,
     pub(crate) basis: SizeBasis,
     pub(crate) scan_wanted: bool,
+    stamp: Option<u64>,
 }
 
 impl Context {
@@ -46,6 +48,7 @@ impl Context {
             usage: false,
             basis: SizeBasis::default(),
             scan_wanted: false,
+            stamp: None,
         };
         context.apply_directory_order();
         context.load(None)?;
@@ -101,7 +104,15 @@ impl Context {
         self.load(focus.as_deref())
     }
 
+    pub fn reload_if_changed(&mut self) -> io::Result<()> {
+        if self.stamp.is_some() && self.stamp == modified_stamp(&self.cwd) {
+            return Ok(());
+        }
+        self.reload()
+    }
+
     pub(crate) fn load(&mut self, focus: Option<&str>) -> io::Result<()> {
+        self.stamp = modified_stamp(&self.cwd);
         let mut raw = read_dir(&self.cwd)?;
         if self.usage {
             apply_basis_to_files(&mut raw, self.basis);

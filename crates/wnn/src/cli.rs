@@ -48,7 +48,7 @@ pub fn parse(
                 options.pick = Some(PathBuf::from(file));
             }
             flag if flag.starts_with('-') => return Err(["unknown option: ", flag].concat()),
-            _ if options.start.is_some() => return Err("only one directory may be given".into()),
+            _ if options.start.is_some() => return Err("only one directory allowed".into()),
             _ => options.start = Some(PathBuf::from(&arg)),
         }
     }

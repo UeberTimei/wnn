@@ -7,7 +7,7 @@ use crate::kernel32::{CloseHandle, CreateFileW, ReadFile, WriteFile};
 use crate::layouts::Handle;
 use crate::wide::wide;
 
-const INVALID_HANDLE: Handle = -1;
+pub(crate) const INVALID_HANDLE: Handle = -1;
 const GENERIC_READ: u32 = 0x8000_0000;
 const GENERIC_WRITE: u32 = 0x4000_0000;
 const ATTRIBUTE_NORMAL: u32 = 0x80;
@@ -17,16 +17,28 @@ pub(crate) const CREATE_NEW: u32 = 1;
 pub(crate) const CREATE_ALWAYS: u32 = 2;
 pub(crate) const SHARE_READ: u32 = 1;
 pub(crate) const SHARE_NONE: u32 = 0;
+const SHARE_ALL: u32 = 0x7;
+const BACKUP_SEMANTICS: u32 = 0x0200_0000;
 
 pub(crate) fn open_for_write(path: &Path, share: u32, disposition: u32) -> io::Result<Handle> {
-    open(path, GENERIC_WRITE, share, disposition)
+    open(path, GENERIC_WRITE, share, disposition, ATTRIBUTE_NORMAL)
 }
 
 pub(crate) fn open_for_read(path: &Path) -> io::Result<Handle> {
-    open(path, GENERIC_READ, SHARE_READ, OPEN_EXISTING)
+    open(
+        path,
+        GENERIC_READ,
+        SHARE_READ,
+        OPEN_EXISTING,
+        ATTRIBUTE_NORMAL,
+    )
 }
 
-fn open(path: &Path, access: u32, share: u32, disposition: u32) -> io::Result<Handle> {
+pub(crate) fn open_directory(path: &Path) -> io::Result<Handle> {
+    open(path, 0, SHARE_ALL, OPEN_EXISTING, BACKUP_SEMANTICS)
+}
+
+fn open(path: &Path, access: u32, share: u32, disposition: u32, flags: u32) -> io::Result<Handle> {
     let handle = unsafe {
         CreateFileW(
             wide(path).as_ptr(),
@@ -34,7 +46,7 @@ fn open(path: &Path, access: u32, share: u32, disposition: u32) -> io::Result<Ha
             share,
             null(),
             disposition,
-            ATTRIBUTE_NORMAL,
+            flags,
             0,
         )
     };

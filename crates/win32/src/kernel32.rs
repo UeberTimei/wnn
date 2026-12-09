@@ -44,6 +44,12 @@ extern "system" {
         overlapped: *mut c_void,
     ) -> i32;
     pub(crate) fn CloseHandle(handle: Handle) -> i32;
+    pub(crate) fn GetFileTime(
+        handle: Handle,
+        created: *mut u64,
+        accessed: *mut u64,
+        written: *mut u64,
+    ) -> i32;
 
     pub(crate) fn FindFirstFileW(pattern: *const u16, data: *mut FindData) -> Handle;
     pub(crate) fn FindNextFileW(handle: Handle, data: *mut FindData) -> i32;

@@ -34,7 +34,7 @@ missing part noted.
 ### Frugal
 - [x] Tiny binary: ~100 KiB (capped at 100 KiB by `cargo xtask ci`) with `cargo xtask size`, which needs nightly for `build-std`; a plain release build is about 310 KiB
 - [x] Works with 8 colors (and 256 colors); only the eight basic SGR colors and attributes are used
-- [ ] Disk-IO sensitive; listings are fast, but every reload re-reads the directory
+- [x] Disk-IO sensitive; switching contexts rereads a directory only when its last-write stamp changed
 - [x] Minimizes screen refresh with fast line redraws (only rows that changed since the last frame are sent)
 - [ ] 1-column mode for smaller terminals
 - [ ] Hackable: compile in/out features and dependencies

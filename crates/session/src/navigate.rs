@@ -39,7 +39,7 @@ impl Session {
     pub(crate) fn go_home(&mut self) {
         match std::env::home_dir() {
             Some(home) => self.enter(home),
-            None => self.notify("home directory is unknown"),
+            None => self.notify("no home directory"),
         }
     }
 
@@ -53,7 +53,8 @@ impl Session {
     pub(crate) fn switch_context(&mut self, index: usize) {
         if index < CONTEXT_COUNT && index != self.active {
             self.active = index;
-            self.refresh();
+            let result = self.context_mut().reload_if_changed();
+            self.report(result);
         }
     }
 

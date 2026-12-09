@@ -102,7 +102,7 @@ impl Session {
                     self.save_state();
                     self.notify(["bookmark ", key.encode_utf8(&mut [0; 4]), " saved"].concat());
                 } else {
-                    self.notify("bookmark keys are the digits 0-9");
+                    self.notify("bookmark keys: 0-9");
                 }
             }
         }

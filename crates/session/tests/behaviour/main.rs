@@ -1,5 +1,6 @@
 mod auto_enter;
 mod auto_next;
+mod context_reload;
 mod directory_order;
 mod file_ops;
 mod filter;
