@@ -6,5 +6,5 @@ pub fn plugin_directory() -> PathBuf {
     let base = env::var_os("APPDATA")
         .map(PathBuf::from)
         .unwrap_or_default();
-    base.join("wnn").join("plugins")
+    wnn_text::join(&wnn_text::join(&base, "wnn"), "plugins")
 }

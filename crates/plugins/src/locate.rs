@@ -12,7 +12,7 @@ pub fn locate(directory: &Path, plugin: &str) -> io::Result<PathBuf> {
     }
     EXTENSIONS
         .iter()
-        .map(|extension| directory.join([plugin, extension].concat()))
+        .map(|extension| wnn_text::join(directory, [plugin, extension].concat()))
         .find(|candidate| is_file(candidate))
         .ok_or_else(|| io::ErrorKind::NotFound.into())
 }

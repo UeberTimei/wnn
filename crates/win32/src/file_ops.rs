@@ -35,13 +35,16 @@ pub fn create_dir_all(path: &Path) -> io::Result<()> {
     if exists(path) {
         return Ok(());
     }
-    if let Some(parent) = path
-        .parent()
-        .filter(|parent| !parent.as_os_str().is_empty())
-    {
+    if let Some(parent) = enclosing_directory(path) {
         create_dir_all(parent)?;
     }
     create_dir(path)
+}
+
+fn enclosing_directory(path: &Path) -> Option<&Path> {
+    let text = path.to_str()?.trim_end_matches(['\\', '/']);
+    let parent = &text[..text.rfind(['\\', '/'])?];
+    (!parent.is_empty()).then(|| Path::new(parent))
 }
 
 pub fn create_new_file(path: &Path) -> io::Result<()> {

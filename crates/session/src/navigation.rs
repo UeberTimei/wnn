@@ -26,13 +26,10 @@ impl Context {
     }
 
     pub fn go_up(&mut self) -> io::Result<()> {
-        let Some(parent) = self.cwd.parent().map(Path::to_path_buf) else {
+        let Some(parent) = wnn_text::parent(&self.cwd).map(Path::to_path_buf) else {
             return Ok(());
         };
-        let leaving = self
-            .cwd
-            .file_name()
-            .map(|name| name.to_string_lossy().into_owned());
+        let leaving = wnn_text::file_name(&self.cwd).map(str::to_owned);
         self.change_dir(parent, leaving.as_deref())
     }
 

@@ -11,7 +11,7 @@ const SEPARATORS: [char; 2] = ['/', '\\'];
 pub fn create(dir: &Path, name: &str) -> Result<PathBuf> {
     let wants_dir = name.trim_end().ends_with(SEPARATORS);
     let relative = validate_relative(name.trim_end().trim_end_matches(SEPARATORS))?;
-    let target = dir.join(relative);
+    let target = wnn_text::join(dir, relative.replace('/', "\\"));
     if win32::exists(&target) {
         return Err(OpError::Exists(target));
     }
@@ -24,15 +24,15 @@ pub fn create(dir: &Path, name: &str) -> Result<PathBuf> {
 }
 
 fn create_file(target: &Path) -> Result<()> {
-    if let Some(parent) = target.parent() {
+    if let Some(parent) = wnn_text::parent(target) {
         win32::create_dir_all(parent).at("create", parent)?;
     }
     win32::create_new_file(target).at("create", target)
 }
 
-fn top_level(dir: &Path, relative: &Path) -> PathBuf {
+fn top_level(dir: &Path, relative: &str) -> PathBuf {
     relative
-        .components()
+        .split(SEPARATORS)
         .next()
-        .map_or_else(|| dir.to_path_buf(), |first| dir.join(first))
+        .map_or_else(|| dir.to_path_buf(), |first| wnn_text::join(dir, first))
 }

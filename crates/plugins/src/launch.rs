@@ -80,5 +80,5 @@ fn selection_bytes(selection: &[PathBuf]) -> Vec<u8> {
 
 fn scratch_file(kind: &str) -> PathBuf {
     let name = ["nnn-", kind, ".", &decimal(u64::from(std::process::id()))].concat();
-    env::temp_dir().join(OsStr::new(&name))
+    wnn_text::join(&env::temp_dir(), OsStr::new(&name))
 }

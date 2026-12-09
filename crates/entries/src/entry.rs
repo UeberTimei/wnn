@@ -36,7 +36,7 @@ impl Entry {
         };
         Self {
             hidden: is_hidden(&found.name, found.attributes),
-            path: dir.join(&found.name),
+            path: wnn_text::join(dir, &found.name),
             name: found.name,
             kind,
             is_symlink: found.attributes & REPARSE_POINT != 0,
@@ -54,8 +54,6 @@ impl Entry {
     }
 
     pub fn extension(&self) -> Option<&str> {
-        Path::new(&self.name)
-            .extension()
-            .and_then(|extension| extension.to_str())
+        wnn_text::split_extension(&self.name).1
     }
 }

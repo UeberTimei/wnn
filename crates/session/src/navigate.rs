@@ -41,12 +41,7 @@ impl Session {
     }
 
     pub(crate) fn go_root(&mut self) {
-        let root = self
-            .context()
-            .cwd()
-            .ancestors()
-            .last()
-            .map(Path::to_path_buf);
+        let root = wnn_text::root(self.context().cwd()).map(Path::to_path_buf);
         if let Some(root) = root {
             self.enter(root);
         }
@@ -65,8 +60,8 @@ impl Session {
     }
 
     pub(crate) fn focus_on(&mut self, path: &Path) {
-        if let Some(name) = path.file_name() {
-            self.context_mut().select_name(&name.to_string_lossy());
+        if let Some(name) = wnn_text::file_name(path) {
+            self.context_mut().select_name(name);
         }
     }
 }

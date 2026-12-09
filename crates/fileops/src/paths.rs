@@ -1,27 +1,25 @@
-use std::ffi::OsStr;
 use std::io;
-use std::path::{Component, Path, PathBuf};
+use std::path::Path;
 
-use wnn_text::lowercase;
+use wnn_text::{is_under, lowercase};
 use wnn_win32::full_path;
 
 use crate::error::{OpError, Result};
 
-pub fn file_name(path: &Path) -> Result<&OsStr> {
-    path.file_name()
+pub fn file_name(path: &Path) -> Result<&str> {
+    wnn_text::file_name(path)
         .ok_or_else(|| OpError::InvalidName(path.to_string_lossy().into_owned()))
 }
 
 pub fn is_inside(dir: &Path, ancestor: &Path) -> bool {
     match (folded(dir), folded(ancestor)) {
-        (Ok(dir), Ok(ancestor)) => dir.starts_with(ancestor),
+        (Ok(dir), Ok(ancestor)) => is_under(&dir, &ancestor),
         _ => false,
     }
 }
 
-fn folded(path: &Path) -> io::Result<PathBuf> {
-    let full = full_path(path)?;
-    Ok(PathBuf::from(lowercase(&full.to_string_lossy())))
+fn folded(path: &Path) -> io::Result<String> {
+    Ok(lowercase(&full_path(path)?.to_string_lossy()))
 }
 
 pub fn validate_file_name(name: &str) -> Result<&str> {
@@ -36,13 +34,12 @@ fn is_separator(character: char) -> bool {
     matches!(character, '/' | '\\')
 }
 
-pub fn validate_relative(name: &str) -> Result<&Path> {
-    let path = Path::new(name.trim());
-    let is_relative = path.components().next().is_some()
-        && path
-            .components()
-            .all(|component| matches!(component, Component::Normal(_)));
+pub fn validate_relative(name: &str) -> Result<&str> {
+    let relative = name.trim();
+    let is_relative = relative
+        .split(is_separator)
+        .all(|part| !part.is_empty() && part != "." && part != ".." && !part.contains(':'));
     is_relative
-        .then_some(path)
+        .then_some(relative)
         .ok_or_else(|| OpError::InvalidName(name.to_string()))
 }

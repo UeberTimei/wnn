@@ -1,5 +1,5 @@
 use std::env;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use wnn_win32::{read_file, write_file};
 
@@ -9,7 +9,7 @@ use crate::snapshot::{decode, encode};
 
 /// `%APPDATA%\wnn.session`; `%APPDATA%` always exists, so no directory has to be created.
 pub fn state_file() -> Option<PathBuf> {
-    env::var_os("APPDATA").map(|base| PathBuf::from(base).join("wnn.session"))
+    env::var_os("APPDATA").map(|base| wnn_text::join(Path::new(&base), "wnn.session"))
 }
 
 impl Session {

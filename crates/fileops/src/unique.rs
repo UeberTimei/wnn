@@ -1,17 +1,16 @@
-use std::ffi::{OsStr, OsString};
 use std::path::{Path, PathBuf};
 
-use wnn_text::decimal;
+use wnn_text::{decimal, join, split_extension};
 
 use wnn_win32 as win32;
 
-pub fn unique_destination(dir: &Path, name: &OsStr) -> PathBuf {
-    let direct = dir.join(name);
+pub fn unique_destination(dir: &Path, name: &str) -> PathBuf {
+    let direct = join(dir, name);
     if !is_taken(&direct) {
         return direct;
     }
     (1u32..)
-        .map(|attempt| dir.join(numbered(name, attempt)))
+        .map(|attempt| join(dir, numbered(name, attempt)))
         .find(|candidate| !is_taken(candidate))
         .unwrap_or(direct)
 }
@@ -20,13 +19,11 @@ fn is_taken(path: &Path) -> bool {
     win32::exists(path)
 }
 
-fn numbered(name: &OsStr, attempt: u32) -> OsString {
-    let path = Path::new(name);
-    let mut numbered = path.file_stem().unwrap_or(name).to_os_string();
-    numbered.push([" (", &decimal(u64::from(attempt)), ")"].concat());
-    if let Some(extension) = path.extension() {
-        numbered.push(".");
-        numbered.push(extension);
-    }
-    numbered
+fn numbered(name: &str, attempt: u32) -> String {
+    let (stem, extension) = split_extension(name);
+    let suffix = [" (", &decimal(u64::from(attempt)), ")"].concat();
+    extension.map_or_else(
+        || [stem, &suffix].concat(),
+        |extension| [stem, &suffix, ".", extension].concat(),
+    )
 }

@@ -26,7 +26,7 @@ impl Session {
     }
 
     pub fn open_path(&mut self, file: &Path) {
-        if let Some(parent) = file.parent() {
+        if let Some(parent) = wnn_text::parent(file) {
             self.enter(parent.to_path_buf());
         }
         self.focus_on(file);

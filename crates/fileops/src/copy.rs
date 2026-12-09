@@ -31,5 +31,5 @@ fn copy_dir(source: &Path, target: &Path) -> Result<()> {
     read_dir(source)
         .at("read", source)?
         .iter()
-        .try_for_each(|child| copy_tree(&child.path, &target.join(&child.name)))
+        .try_for_each(|child| copy_tree(&child.path, &wnn_text::join(target, &child.name)))
 }

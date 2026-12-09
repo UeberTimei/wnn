@@ -29,8 +29,8 @@ pub fn command_line(script: &Path, arguments: &[&str]) -> String {
 }
 
 fn extension(script: &str) -> String {
-    Path::new(script)
-        .extension()
-        .map(|extension| extension.to_string_lossy().to_ascii_lowercase())
+    wnn_text::file_name(Path::new(script))
+        .and_then(|name| wnn_text::split_extension(name).1)
+        .map(str::to_ascii_lowercase)
         .unwrap_or_default()
 }
