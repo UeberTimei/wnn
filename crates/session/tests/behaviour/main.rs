@@ -9,6 +9,7 @@ mod jump;
 mod navigation;
 mod persistence;
 mod picker;
+#[cfg(feature = "plugins")]
 mod plugins;
 mod prompts;
 mod remote;

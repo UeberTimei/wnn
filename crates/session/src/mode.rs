@@ -20,6 +20,7 @@ pub enum Mode {
     Prompt(PromptKind),
     ConfirmDelete,
     Bookmark(BookmarkIntent),
+    #[cfg(feature = "plugins")]
     Plugin,
     Help,
 }

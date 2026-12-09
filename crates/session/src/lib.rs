@@ -16,6 +16,7 @@ mod movement;
 mod navigate;
 mod navigation;
 mod persistence;
+#[cfg(feature = "plugins")]
 mod plugins;
 mod prompts;
 mod remote;

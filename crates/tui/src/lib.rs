@@ -3,6 +3,7 @@ mod effects;
 mod format;
 mod keymap;
 mod palette;
+#[cfg(feature = "plugins")]
 mod plugins;
 mod term;
 mod view;

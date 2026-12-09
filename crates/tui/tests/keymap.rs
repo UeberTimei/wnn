@@ -119,6 +119,7 @@ fn help_closes_on_any_key() {
     );
 }
 
+#[cfg(feature = "plugins")]
 #[test]
 fn semicolon_starts_a_plugin_and_the_next_key_picks_it() {
     assert_eq!(browse(';'), Some(Action::StartPlugin));

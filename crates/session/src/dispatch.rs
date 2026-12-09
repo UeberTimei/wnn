@@ -28,6 +28,7 @@ impl Session {
             Mode::Prompt(kind) => self.prompting(kind, action),
             Mode::ConfirmDelete => self.confirming_delete(action),
             Mode::Bookmark(intent) => self.bookmarking(intent, action),
+            #[cfg(feature = "plugins")]
             Mode::Plugin => self.choosing_plugin(action),
             Mode::Help => self.mode = Mode::Browse,
         }
@@ -70,6 +71,7 @@ impl Session {
             Action::StartRemote => self.start_remote(),
             Action::JumpBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Jump),
             Action::SetBookmark => self.mode = Mode::Bookmark(BookmarkIntent::Set),
+            #[cfg(feature = "plugins")]
             Action::StartPlugin => self.mode = Mode::Plugin,
             Action::Edit => self.edit_current(),
             Action::Shell => self.effect = Some(Effect::Shell(self.context().cwd().to_path_buf())),

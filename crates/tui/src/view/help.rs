@@ -1,6 +1,6 @@
 use crate::term::{Frame, Style};
 
-const LINES: [&str; 20] = [
+const LINES: &[&str] = &[
     " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
     " Jump       J, a count, then j or k",
     " Open       Enter l Right   Parent  h Left Backspace",
@@ -16,6 +16,7 @@ const LINES: [&str; 20] = [
     " Change     x delete  r rename  n new (end with \\ = folder)",
     " Launch     o open with  e edit ($EDITOR)  ! shell",
     " Remote     c  host[:dir] (sshfs-win) or a \\\\unc path",
+    #[cfg(feature = "plugins")]
     " Plugins    ; then the key bound in NNN_PLUG",
     " View       . hidden  d details  t sort  T reverse",
     " Usage      S disk usage per directory, D apparent or block sizes",

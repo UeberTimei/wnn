@@ -98,6 +98,7 @@ fn file_command(symbol: char) -> Option<Action> {
 fn session_command(symbol: char) -> Option<Action> {
     match symbol {
         '!' => Some(Action::Shell),
+        #[cfg(feature = "plugins")]
         ';' => Some(Action::StartPlugin),
         'c' => Some(Action::StartRemote),
         '?' => Some(Action::Help),

@@ -37,7 +37,7 @@ missing part noted.
 - [x] Disk-IO sensitive; switching contexts rereads a directory only when its last-write stamp changed
 - [x] Minimizes screen refresh with fast line redraws (only rows that changed since the last frame are sent)
 - [x] 1-column mode for smaller terminals (terminals narrower than 50 columns show names only)
-- [ ] Hackable: compile in/out features and dependencies
+- [x] Hackable: compile in/out features and dependencies (`--no-default-features` builds without plugins)
 
 ### Portable
 - [x] Language-agnostic plugins (`NNN_PLUG`, `;` then a key; see Plugins)

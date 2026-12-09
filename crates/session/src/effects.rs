@@ -5,7 +5,11 @@ use std::path::PathBuf;
 pub enum Effect {
     OpenDefault(PathBuf),
     Edit(PathBuf),
-    OpenWith { command: String, path: PathBuf },
+    OpenWith {
+        command: String,
+        path: PathBuf,
+    },
+    #[cfg(feature = "plugins")]
     Plugin(char),
     Shell(PathBuf),
 }

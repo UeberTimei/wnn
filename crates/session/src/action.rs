@@ -33,6 +33,7 @@ pub enum Action {
     StartDelete,
     StartOpenWith,
     StartRemote,
+    #[cfg(feature = "plugins")]
     StartPlugin,
     JumpBookmark,
     SetBookmark,
