@@ -14,6 +14,7 @@ fn entry(name: &str, kind: Kind, is_symlink: bool, hidden: bool) -> Entry {
         created: 0,
         hidden,
         readonly: false,
+        measuring: false,
     }
 }
 
