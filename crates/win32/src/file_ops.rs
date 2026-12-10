@@ -65,7 +65,7 @@ pub fn write_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
 
 pub fn read_file(path: &Path) -> io::Result<Vec<u8>> {
     let handle = open_for_read(path)?;
-    let outcome = read_all(handle);
+    let outcome = read_all(handle, usize::MAX);
     close(handle);
     outcome
 }

@@ -90,7 +90,7 @@ pub(crate) fn write_all(handle: Handle, mut bytes: &[u8]) -> io::Result<()> {
     Ok(())
 }
 
-pub(crate) fn read_all(handle: Handle) -> io::Result<Vec<u8>> {
+pub(crate) fn read_all(handle: Handle, limit: usize) -> io::Result<Vec<u8>> {
     let mut bytes = Vec::new();
     let mut chunk = [0u8; 512];
     loop {
@@ -105,7 +105,7 @@ pub(crate) fn read_all(handle: Handle) -> io::Result<Vec<u8>> {
             )
         };
         check(result)?;
-        if read == 0 {
+        if read == 0 || bytes.len() >= limit {
             return Ok(bytes);
         }
         bytes.extend_from_slice(&chunk[..read as usize]);

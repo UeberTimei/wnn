@@ -76,14 +76,14 @@ missing part noted.
 - [x] Directory-specific ordering (`NNN_ORDER`, keys c/s/t/e, uppercase reverses)
 
 ### Mimes
-- [ ] Built-in previewer for directory and text files
-- [ ] FIFO-based previewer plugins
+- [x] Built-in previewer for directory and text files
+- [x] FIFO-based previewer plugins
 - [x] Open with the default app or a custom opener
 - [x] File-specific colors (directories, symlinks, executables, hidden files)
-- [ ] Icons and emojis
-- [ ] Plugin for image, video and audio thumbnails
-- [ ] Create, list, extract (to), mount archives
-- [ ] Option to open all text files in `$EDITOR`
+- [x] Icons and emojis
+- [x] Plugin for image, video and audio thumbnails
+- [x] Create, list, extract (to), mount archives
+- [x] Option to open all text files in `$EDITOR`
 
 ### Convenience
 - [x] Detailed file stats (`f` shows size, attributes and timestamps; `d` toggles the detail columns; mime type is not shown)
@@ -94,7 +94,7 @@ missing part noted.
 - [x] Create new file or directory (tree) on startup
 - [x] Batch renamer for selection or dir (`E` edits the names in `$EDITOR`)
 - [x] List input stream of file paths from stdin (`find ... | wnn` lists them as a flat pane; entering a directory leaves the list)
-- [x] Copy (as), move (as), delete, archive, link selection (`P`/`V` copy/move as, `L` link, `narchive` plugin)
+- [x] Copy (as), move (as), delete, archive, link selection (`Y`/`V` copy/move as, `L` link, `nzip` plugin)
 - [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
 - [x] Copy file paths to system clipboard on select
@@ -170,4 +170,4 @@ wnn speaks nnn's plugin protocol, so scripts written for nnn work when they do n
 - `.exe` runs directly, `.ps1` through PowerShell, and everything else through `cmd`, so `.cmd`, `.bat` and anything with a file association (`.py`, ...) work. POSIX `sh` scripts and `/c/dir` style paths are not supported; reply paths must be Windows paths.
 - `!command` entries run through `cmd` in the current directory. The `l` and `p` operations are not supported.
 
-Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak` and `fzopen` (fuzzy find in the subtree, needs `fzf` or `sk` on `PATH`) with `set NNN_PLUG=o:fzopen`. `narchive` zips the selection (or the hovered entry) into the current directory; bind it with `set NNN_PLUG=z:narchive`.
+Bundled plugins live in `crates/plugins/scripts`; `cargo xtask install-plugins` copies them into the plugin directory. Bind `nbak` with `set NNN_PLUG=b:nbak` and `fzopen` (fuzzy find in the subtree, needs `fzf` or `sk` on `PATH`) with `set NNN_PLUG=o:fzopen`. `nzip` zips the selection (or the hovered entry) into the current directory (`set NNN_PLUG=z:nzip`); `narchive` is the archive menu (create, list, extract).

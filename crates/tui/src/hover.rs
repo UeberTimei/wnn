@@ -11,7 +11,7 @@ pub fn publish(session: &mut Session) {
         return;
     };
     if let Some(pipe) = env::var_os(PIPE_VARIABLE) {
-        let line = [path.to_string_lossy().as_ref(), "\n"].concat();
-        let _ = send_to_existing(Path::new(&pipe), line.as_bytes());
+        let line = [path.as_os_str().as_encoded_bytes(), b"\n"].concat();
+        let _ = send_to_existing(Path::new(&pipe), &line);
     }
 }

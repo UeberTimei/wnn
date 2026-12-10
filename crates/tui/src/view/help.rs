@@ -1,26 +1,26 @@
 use crate::term::{Frame, Style};
 
 const LINES: &[&str] = &[
-    " Move      j/k arrows PgUp/PgDn g/G Ctrl+U/D",
-    " Jump      J, count, then j or k",
-    " Open      Enter l Right   Up  h Left Bksp",
+    " Move      j/k arrows PgUp/PgDn g/G",
+    " Jump      J, count, j or k",
+    " Open      Enter l Right  h Left",
     " Go        ~ home  - back  \\ root  @ start",
     " Mark      B+0-9 save  b+0-9 or drive jump",
     " Tabs      1-4 or Tab",
     " Filter    /  Enter keeps  Esc clears",
-    " Auto      Ctrl+N type-nav  Ctrl+J next",
+    " Auto      Ctrl+N type-nav",
     " Select    Space  m range  a all  A invert  Esc",
-    " Paste     p copy  v move  L link  P/V copy/move as",
+    " Paste     p copy  v move  L link  Y/V copy/move as",
     " Change    x delete  r rename  E batch  n new  C dup",
     " Run       o open with  e edit  ! shell",
     " Remote    c  host[:dir] or \\\\unc",
     #[cfg(feature = "plugins")]
     " Plugin    ; then a key from NNN_PLUG",
     " View      . hidden  d details  i icons  t sort  T rev  f stats",
-    " Usage     S sizes  D apparent/block",
-    " Preview   P  (other key moves, Esc closes)",
+    " Usage     S sizes  D apparent",
+    " Preview   P  Esc closes",
     " Reload    R or Ctrl+R",
-    " Quit      q   cd on exit: Q or Ctrl+G",
+    " Quit      q  cd on exit: Q",
 ];
 const TITLE: &str = " wnn keys ";
 const WIDTH: usize = 62;
@@ -40,8 +40,7 @@ pub fn render(frame: &mut Frame) {
         .take(height.saturating_sub(2))
         .enumerate()
         .for_each(|(index, line)| {
-            let visible: String = line.chars().take(width.saturating_sub(2)).collect();
-            frame.put(left + 1, top + 1 + index, &visible, Style::PLAIN);
+            frame.put(left + 1, top + 1 + index, line, Style::PLAIN);
         });
 }
 

@@ -3,8 +3,8 @@ mod batch_rename;
 mod effects;
 mod format;
 mod help_program;
-mod idle;
 mod hover;
+mod idle;
 mod keymap;
 mod palette;
 #[cfg(feature = "plugins")]

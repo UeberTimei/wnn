@@ -91,7 +91,7 @@ fn file_command(symbol: char) -> Option<Action> {
         'v' => Some(Action::PasteMove),
         'L' => Some(Action::PasteLink),
         'C' => Some(Action::Duplicate),
-        'P' => Some(Action::StartCopyAs),
+        'Y' => Some(Action::StartCopyAs),
         'V' => Some(Action::StartMoveAs),
         'f' => Some(Action::Stats),
         'x' => Some(Action::StartDelete),

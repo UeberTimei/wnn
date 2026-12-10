@@ -4,8 +4,8 @@ use wnn_session::{Action, Exit, Session};
 
 use crate::effects::perform;
 use crate::help_program::show_output;
-use crate::idle::lock_when_idle;
 use crate::hover::publish;
+use crate::idle::lock_when_idle;
 use crate::keymap::translate;
 use crate::palette::Palette;
 use crate::stats::stats_line;

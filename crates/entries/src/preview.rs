@@ -4,7 +4,6 @@ use wnn_win32::read_prefix;
 
 use crate::entry::Entry;
 use crate::listing::read_dir;
-use crate::text_sniff::looks_like_text;
 
 const SAMPLE_BYTES: usize = 4096;
 const BINARY_NOTICE: &str = "(binary file)";
@@ -14,10 +13,8 @@ impl Entry {
     pub fn preview(&self, limit: usize) -> Vec<String> {
         if self.is_dir() {
             directory_lines(self, limit)
-        } else if looks_like_text(&self.path) {
-            text_lines(self, limit)
         } else {
-            vec![BINARY_NOTICE.to_string()]
+            text_lines(self, limit)
         }
     }
 }
@@ -42,6 +39,9 @@ fn text_lines(file: &Entry, limit: usize) -> Vec<String> {
     read_prefix(&file.path, SAMPLE_BYTES).map_or_else(
         |_| vec![UNREADABLE_NOTICE.to_string()],
         |bytes| {
+            if bytes.contains(&0) {
+                return vec![BINARY_NOTICE.to_string()];
+            }
             let text = std::str::from_utf8(&bytes).unwrap_or_else(|error| {
                 std::str::from_utf8(&bytes[..error.valid_up_to()]).unwrap_or_default()
             });
