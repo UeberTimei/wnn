@@ -13,6 +13,7 @@ extern "system" {
     pub(crate) fn CreateDirectoryW(path: *const u16, security: Opaque) -> i32;
     pub(crate) fn RemoveDirectoryW(path: *const u16) -> i32;
     pub(crate) fn DeleteFileW(path: *const u16) -> i32;
+    pub(crate) fn CreateSymbolicLinkW(link: *const u16, target: *const u16, flags: u32) -> u8;
     pub(crate) fn GetFullPathNameW(
         path: *const u16,
         size: u32,

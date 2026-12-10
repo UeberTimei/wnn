@@ -1,15 +1,20 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
-use wnn_fileops::{copy_into, create, duplicate, move_into, remove, rename, trash, OpError};
+use wnn_fileops::{
+    copy_into, create, duplicate, link_into, move_into, remove, rename, trash, OpError,
+};
 
 use crate::clipboard_sources::clipboard_sources;
 use crate::report::summarize;
 use crate::session::Session;
 
+type Placement = fn(&Path, &Path) -> Result<PathBuf, OpError>;
+
 #[derive(Debug, Clone, Copy)]
 pub(crate) enum Transfer {
     Copy,
     Move,
+    Link,
 }
 
 impl Session {
@@ -22,20 +27,18 @@ impl Session {
             return self.notify("nothing selected");
         }
         let destination = self.context().cwd().to_path_buf();
+        let (verb, apply): (&str, Placement) = match transfer {
+            Transfer::Copy => ("copied", copy_into),
+            Transfer::Move => ("moved", move_into),
+            Transfer::Link => ("linked", link_into),
+        };
         let results: Vec<_> = sources
             .iter()
-            .map(|source| match transfer {
-                Transfer::Copy => copy_into(source, &destination),
-                Transfer::Move => move_into(source, &destination),
-            })
+            .map(|source| apply(source, &destination))
             .collect();
         if results.iter().all(Result::is_ok) {
             self.selection.clear();
         }
-        let verb = match transfer {
-            Transfer::Copy => "copied",
-            Transfer::Move => "moved",
-        };
         self.refresh();
         self.notify(summarize(verb, &results));
     }

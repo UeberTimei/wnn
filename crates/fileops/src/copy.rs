@@ -8,12 +8,20 @@ use crate::unique::unique_destination;
 use wnn_win32::{self as win32, DIRECTORY};
 
 pub fn copy_into(source: &Path, dest_dir: &Path) -> Result<PathBuf> {
+    place_into(source, dest_dir, copy_tree)
+}
+
+pub(crate) fn place_into(
+    source: &Path,
+    dest_dir: &Path,
+    place: fn(&Path, &Path) -> Result<()>,
+) -> Result<PathBuf> {
     let name = file_name(source)?;
     if is_inside(dest_dir, source) {
         return Err(OpError::IntoItself(source.to_path_buf()));
     }
     let target = unique_destination(dest_dir, name);
-    copy_tree(source, &target)?;
+    place(source, &target)?;
     Ok(target)
 }
 
