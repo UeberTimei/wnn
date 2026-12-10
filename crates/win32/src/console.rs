@@ -3,7 +3,7 @@ use std::io;
 use crate::check::check;
 use crate::kernel32::{
     GetConsoleMode, GetConsoleScreenBufferInfo, GetNumberOfConsoleInputEvents, GetStdHandle,
-    ReadConsoleInputW, SetConsoleMode,
+    ReadConsoleInputW, SetConsoleMode, WaitForSingleObject,
 };
 use crate::layouts::{Handle, InputRecord, KeyRecord, ScreenInfo};
 
@@ -51,6 +51,10 @@ pub fn read_key_press() -> io::Result<Option<KeyRecord>> {
     check(unsafe { ReadConsoleInputW(handle(Stream::Input), &mut record, 1, &mut read) })?;
     let is_press = read == 1 && record.event_type == KEY_EVENT && record.key.key_down != 0;
     Ok(is_press.then_some(record.key))
+}
+
+pub fn wait_input(milliseconds: u32) -> bool {
+    unsafe { WaitForSingleObject(handle(Stream::Input), milliseconds) == 0 }
 }
 
 pub fn window_size() -> io::Result<(usize, usize)> {

@@ -15,6 +15,7 @@ mod full_path;
 mod handle;
 mod kernel32;
 mod layouts;
+mod lock;
 mod process;
 mod stamp;
 mod shell32;
@@ -29,7 +30,9 @@ pub use case::lower_utf16;
 pub use clipboard::set_clipboard_paths;
 pub use clipboard_read::clipboard_text;
 pub use clock::{local_time, LocalTime};
-pub use console::{mode, pending_inputs, read_key_press, set_mode, window_size, Stream};
+pub use console::{
+    mode, pending_inputs, read_key_press, set_mode, wait_input, window_size, Stream,
+};
 pub use console_write::write;
 pub use file_ops::{
     copy_file, create_dir, create_dir_all, create_new_file, move_path, read_file, remove_dir,
@@ -38,6 +41,7 @@ pub use file_ops::{
 pub use find::{find_all, DirReader, Found};
 pub use full_path::full_path;
 pub use layouts::KeyRecord;
+pub use lock::lock_workstation;
 pub use process::{spawn, Process, CREATE_NO_WINDOW};
 pub use stamp::modified_stamp;
 pub use trash::trash;

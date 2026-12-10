@@ -7,4 +7,5 @@ extern "system" {
     pub(crate) fn SetClipboardData(format: u32, memory: Handle) -> Handle;
     pub(crate) fn GetClipboardData(format: u32) -> Handle;
     pub(crate) fn CloseClipboard() -> i32;
+    pub(crate) fn LockWorkStation() -> i32;
 }

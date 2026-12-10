@@ -2,6 +2,7 @@ mod app;
 mod batch_rename;
 mod effects;
 mod format;
+mod idle;
 mod keymap;
 mod palette;
 #[cfg(feature = "plugins")]

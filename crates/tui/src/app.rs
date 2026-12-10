@@ -3,6 +3,7 @@ use std::io;
 use wnn_session::{Action, Exit, Session};
 
 use crate::effects::perform;
+use crate::idle::lock_when_idle;
 use crate::keymap::translate;
 use crate::palette::Palette;
 use crate::stats::stats_line;
@@ -36,6 +37,7 @@ fn event_loop(session: &mut Session) -> io::Result<Exit> {
 
 /// Handles the key that woke the loop and every key already queued, so a burst costs one redraw.
 fn drain_events(input: &mut Input, session: &mut Session) -> io::Result<()> {
+    lock_when_idle();
     let mut block = !session.is_scanning();
     while let Some(key) = input.next_key(block)? {
         handle_key(session, key);
