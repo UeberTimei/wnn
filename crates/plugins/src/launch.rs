@@ -53,7 +53,7 @@ impl Launch {
 
     pub fn finish(self) -> Reply {
         let reply = read_file(&self.pipe)
-            .map(|bytes| Reply::parse(&String::from_utf8_lossy(&bytes)))
+            .map(|bytes| Reply::parse(std::str::from_utf8(&bytes).unwrap_or_default()))
             .unwrap_or_default();
         let _ = remove_file(&self.pipe);
         let _ = remove_file(&self.selection_file);
@@ -79,7 +79,7 @@ fn scripted_line(directory: &Path, plugin: &str, invocation: &Invocation) -> io:
 fn selection_bytes(selection: &[PathBuf]) -> Vec<u8> {
     let mut bytes = Vec::new();
     for path in selection {
-        bytes.extend_from_slice(path.to_string_lossy().as_bytes());
+        bytes.extend_from_slice(path.as_os_str().as_encoded_bytes());
         bytes.push(0);
     }
     bytes
