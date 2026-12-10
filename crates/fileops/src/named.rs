@@ -21,7 +21,7 @@ pub fn move_as(source: &Path, dest_dir: &Path, name: &str) -> Result<PathBuf> {
 
 fn free_target(source: &Path, dest_dir: &Path, name: &str) -> Result<PathBuf> {
     let name = validate_file_name(name)?;
-    let target = dest_dir.join(name);
+    let target = wnn_text::join(dest_dir, name);
     let only_case_differs = lowercase(file_name(source)?) == lowercase(name);
     if win32::exists(&target) && !only_case_differs {
         return Err(OpError::Exists(target));

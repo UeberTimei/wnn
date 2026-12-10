@@ -33,7 +33,7 @@ impl Session {
         };
         let results: Vec<_> = sources
             .iter()
-            .map(|source| apply(source, &destination))
+            .map(|source| apply(source, &destination).map(drop))
             .collect();
         if results.iter().all(Result::is_ok) {
             self.selection.clear();

@@ -8,10 +8,13 @@ use wnn_win32::{read_file, write_file};
 use crate::effects::foreground;
 
 pub fn batch_rename(session: &mut Session, paths: &[PathBuf]) -> Result<(), String> {
-    let listing = Path::new(&std::env::var_os("TEMP").unwrap_or_default()).join("wnn-names.txt");
+    let listing = wnn_text::join(
+        Path::new(&std::env::var_os("TEMP").unwrap_or_default()),
+        "wnn-names.txt",
+    );
     let mut names = Vec::new();
-    for name in paths.iter().filter_map(|path| path.file_name()) {
-        names.extend_from_slice(name.as_encoded_bytes());
+    for name in paths.iter().filter_map(|path| wnn_text::file_name(path)) {
+        names.extend_from_slice(name.as_bytes());
         names.push(b'\n');
     }
     write_file(&listing, &names).map_err(|error| describe_io(&error))?;

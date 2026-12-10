@@ -28,7 +28,7 @@ impl Session {
         let results: Vec<_> = paths
             .iter()
             .zip(names)
-            .map(|(path, name)| rename(path, name))
+            .map(|(path, name)| rename(path, name).map(drop))
             .collect();
         self.selection.clear();
         self.refresh();

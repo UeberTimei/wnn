@@ -16,7 +16,7 @@ pub fn read_paths(lines: &str) -> Vec<Entry> {
     let mut entries = Vec::new();
     for line in lines.lines() {
         if let Ok(path) = full_path(Path::new(line)) {
-            if let (Ok(found), Some(parent)) = (find_one(&path), path.parent()) {
+            if let (Ok(found), Some(parent)) = (find_one(&path), wnn_text::parent(&path)) {
                 entries.push(Entry::from_found(parent, found));
             }
         }
