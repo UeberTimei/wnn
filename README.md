@@ -101,7 +101,7 @@ missing part noted.
 - [x] Launch apps, run commands, spawn a shell; toggle exe has no Windows equivalent because files carry no executable bit
 - [x] Access context paths/files at prompt or spawned shell (`%nnn%` holds the hovered path)
 - [x] Lock terminal after configurable idle timeout (`NNN_IDLE_TIMEOUT` seconds locks the Windows session)
-- [ ] Capture and show output of a program in help screen
+- [x] Capture and show output of a program in help screen (`NNN_HELP` runs before the key list and waits for a key)
 - [ ] Basic support for screen readers and braille displays
 
 ## Keys

@@ -3,6 +3,7 @@ use std::io;
 use wnn_session::{Action, Exit, Session};
 
 use crate::effects::perform;
+use crate::help_program::show_output;
 use crate::idle::lock_when_idle;
 use crate::keymap::translate;
 use crate::palette::Palette;
@@ -58,6 +59,10 @@ fn show_stats(session: &mut Session) {
 fn handle_key(session: &mut Session, key: KeyEvent) {
     match translate(session.mode(), key) {
         Some(Action::Stats) => show_stats(session),
+        Some(Action::Help) => {
+            show_output(session);
+            session.apply(Action::Help);
+        }
         Some(action) => session.apply(action),
         None => {}
     }
