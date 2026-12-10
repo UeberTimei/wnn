@@ -24,7 +24,7 @@ fn folded(path: &Path) -> io::Result<String> {
 
 pub fn validate_file_name(name: &str) -> Result<&str> {
     validate_relative(name).and_then(|relative| {
-        (first_part(relative) == relative)
+        (!relative.contains(is_separator))
             .then_some(relative)
             .ok_or_else(|| OpError::InvalidName(name.to_string()))
     })

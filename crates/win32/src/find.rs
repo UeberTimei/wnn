@@ -104,3 +104,13 @@ impl Drop for DirReader {
 pub fn find_all(dir: &Path) -> io::Result<Vec<Found>> {
     Ok(DirReader::open(dir)?.collect())
 }
+
+pub fn find_one(path: &Path) -> io::Result<Found> {
+    let mut data: FindData = unsafe { std::mem::zeroed() };
+    let handle = unsafe { FindFirstFileW(wide(path).as_ptr(), &mut data) };
+    if handle == INVALID_HANDLE {
+        return Err(io::Error::last_os_error());
+    }
+    unsafe { FindClose(handle) };
+    Ok(Found::from_data(&data))
+}
