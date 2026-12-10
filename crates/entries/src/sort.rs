@@ -42,7 +42,7 @@ pub struct Sort {
 }
 
 pub fn sort_entries(entries: &mut [Entry], sort: Sort) {
-    entries.sort_by(|a, b| compare(a, b, sort));
+    entries.sort_unstable_by(|a, b| compare(a, b, sort));
 }
 
 fn compare(a: &Entry, b: &Entry, sort: Sort) -> Ordering {
