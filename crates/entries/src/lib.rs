@@ -15,7 +15,7 @@ mod usage_scan;
 pub use entry::{Entry, Kind};
 pub use filter::filter_entries;
 pub use filter_mode::FilterMode;
-pub use listing::read_dir;
+pub use listing::{read_dir, read_paths};
 pub use order_table::OrderTable;
 pub use size_basis::SizeBasis;
 pub use sort::{sort_entries, Sort, SortMode};

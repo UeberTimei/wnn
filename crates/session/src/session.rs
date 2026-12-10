@@ -1,7 +1,7 @@
 use std::io;
 use std::path::PathBuf;
 
-use wnn_entries::{OrderTable, UsageScan};
+use wnn_entries::{read_paths, OrderTable, UsageScan};
 use wnn_text::describe_io;
 
 use crate::bookmarks::Bookmarks;
@@ -61,6 +61,14 @@ impl Session {
             picker: false,
             scans: (0..CONTEXT_COUNT).map(|_| None).collect(),
         })
+    }
+
+    pub fn list(&mut self, paths: &str) {
+        let entries = read_paths(paths);
+        for context in &mut self.contexts {
+            context.listed = Some(entries.clone());
+            let _ = context.reload();
+        }
     }
 
     pub fn context(&self) -> &Context {

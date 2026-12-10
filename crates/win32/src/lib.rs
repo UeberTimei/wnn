@@ -19,6 +19,7 @@ mod lock;
 mod process;
 mod stamp;
 mod shell32;
+mod stdin;
 mod symlink;
 mod trash;
 mod user32;
@@ -39,11 +40,12 @@ pub use file_ops::{
     copy_file, create_dir, create_dir_all, create_new_file, move_path, read_file, remove_dir,
     remove_file, write_file,
 };
-pub use find::{find_all, DirReader, Found};
+pub use find::{find_all, find_one, DirReader, Found};
 pub use full_path::full_path;
 pub use layouts::KeyRecord;
 pub use lock::lock_workstation;
 pub use process::{spawn, Process, CREATE_NO_WINDOW};
 pub use stamp::modified_stamp;
+pub use stdin::take_piped_stdin;
 pub use symlink::symlink;
 pub use trash::trash;

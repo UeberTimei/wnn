@@ -4,6 +4,7 @@ use std::path::Path;
 
 use crate::kernel32::{FindClose, FindFirstFileW, FindNextFileW};
 use crate::layouts::{FindData, Handle};
+use crate::wide::wide;
 
 const INVALID_HANDLE: Handle = -1;
 

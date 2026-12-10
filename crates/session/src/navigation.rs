@@ -7,6 +7,7 @@ impl Context {
     /// Leaves the filter behind and lists `target`; on failure the pane is left untouched.
     pub fn change_dir(&mut self, target: PathBuf, focus: Option<&str>) -> io::Result<()> {
         let saved = (self.cursor, self.offset, std::mem::take(&mut self.filter));
+        let listed = self.listed.take();
         let leaving = std::mem::replace(&mut self.cwd, target);
         let previous_sort = self.sort;
         self.apply_directory_order();
@@ -18,6 +19,7 @@ impl Context {
             }
             Err(error) => {
                 self.cwd = leaving;
+                self.listed = listed;
                 self.sort = previous_sort;
                 (self.cursor, self.offset, self.filter) = saved;
                 Err(error)

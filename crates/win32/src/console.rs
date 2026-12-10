@@ -7,7 +7,7 @@ use crate::kernel32::{
 };
 use crate::layouts::{Handle, InputRecord, KeyRecord, ScreenInfo};
 
-const INPUT_HANDLE: u32 = 0xFFFF_FFF6;
+pub(crate) const INPUT_HANDLE: u32 = 0xFFFF_FFF6;
 const OUTPUT_HANDLE: u32 = 0xFFFF_FFF5;
 const ERROR_HANDLE: u32 = 0xFFFF_FFF4;
 const KEY_EVENT: u16 = 1;

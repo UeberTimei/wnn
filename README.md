@@ -93,7 +93,7 @@ missing part noted.
 - [x] Create (with parents), rename, duplicate files and dirs
 - [x] Create new file or directory (tree) on startup
 - [x] Batch renamer for selection or dir (`E` edits the names in `$EDITOR`)
-- [ ] List input stream of file paths from stdin or plugin
+- [x] List input stream of file paths from stdin (`find ... | wnn` lists them as a flat pane; entering a directory leaves the list)
 - [x] Copy (as), move (as), delete, archive, link selection (`P`/`V` copy/move as, `L` link, `narchive` plugin)
 - [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion

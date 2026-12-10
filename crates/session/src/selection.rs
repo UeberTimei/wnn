@@ -39,10 +39,11 @@ impl Selection {
     }
 
     pub(crate) fn extend(&mut self, paths: impl IntoIterator<Item = PathBuf>) {
-        self.paths.extend(paths);
-        self.paths
-            .sort_unstable_by(|a, b| a.as_os_str().cmp(b.as_os_str()));
-        self.paths.dedup_by(|a, b| a.as_os_str() == b.as_os_str());
+        for path in paths {
+            if let Err(index) = self.position(&path) {
+                self.paths.insert(index, path);
+            }
+        }
     }
 
     pub(crate) fn clear(&mut self) {

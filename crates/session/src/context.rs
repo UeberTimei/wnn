@@ -27,6 +27,7 @@ pub struct Context {
     pub(crate) basis: SizeBasis,
     pub(crate) scan_wanted: bool,
     stamp: Option<u64>,
+    pub(crate) listed: Option<Vec<Entry>>,
 }
 
 impl Context {
@@ -49,6 +50,7 @@ impl Context {
             basis: SizeBasis::default(),
             scan_wanted: false,
             stamp: None,
+            listed: None,
         };
         context.apply_directory_order();
         context.load(None)?;
@@ -113,7 +115,10 @@ impl Context {
 
     pub(crate) fn load(&mut self, focus: Option<&str>) -> io::Result<()> {
         self.stamp = modified_stamp(&self.cwd);
-        let mut raw = read_dir(&self.cwd)?;
+        let mut raw = match &self.listed {
+            Some(listed) => listed.clone(),
+            None => read_dir(&self.cwd)?,
+        };
         if self.usage {
             apply_basis_to_files(&mut raw, self.basis);
             raw.iter_mut()

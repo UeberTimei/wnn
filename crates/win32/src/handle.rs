@@ -19,6 +19,7 @@ pub(crate) const SHARE_READ: u32 = 1;
 pub(crate) const SHARE_NONE: u32 = 0;
 const SHARE_ALL: u32 = 0x7;
 const BACKUP_SEMANTICS: u32 = 0x0200_0000;
+const SHARE_WRITE: u32 = 2;
 
 pub(crate) fn open_for_write(path: &Path, share: u32, disposition: u32) -> io::Result<Handle> {
     open(path, GENERIC_WRITE, share, disposition, ATTRIBUTE_NORMAL)
@@ -36,6 +37,16 @@ pub(crate) fn open_for_read(path: &Path) -> io::Result<Handle> {
 
 pub(crate) fn open_directory(path: &Path) -> io::Result<Handle> {
     open(path, 0, SHARE_ALL, OPEN_EXISTING, BACKUP_SEMANTICS)
+}
+
+pub(crate) fn open_console_input() -> io::Result<Handle> {
+    open(
+        Path::new("CONIN$"),
+        GENERIC_READ | GENERIC_WRITE,
+        SHARE_READ | SHARE_WRITE,
+        OPEN_EXISTING,
+        ATTRIBUTE_NORMAL,
+    )
 }
 
 fn open(path: &Path, access: u32, share: u32, disposition: u32, flags: u32) -> io::Result<Handle> {

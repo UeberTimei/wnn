@@ -71,6 +71,7 @@ extern "system" {
     pub(crate) fn WaitForSingleObject(handle: Handle, milliseconds: u32) -> u32;
 
     pub(crate) fn GetStdHandle(id: u32) -> Handle;
+    pub(crate) fn SetStdHandle(id: u32, handle: Handle) -> i32;
     pub(crate) fn GetConsoleMode(handle: Handle, mode: *mut u32) -> i32;
     pub(crate) fn SetConsoleMode(handle: Handle, mode: u32) -> i32;
     pub(crate) fn ReadConsoleInputW(
