@@ -28,6 +28,9 @@ pub fn render(frame: &mut Frame, rows: usize, session: &Session) {
             let text = row_text(session, entry, (frame.width(), offset));
             let line = index - context.offset() + FIRST_ROW;
             frame.put(0, line, &text, row_style(entry, is_cursor));
+            if is_cursor {
+                frame.show_cursor_at(0, line);
+            }
         });
 }
 
