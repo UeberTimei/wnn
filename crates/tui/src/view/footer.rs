@@ -63,6 +63,8 @@ fn prompt_label(kind: PromptKind) -> &'static str {
         PromptKind::New => "new (\\ = folder): ",
         PromptKind::OpenWith => "open with: ",
         PromptKind::Remote => "remote host[:dir] or \\\\unc: ",
+        PromptKind::CopyAs => "copy as: ",
+        PromptKind::MoveAs => "move as: ",
     }
 }
 

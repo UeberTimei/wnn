@@ -1,3 +1,5 @@
+use wnn_fileops::{copy_as, move_as};
+
 use crate::action::Action;
 use crate::mode::{BookmarkIntent, Mode, PromptKind};
 use crate::session::Session;
@@ -9,17 +11,17 @@ impl Session {
         self.mode = Mode::Filter;
     }
 
-    pub(crate) fn start_rename(&mut self) {
+    pub(crate) fn start_new(&mut self) {
+        self.input.clear();
+        self.mode = Mode::Prompt(PromptKind::New);
+    }
+
+    pub(crate) fn start_named(&mut self, kind: PromptKind) {
         let Some(name) = self.context().current().map(|entry| entry.name.clone()) else {
             return;
         };
         self.input.set(name);
-        self.mode = Mode::Prompt(PromptKind::Rename);
-    }
-
-    pub(crate) fn start_new(&mut self) {
-        self.input.clear();
-        self.mode = Mode::Prompt(PromptKind::New);
+        self.mode = Mode::Prompt(kind);
     }
 
     pub(crate) fn start_open_with(&mut self) {
@@ -110,10 +112,12 @@ impl Session {
 
     fn submit(&mut self, kind: PromptKind, text: String) {
         match kind {
-            PromptKind::Rename => self.rename_current(&text),
+            PromptKind::Rename => self.place_current_as(&text, move_as),
             PromptKind::New => self.create_entry(&text),
             PromptKind::OpenWith => self.open_with(text),
             PromptKind::Remote => self.connect_remote(&text),
+            PromptKind::CopyAs => self.place_current_as(&text, copy_as),
+            PromptKind::MoveAs => self.place_current_as(&text, move_as),
         }
     }
 

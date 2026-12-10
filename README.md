@@ -94,7 +94,7 @@ missing part noted.
 - [x] Create new file or directory (tree) on startup
 - [x] Batch renamer for selection or dir (`E` edits the names in `$EDITOR`)
 - [ ] List input stream of file paths from stdin or plugin
-- [ ] Copy (as), move (as), delete, archive, link selection; copy, move and delete work
+- [x] Copy (as), move (as), delete, archive, link selection (`P`/`V` copy/move as, `L` link, `narchive` plugin)
 - [x] Copy, move paths in system clipboard to current dir (`p` or `v` with nothing selected uses the clipboard)
 - [x] Dir updates, notification on `cp`, `mv`, `rm` completion
 - [x] Copy file paths to system clipboard on select

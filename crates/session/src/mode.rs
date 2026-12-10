@@ -4,6 +4,8 @@ pub enum PromptKind {
     New,
     OpenWith,
     Remote,
+    CopyAs,
+    MoveAs,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

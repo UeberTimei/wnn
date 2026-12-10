@@ -1,5 +1,6 @@
 use crate::term::{Frame, Style};
 
+<<<<<<< HEAD
 const LINES: &[&str] = &[
     " Move      j/k arrows PgUp/PgDn g/G Ctrl+U/D",
     " Jump      J, count, then j or k",
@@ -20,6 +21,47 @@ const LINES: &[&str] = &[
     " Usage     S sizes  D apparent/block",
     " Reload    R or Ctrl+R",
     " Quit      q   cd on exit: Q or Ctrl+G",
+||||||| parent of af10ccf (feat(session): copy and move the hovered entry under a new name with P and V)
+const LINES: [&str; 18] = [
+    " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
+    " Open       Enter l Right   Parent  h Left Backspace",
+    " Go         ~ home   - previous   \\ drive root",
+    " Bookmark   B+digit saves, b+digit jumps",
+    " Drives     b+letter jumps to that drive",
+    " Contexts   1-4 or Tab",
+    " Filter     /  (Enter keeps, Esc clears)",
+    " Select     Space  m range  a all  A invert  Esc clear",
+    " Transfer   p copy  v move  L link  (selection -> here)",
+    " Change     x delete  r rename  E batch  n new (\\ = folder)",
+    " Duplicate  c copies the entry beside itself",
+    " Stats      f size, attributes and timestamps",
+    " Launch     o open with  e edit ($EDITOR)  ! shell",
+    " Plugins    ; then a key from NNN_PLUG",
+    " View       . hidden  d details  t sort  T reverse",
+    " Usage      S disk usage per directory, D apparent or block sizes",
+    " Reload     R or Ctrl+R",
+    " Quit       q   quit and cd: Q or Ctrl+G",
+=======
+const LINES: [&str; 18] = [
+    " Move       j/k arrows  PgUp/PgDn  g/G  Ctrl+U/D",
+    " Open       Enter l Right   Parent  h Left Backspace",
+    " Go         ~ home   - previous   \\ drive root",
+    " Bookmark   B+digit saves, b+digit jumps",
+    " Drives     b+letter jumps to that drive",
+    " Contexts   1-4 or Tab",
+    " Filter     /  (Enter keeps, Esc clears)",
+    " Select     Space  m range  a all  A invert  Esc clear",
+    " Transfer   p copy  v move  L link  P/V copy/move as",
+    " Change     x delete  r rename  E batch  n new (\\ = folder)",
+    " Duplicate  c copies the entry beside itself",
+    " Stats      f size, attributes and timestamps",
+    " Launch     o open with  e edit ($EDITOR)  ! shell",
+    " Plugins    ; then a key from NNN_PLUG",
+    " View       . hidden  d details  t sort  T reverse",
+    " Usage      S disk usage per directory, D apparent or block sizes",
+    " Reload     R or Ctrl+R",
+    " Quit       q   quit and cd: Q or Ctrl+G",
+>>>>>>> af10ccf (feat(session): copy and move the hovered entry under a new name with P and V)
 ];
 const TITLE: &str = " wnn keys ";
 const WIDTH: usize = 62;

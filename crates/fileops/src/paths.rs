@@ -23,11 +23,11 @@ fn folded(path: &Path) -> io::Result<String> {
 }
 
 pub fn validate_file_name(name: &str) -> Result<&str> {
-    let name = name.trim();
-    let is_plain = !name.is_empty() && name != "." && name != ".." && !name.contains(is_separator);
-    is_plain
-        .then_some(name)
-        .ok_or_else(|| OpError::InvalidName(name.to_string()))
+    validate_relative(name).and_then(|relative| {
+        (first_part(relative) == relative)
+            .then_some(relative)
+            .ok_or_else(|| OpError::InvalidName(name.to_string()))
+    })
 }
 
 fn is_separator(character: char) -> bool {

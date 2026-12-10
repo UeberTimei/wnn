@@ -6,7 +6,7 @@ use crate::session::Session;
 
 impl Session {
     pub(crate) fn toggle_select(&mut self) {
-        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
+        let Some(path) = self.current_path() else {
             return;
         };
         self.selection.toggle(path);
@@ -58,14 +58,14 @@ impl Session {
     /// The selection when there is one, otherwise the entry under the cursor.
     pub(crate) fn targets(&self) -> Vec<PathBuf> {
         if self.selection.is_empty() {
-            self.context()
-                .current()
-                .map(|entry| entry.path.clone())
-                .into_iter()
-                .collect()
+            self.current_path().into_iter().collect()
         } else {
             self.selection.to_vec()
         }
+    }
+
+    pub(crate) fn current_path(&self) -> Option<PathBuf> {
+        self.context().current().map(|entry| entry.path.clone())
     }
 
     fn visible_paths(&self) -> Vec<PathBuf> {

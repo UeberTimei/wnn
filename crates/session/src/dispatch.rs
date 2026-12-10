@@ -1,7 +1,7 @@
 use crate::action::Action;
 use crate::effects::{Effect, Exit};
 use crate::file_ops::Transfer;
-use crate::mode::{BookmarkIntent, Mode};
+use crate::mode::{BookmarkIntent, Mode, PromptKind};
 use crate::session::{Session, CONTEXT_COUNT};
 
 impl Session {
@@ -65,9 +65,11 @@ impl Session {
             Action::PasteMove => self.paste(Transfer::Move),
             Action::PasteLink => self.paste(Transfer::Link),
             Action::Duplicate => self.duplicate_current(),
+            Action::StartCopyAs => self.start_named(PromptKind::CopyAs),
+            Action::StartMoveAs => self.start_named(PromptKind::MoveAs),
             Action::StartFilter => self.start_filter(),
             Action::StartJump => self.start_jump(),
-            Action::StartRename => self.start_rename(),
+            Action::StartRename => self.start_named(PromptKind::Rename),
             Action::StartBatchRename => self.start_batch_rename(),
             Action::StartNew => self.start_new(),
             Action::StartDelete => self.start_delete(),

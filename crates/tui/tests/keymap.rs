@@ -46,6 +46,8 @@ fn file_commands_follow_nnn() {
     assert_eq!(browse('p'), Some(Action::PasteCopy));
     assert_eq!(browse('v'), Some(Action::PasteMove));
     assert_eq!(browse('L'), Some(Action::PasteLink));
+    assert_eq!(browse('P'), Some(Action::StartCopyAs));
+    assert_eq!(browse('V'), Some(Action::StartMoveAs));
     assert_eq!(browse('x'), Some(Action::StartDelete));
     assert_eq!(browse('/'), Some(Action::StartFilter));
 }

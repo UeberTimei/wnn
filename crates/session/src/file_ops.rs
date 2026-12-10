@@ -1,13 +1,12 @@
 use std::path::{Path, PathBuf};
 
-use wnn_fileops::{
-    copy_into, create, duplicate, link_into, move_into, remove, rename, trash, OpError,
-};
+use wnn_fileops::{copy_into, create, duplicate, link_into, move_into, remove, trash, OpError};
 
 use crate::clipboard_sources::clipboard_sources;
 use crate::report::summarize;
 use crate::session::Session;
 
+pub(crate) type Named = fn(&Path, &Path, &str) -> Result<PathBuf, OpError>;
 type Placement = fn(&Path, &Path) -> Result<PathBuf, OpError>;
 
 #[derive(Debug, Clone, Copy)]
@@ -60,25 +59,21 @@ impl Session {
         self.notify(summarize("deleted", &results));
     }
 
-    pub(crate) fn rename_current(&mut self, new_name: &str) {
-        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
-            return;
-        };
-        match rename(&path, new_name) {
-            Ok(renamed) => {
-                self.selection.remove(&path);
-                self.refresh();
-                self.focus_on(&renamed);
-            }
-            Err(error) => self.notify(error.message()),
-        }
-    }
-
     pub(crate) fn duplicate_current(&mut self) {
-        let Some(path) = self.context().current().map(|entry| entry.path.clone()) else {
+        let Some(path) = self.current_path() else {
             return;
         };
         self.show_created(duplicate(&path));
+    }
+
+    pub(crate) fn place_current_as(&mut self, name: &str, place: Named) {
+        let Some(path) = self.current_path() else {
+            return;
+        };
+        let destination = self.context().cwd().to_path_buf();
+        let placed = place(&path, &destination, name);
+        self.selection.remove(&path);
+        self.show_created(placed);
     }
 
     pub(crate) fn create_entry(&mut self, name: &str) {
