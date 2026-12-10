@@ -9,6 +9,7 @@ mod clipboard_read;
 mod clock;
 mod console;
 mod console_write;
+mod exit;
 mod file_ops;
 mod find;
 mod full_path;
@@ -36,6 +37,7 @@ pub use console::{
     mode, pending_inputs, read_key_press, set_mode, wait_input, window_size, Stream,
 };
 pub use console_write::write;
+pub use exit::exit_process;
 pub use file_ops::{
     copy_file, create_dir, create_dir_all, create_new_file, move_path, read_file, remove_dir,
     remove_file, write_file,

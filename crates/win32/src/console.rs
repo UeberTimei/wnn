@@ -1,4 +1,5 @@
 use std::io;
+use std::sync::atomic::{AtomicIsize, Ordering};
 
 use crate::check::check;
 use crate::kernel32::{
@@ -7,7 +8,8 @@ use crate::kernel32::{
 };
 use crate::layouts::{Handle, InputRecord, KeyRecord, ScreenInfo};
 
-pub(crate) const INPUT_HANDLE: u32 = 0xFFFF_FFF6;
+const INPUT_HANDLE: u32 = 0xFFFF_FFF6;
+pub(crate) static CONSOLE_INPUT: AtomicIsize = AtomicIsize::new(0);
 const OUTPUT_HANDLE: u32 = 0xFFFF_FFF5;
 const ERROR_HANDLE: u32 = 0xFFFF_FFF4;
 const KEY_EVENT: u16 = 1;
@@ -21,7 +23,10 @@ pub enum Stream {
 
 pub(crate) fn handle(stream: Stream) -> Handle {
     let id = match stream {
-        Stream::Input => INPUT_HANDLE,
+        Stream::Input => match CONSOLE_INPUT.load(Ordering::Relaxed) {
+            0 => INPUT_HANDLE,
+            console => return console,
+        },
         Stream::Output => OUTPUT_HANDLE,
         Stream::Error => ERROR_HANDLE,
     };

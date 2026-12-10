@@ -3,11 +3,11 @@ use std::fs;
 use crate::shell::cargo_with_env;
 
 const LIMIT_BYTES: u64 = 100 * 1024;
-const TARGET: &str = "x86_64-pc-windows-msvc";
-pub const BINARY: &str = "target/x86_64-pc-windows-msvc/release/wnn.exe";
+const TARGET: &str = "xtask/wnn-msvc.json";
+pub const BINARY: &str = "target/wnn-msvc/release/wnn.exe";
 const RUSTFLAGS: &str =
     "-Zunstable-options -Cpanic=immediate-abort -Zlocation-detail=none -Zfmt-debug=none \
-    -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF=10 -Clink-arg=/EMITTOOLVERSIONINFO:NO -Clink-arg=/NOCOFFGRPINFO -Clink-arg=/MERGE:.rdata=.text \
+    -Clink-arg=/OPT:REF -Clink-arg=/OPT:ICF=10 -Clink-arg=/EMITTOOLVERSIONINFO:NO -Clink-arg=/NOCOFFGRPINFO -Clink-arg=/MERGE:.rdata=.text -Clink-arg=/MERGE:.pdata=.data -Clink-arg=/IGNORE:4254 -Clink-arg=/ENTRY:entry -Clink-arg=vcruntime.lib -Clink-arg=ucrt.lib \
     -Zmerge-functions=aliases -Zinline-mir=no -Cno-vectorize-loops -Cno-vectorize-slp \
     -Clink-arg=/MANIFEST:NO -Clink-arg=/INCREMENTAL:NO -Clink-arg=/DEBUG:NONE -Clink-arg=/FIXED -Clink-arg=/DYNAMICBASE:NO";
 
@@ -23,6 +23,8 @@ pub fn run() -> Result<(), String> {
             TARGET,
             "-Z",
             "build-std=std,panic_abort",
+            "-Z",
+            "json-target-spec",
             "-Z",
             "build-std-features=optimize_for_size",
         ],

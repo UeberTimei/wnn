@@ -26,6 +26,12 @@ pub extern "C" fn main(_argc: i32, _argv: *const *const u8) -> i32 {
     run()
 }
 
+#[cfg(not(test))]
+#[no_mangle]
+pub extern "system" fn entry() -> ! {
+    wnn_win32::exit_process(run())
+}
+
 fn run() -> i32 {
     let cd_file = std::env::var_os("WNN_CD_FILE").map(PathBuf::from);
     match cli::parse(std::env::args().skip(1), cd_file) {
