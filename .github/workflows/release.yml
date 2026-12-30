@@ -29,7 +29,7 @@ jobs:
             echo "publish=true" >> "$GITHUB_OUTPUT"
           fi
       - if: steps.version.outputs.publish == 'true'
-        run: rustup toolchain install nightly --profile minimal --component rust-src
+        run: rustup toolchain install nightly-2026-10-30 --profile minimal --component rust-src
       - if: steps.version.outputs.publish == 'true'
         run: cargo xtask ci
       - if: steps.version.outputs.publish == 'true'

@@ -3,6 +3,8 @@ use std::fs;
 use crate::shell::cargo_with_env;
 
 const LIMIT_BYTES: u64 = 100 * 1024;
+// Pinned: newer nightlies reject the target spec and change the binary size.
+const TOOLCHAIN: &str = "+nightly-2026-10-30";
 const TARGET: &str = "xtask/wnn-msvc.json";
 pub const BINARY: &str = "target/wnn-msvc/release/wnn.exe";
 const RUSTFLAGS: &str =
@@ -14,7 +16,7 @@ const RUSTFLAGS: &str =
 pub fn run() -> Result<(), String> {
     cargo_with_env(
         &[
-            "+nightly",
+            TOOLCHAIN,
             "build",
             "--release",
             "-p",
